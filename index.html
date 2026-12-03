@@ -7,7 +7,7 @@
   <meta name="description" content="Portafolio de Alexander Guzmán Yañez: antropólogo especializado en investigación social, métodos mixtos y análisis de datos aplicado a problemas territoriales y organizacionales.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -43,7 +43,7 @@
   <!-- ============ PROYECTOS ============ -->
   <section id="proyectos" class="container">
     <h2 class="section-title">Proyectos</h2>
-    <p style="text-align:center; color: var(--text-muted); max-width: 720px; margin: 0 auto 36px;">
+    <p style="text-align:center; color: var(--text-muted); max-width: 68ch; margin: 0 auto 32px;">
       Casos de investigación social aplicada: evaluación y monitoreo de programas, diagnósticos
       territoriales y productos de datos para la toma de decisiones.
     </p>
@@ -80,18 +80,21 @@
           <a class="btn" href="observatorio.html">Ver observatorio</a>
         </div>
       </div>
-      <div class="project-card"> 
-      <img src = "img/peopleanalytics.png" alt="Dashboard de People Analytics con distintos niveles de análisis">
-      <div class="project-card-body">
-        <div>
-          <span class="tag">Análisis de datos</span>
-          <span class="tag">People Analytics</span>
-          <span class="tag">Toma de decisiones basadas en datos</span>
+
+      <div class="project-card">
+        <img src="img/peopleanalytics.png" alt="Dashboard de People Analytics con distintos niveles de análisis">
+        <div class="project-card-body">
+          <div>
+            <span class="soon-badge">Próximamente</span>
+            <span class="tag">Análisis de datos</span>
+            <span class="tag">People Analytics</span>
+            <span class="tag">Toma de decisiones basadas en datos</span>
+          </div>
+          <h3>People Analytics en Power BI: Distintos niveles de análisis</h3>
+          <p>El proyecto consiste en el análisis de un set de datos sintéticos sobre una organización de ~1.500 personas, 6 áreas y 40 equipos durante 36 meses.</p>
+          <a class="btn btn-outline" href="#proyectos">Próximamente</a>
         </div>
-        <h3>People Analytics en Power BI: Distintos niveles de análisis</h3>
-        <p>El proyecto consiste en el análisis de un set de datos sinteticos sobre una organizacion de ~1.500 personas, 6 areas y 40 equipos durante
-36 meses. </p>
-        <a class="btn" href="#">Proximamente</a>
+      </div>
     </div>
   </section>
 
@@ -99,19 +102,19 @@
   <section id="sobre-mi" class="container">
     <h2 class="section-title">Sobre mí</h2>
 
-<div class="well alt">
-  <p style="text-align:center; font-size:16px; color: var(--text);">
-    Me interesan las preguntas que empiezan en las personas: por qué alguien prefiere
-    dormir a la intemperie antes que entrar a un albergue, por qué una entrevista con preguntas abiertas
-    arroja datos que una encuesta no logra captar, por qué una buena política fracasa al llegar
-    al territorio. La antropología me dio las herramientas para escuchar esas preguntas;
-    los datos y la tecnología, las de responderlas a escala. Trabajo para que esa evidencia llegue
-    viva a quienes toman las decisiones.
-  </p>
-</div>
+    <div class="well alt">
+      <p style="margin: 0 auto; font-size: var(--fs-body-l); color: var(--text);">
+        Me interesan las preguntas que empiezan en las personas: por qué alguien prefiere
+        dormir a la intemperie antes que entrar a un albergue, por qué una entrevista con preguntas abiertas
+        arroja datos que una encuesta no logra captar, por qué una buena política fracasa al llegar
+        al territorio. La antropología me dio las herramientas para escuchar esas preguntas;
+        los datos y la tecnología, las de responderlas a escala. Trabajo para que esa evidencia llegue
+        viva a quienes toman las decisiones.
+      </p>
+    </div>
 
     <div class="well">
-      <h4>🎓 Formación académica</h4>
+      <h4>Formación académica</h4>
       <ul>
         <li>Antropología Social — Pontificia Universidad Católica de Chile (2021–2025)</li>
         <li>Bachillerato en Humanidades y Ciencias Sociales — Universidad Austral de Chile (2017–2019)</li>
@@ -143,7 +146,6 @@
   </footer>
 
   <script>
-    // Clic sobre la tarjeta abre el proyecto (el botón sigue funcionando por su cuenta)
     document.querySelectorAll('.project-card').forEach(function (card) {
       card.addEventListener('click', function (e) {
         if (e.target.closest('a')) return;
