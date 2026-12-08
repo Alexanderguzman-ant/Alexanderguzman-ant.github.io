@@ -1,2 +1,2 @@
 # Datos crudos y microdatos: no subir al repo
-datos\__pycache__/*
+datos/__pycache__/
