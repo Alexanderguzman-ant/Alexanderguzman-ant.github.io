@@ -1,0 +1,23 @@
+# Alexander Guzmán Yañez
+
+> Antropólogo (PUC) que trabaja en análisis de datos. Me posiciono en la toma de decisiones basada en datos y en la estrategia de levantamiento de insights con herramientas cualitativas y cuantitativas (antropología digital / de negocios).
+
+Portafolio estático con casos de investigación social aplicada: evaluación de programas, diagnóstico territorial y productos de datos. Sitio en español (Chile). Los archivos .md de esta lista son versiones en texto plano pensadas para LLMs y agentes.
+
+## Perfil
+- [Perfil](https://alexanderguzman-ant.github.io/AGENT/profile.md): quién es, formación, experiencia y competencias
+- [Marca y posicionamiento](https://alexanderguzman-ant.github.io/AGENT/brand.md): promesa, pilares y audiencias
+
+## Proyectos
+- [Situación de calle e intervención social en una comuna de Santiago](https://alexanderguzman-ant.github.io/AGENT/projects/caso-situacion-calle.md): etnografía aplicada, seis hallazgos y oportunidades de diseño ([versión web](https://alexanderguzman-ant.github.io/caso-situacion-calle.html))
+- [Observatorio territorial de situación calle](https://alexanderguzman-ant.github.io/AGENT/projects/observatorio-situacion-calle.md): mapa comunal con Censo 2024 e índice SIVUST ([versión web](https://alexanderguzman-ant.github.io/observatorio.html))
+- [People Analytics en Power BI](https://alexanderguzman-ant.github.io/AGENT/projects/people-analytics-powerbi.md): en preparación
+
+## Datos y código
+- [Análisis hurdle PSC (Python)](https://github.com/Alexanderguzman-ant/Alexanderguzman-ant.github.io/blob/main/datos/analisis_hurdle_psc.py)
+- [Resultados hurdle PSC (CSV)](https://github.com/Alexanderguzman-ant/Alexanderguzman-ant.github.io/blob/main/datos/resultados_hurdle_psc.csv)
+
+## Optional
+- [LinkedIn](https://www.linkedin.com/in/alexander-guzmán-yañez-689122227)
+- [GitHub](https://github.com/Alexanderguzman-ant)
+- [CV (PDF)](https://alexanderguzman-ant.github.io/docs/CV_Alexander_Guzman.pdf)
