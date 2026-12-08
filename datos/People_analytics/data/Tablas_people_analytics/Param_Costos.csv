@@ -1,0 +1,4 @@
+﻿parametro,valor,descripcion
+multiplo_costo_reemplazo,0.75,Costo de reemplazo como múltiplo del salario anual (supuesto editable)
+horas_laborales_mes,176,Horas laborales por mes para valorizar el tiempo de formación
+moneda,CLP,Moneda de todos los montos

@@ -1,0 +1,15 @@
+﻿curso_id,nombre,categoria,modalidad,horas_base,costo_base_clp,tipo
+EL01,Liderazgo para nuevas jefaturas,Liderazgo,Presencial,32,650000,Electivo
+EL02,Gestión de proyectos ágiles,Gestión,Mixta,24,420000,Electivo
+EL03,Excel y análisis de datos,Datos y analítica,Online,20,180000,Electivo
+EL04,Power BI intermedio,Datos y analítica,Online,24,240000,Electivo
+EL05,Python para análisis,Datos y analítica,Online,40,380000,Electivo
+EL06,Comunicación efectiva,Habilidades blandas,Presencial,16,300000,Electivo
+EL07,Negociación,Habilidades blandas,Presencial,16,420000,Electivo
+EL08,Inglés de negocios,Idiomas,Online,48,520000,Electivo
+EL09,Ciberseguridad avanzada,Técnica,Mixta,30,700000,Electivo
+EL10,Servicio al cliente avanzado,Habilidades blandas,Mixta,16,220000,Electivo
+EL11,Finanzas para no financieros,Técnica,Online,20,260000,Electivo
+EL12,Certificación PMP,Gestión,Presencial,35,950000,Electivo
+OBL01,Seguridad de la información,Cumplimiento,Online,4,12000,Obligatorio
+OBL02,Ley Karin: Prevenir la violencia en el trabajo,Cumplimiento,Online,8,30000,Obligatorio

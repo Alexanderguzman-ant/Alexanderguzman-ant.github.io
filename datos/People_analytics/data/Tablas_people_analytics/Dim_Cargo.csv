@@ -1,0 +1,25 @@
+﻿cargo_id,area,nivel,nombre_cargo,banda_media_clp
+TEC-N1,Tecnología,1,Analista Jr - Tecnología,1300000
+TEC-N2,Tecnología,2,Analista - Tecnología,1885000
+TEC-N3,Tecnología,3,Senior - Tecnología,2730000
+TEC-N4,Tecnología,4,Jefatura - Tecnología,4160000
+PER-N1,Personas,1,Analista Jr - Personas,1000000
+PER-N2,Personas,2,Analista - Personas,1450000
+PER-N3,Personas,3,Senior - Personas,2100000
+PER-N4,Personas,4,Jefatura - Personas,3200000
+FIN-N1,Finanzas,1,Analista Jr - Finanzas,1100000
+FIN-N2,Finanzas,2,Analista - Finanzas,1595000
+FIN-N3,Finanzas,3,Senior - Finanzas,2310000
+FIN-N4,Finanzas,4,Jefatura - Finanzas,3520000
+OPE-N1,Operaciones,1,Analista Jr - Operaciones,800000
+OPE-N2,Operaciones,2,Analista - Operaciones,1160000
+OPE-N3,Operaciones,3,Senior - Operaciones,1680000
+OPE-N4,Operaciones,4,Jefatura - Operaciones,2560000
+COM-N1,Comercial,1,Analista Jr - Comercial,950000
+COM-N2,Comercial,2,Analista - Comercial,1378000
+COM-N3,Comercial,3,Senior - Comercial,1995000
+COM-N4,Comercial,4,Jefatura - Comercial,3040000
+ATC-N1,Atención al cliente,1,Analista Jr - Atención al cliente,700000
+ATC-N2,Atención al cliente,2,Analista - Atención al cliente,1015000
+ATC-N3,Atención al cliente,3,Senior - Atención al cliente,1470000
+ATC-N4,Atención al cliente,4,Jefatura - Atención al cliente,2240000

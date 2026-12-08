@@ -1,0 +1,41 @@
+﻿equipo_id,area,jefatura_id,politica_presencial_base_mes
+T01,Tecnología,J01,6
+T02,Tecnología,J02,2
+T03,Tecnología,J03,1
+T04,Tecnología,J04,2
+T05,Tecnología,J05,3
+T06,Tecnología,J06,4
+T07,Tecnología,J07,3
+T08,Tecnología,J08,3
+T09,Personas,J09,20
+T10,Personas,J10,12
+T11,Personas,J11,15
+T12,Personas,J12,13
+T13,Finanzas,J13,5
+T14,Finanzas,J14,8
+T15,Finanzas,J15,3
+T16,Finanzas,J16,4
+T17,Finanzas,J17,3
+T18,Operaciones,J18,13
+T19,Operaciones,J19,12
+T20,Operaciones,J20,12
+T21,Operaciones,J21,13
+T22,Operaciones,J22,8
+T23,Operaciones,J23,14
+T24,Operaciones,J24,14
+T25,Operaciones,J25,12
+T26,Operaciones,J26,12
+T27,Operaciones,J27,11
+T28,Comercial,J28,7
+T29,Comercial,J29,3
+T30,Comercial,J30,12
+T31,Comercial,J31,12
+T32,Comercial,J32,9
+T33,Comercial,J33,5
+T34,Comercial,J34,6
+T35,Comercial,J35,6
+T36,Atención al cliente,J36,12
+T37,Atención al cliente,J37,8
+T38,Atención al cliente,J38,10
+T39,Atención al cliente,J39,7
+T40,Atención al cliente,J40,6
