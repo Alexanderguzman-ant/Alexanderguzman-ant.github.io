@@ -53,7 +53,7 @@ El recorrido del proyecto sigue esa intuición, en tres movimientos:
 Todo el proceso desde los microdatos hasta el mapa está versionado:
 
 ```
-datos/
+datos/Observatorio situación calle/
 ├── 202510_igvust_comunal_cuartil.xlsx    # Clasificación IGVUST comunal (MDS)
 ├── poblacion_comunal_censo2024.xlsx      # Población por comuna, Censo 2024
 ├── generar_comuna_indicadores.py         # Microdatos Censo 2024 → JSON del mapa
@@ -79,7 +79,7 @@ datos/
 ├── observatorio.html          # Observatorio territorial (mapa + indicadores)
 ├── styles.css                 # Estilo
 ├── assets/observatorio/       # GeoJSON comunal + indicadores por comuna
-├── datos/                     # Insumos, pipeline y resultados del análisis
+├── datos/                     # Insumos, pipeline y resultados del analisis por proyecto
 └── img/                       # Fotografías
 ```
 
