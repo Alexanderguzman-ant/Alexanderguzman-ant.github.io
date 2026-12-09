@@ -14,8 +14,8 @@ Portafolio estático con casos de investigación social aplicada: evaluación de
 - [People Analytics en Power BI](https://alexanderguzman-ant.github.io/AGENT/projects/people-analytics-powerbi.md): en preparación
 
 ## Datos y código
-- [Análisis hurdle PSC (Python)](https://github.com/Alexanderguzman-ant/Alexanderguzman-ant.github.io/blob/main/datos/analisis_hurdle_psc.py)
-- [Resultados hurdle PSC (CSV)](https://github.com/Alexanderguzman-ant/Alexanderguzman-ant.github.io/blob/main/datos/resultados_hurdle_psc.csv)
+- [Análisis hurdle PSC (Python)](https://github.com/Alexanderguzman-ant/Alexanderguzman-ant.github.io/blob/main/datos/Observatorio%20situaci%C3%B3n%20calle/analisis_hurdle_psc.py)
+- [Resultados hurdle PSC (CSV)](https://github.com/Alexanderguzman-ant/Alexanderguzman-ant.github.io/blob/main/datos/Observatorio%20situaci%C3%B3n%20calle/resultados_hurdle_psc.csv)
 
 ## Optional
 - [LinkedIn](https://www.linkedin.com/in/alexander-guzmán-yañez-689122227)
