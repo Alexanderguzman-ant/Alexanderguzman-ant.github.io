@@ -33,15 +33,22 @@ El recorrido del proyecto sigue esa intuición, en tres movimientos:
 
 ### Resultados principales
 
-- La situación de calle es un fenómeno **estructuralmente urbano**: el 100%
-  de las comunas urbanas registra al menos una persona en calle; 144 comunas
-  (mayoritariamente rurales) no registran ninguna.
-- La **vulnerabilidad comunal (IGVUST) no explica el patrón**: la calle no se
-  distribuye según la pobreza del territorio sino según su estructura urbana.
-  El resultado resiste cuatro chequeos de robustez.
-- **Colchane** es un caso anómalo y propio: su altísima tasa se asocia a los
-  flujos migratorios en el paso fronterizo, un proceso distinto al del resto
-  del país.
+- La **presencia** se concentra en lo urbano: el 100% de las comunas urbanas
+  (82 de 82) registra al menos una persona en calle, frente a 65,4% de las
+  mixtas y 37,3% de las rurales; 144 comunas (ocho de cada diez rurales) no
+  registran ninguna. En **intensidad**, en cambio, el diferencial urbano vs.
+  rural es sensible a casos extremos: marca 3,99 en el modelo completo, pero
+  al excluir Colchane o las comunas bajo umbral INE cae a un rango de 1,4–1,7
+  y bordea o pierde la significancia estadística.
+- **Vulnerabilidad comunal (IGVUST) sin evidencia concluyente**: ningún
+  cuartil alcanza significancia estadística al controlar tamaño poblacional,
+  carácter urbano y efectos regionales, pero los intervalos de confianza son
+  anchos. Esto refleja falta de evidencia concluyente, no evidencia de
+  ausencia de relación.
+- **Colchane** es un caso anómalo que distorsiona el modelo completo:
+  registra 106 personas en calle sobre 790 habitantes (134,18 por 1.000 hab.),
+  asociado a los flujos migratorios en tránsito en el paso fronterizo, un
+  proceso distinto al del resto del país.
 - El diálogo entre ambos métodos es el punto: los datos dicen *dónde* se
   concentra el fenómeno; la etnografía aporta el *mecanismo* (restricciones
   de arraigo y tolerancia institucional de cada territorio). La tolerancia no
