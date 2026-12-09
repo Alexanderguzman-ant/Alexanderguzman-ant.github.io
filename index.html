@@ -19,133 +19,232 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Alexander Guzmán Yañez",
-      "url": "https://alexanderguzman-ant.github.io/",
-      "image": "https://alexanderguzman-ant.github.io/img/imgme.jpeg",
-      "jobTitle": "Antropólogo · Investigación social y análisis de datos",
-      "description": "Antropólogo (PUC) especializado en métodos mixtos: etnografía, análisis de datos en R/Python y automatización de procesos.",
-      "homeLocation": {
-        "@type": "Place",
-        "name": "Santiago, Chile"
-      },
-      "alumniOf": [
+      "@graph": [
         {
-          "@type": "CollegeOrUniversity",
-          "name": "Pontificia Universidad Católica de Chile"
+          "@type": "Person",
+          "@id": "https://alexanderguzman-ant.github.io/#person",
+          "name": "Alexander Guzmán Yañez",
+          "url": "https://alexanderguzman-ant.github.io/",
+          "image": "https://alexanderguzman-ant.github.io/img/imgme.jpeg",
+          "jobTitle": "Antropólogo · Investigación social y análisis de datos",
+          "description": "Antropólogo (PUC) especializado en métodos mixtos: etnografía, análisis de datos en R/Python y automatización de procesos.",
+          "homeLocation": {
+            "@type": "Place",
+            "name": "Santiago, Chile"
+          },
+          "alumniOf": [
+            {
+              "@type": "CollegeOrUniversity",
+              "name": "Pontificia Universidad Católica de Chile"
+            },
+            {
+              "@type": "CollegeOrUniversity",
+              "name": "Universidad Austral de Chile"
+            }
+          ],
+          "knowsAbout": [
+            "Antropología social",
+            "Etnografía",
+            "Métodos mixtos",
+            "Análisis de datos",
+            "People Analytics",
+            "R",
+            "Python",
+            "Power BI"
+          ],
+          "sameAs": [
+            "https://www.linkedin.com/in/alexander-guzmán-yañez-689122227",
+            "https://github.com/Alexanderguzman-ant"
+          ]
         },
         {
-          "@type": "CollegeOrUniversity",
-          "name": "Universidad Austral de Chile"
+          "@type": "CreativeWork",
+          "name": "Situación de calle e intervención social en una comuna de Santiago",
+          "url": "https://alexanderguzman-ant.github.io/caso-situacion-calle.html",
+          "inLanguage": "es-CL",
+          "author": { "@id": "https://alexanderguzman-ant.github.io/#person" },
+          "about": ["Etnografía", "Situación de calle", "Política social", "Teoría Fundamentada"]
+        },
+        {
+          "@type": "Dataset",
+          "name": "Observatorio territorial de situación calle en Chile (Censo 2024 + IGVUST)",
+          "url": "https://alexanderguzman-ant.github.io/observatorio.html",
+          "inLanguage": "es-CL",
+          "creator": { "@id": "https://alexanderguzman-ant.github.io/#person" },
+          "spatialCoverage": "Chile (346 comunas)",
+          "keywords": ["Censo 2024", "IGVUST", "SIVUST", "Modelo hurdle", "Análisis territorial"]
         }
-      ],
-      "knowsAbout": [
-        "Antropología social",
-        "Etnografía",
-        "Métodos mixtos",
-        "Análisis de datos",
-        "People Analytics",
-        "R",
-        "Python",
-        "Power BI"
-      ],
-      "sameAs": [
-        "https://www.linkedin.com/in/alexander-guzmán-yañez-689122227",
-        "https://github.com/Alexanderguzman-ant"
       ]
     }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <nav class="nav">
-    <a class="nav-brand" href="index.html">Alexander Guzmán</a>
-    <div class="nav-links">
-      <a href="#inicio">Inicio</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#experiencia">Experiencia</a>
-      <a href="#contacto">Contacto</a>
-    </div>
-  </nav>
+  <canvas class="topo-canvas" id="topo-canvas" aria-hidden="true"></canvas>
 
-  <!-- ============ INICIO ============ -->
-  <section id="inicio" class="container">
-    <div class="hero">
-      <img src="img/imgme.jpeg" alt="Foto de perfil de Alexander Guzmán">
-      <div class="hero-text">
-        <h1>Alexander Guzmán Yañez</h1>
-        <h2>Antropólogo · Investigación social y análisis de datos</h2>
-        <p>Antropólogo (PUC) especializado en métodos mixtos: etnografía, análisis de datos en R/Python y
-        automatización de procesos. Transformo investigación social en instrumentos para la toma de decisiones.</p>
-        <div class="hero-links">
-          <a class="btn" href="#proyectos">Ver proyectos</a>
-        </div>
+  <div class="page-layer">
+    <nav class="nav">
+      <a class="nav-brand" href="index.html">Alexander Guzmán</a>
+      <div class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#contacto">Contacto</a>
       </div>
-    </div>
-  </section>
+    </nav>
 
-  <!-- ============ PROYECTOS ============ -->
-  <section id="proyectos" class="container">
-    <h2 class="section-title">Proyectos</h2>
-    <p style="text-align:center; color: var(--text-muted); max-width: 68ch; margin: 0 auto 32px;">
-      Casos de investigación social aplicada: evaluación y monitoreo de programas, diagnósticos
-      territoriales y productos de datos para la toma de decisiones.
-    </p>
-
-    <div class="grid-2">
-      <div class="project-card">
-        <img src="img/case_study_cover.jpeg" alt="Registro de terreno del estudio sobre situación de calle">
-        <div class="project-card-body">
-          <div>
-            <span class="tag">Etnografía</span>
-            <span class="tag">Investigación aplicada</span>
-            <span class="tag">Política social</span>
+    <main>
+      <!-- ============ INICIO ============ -->
+      <section id="inicio" class="container">
+        <div class="hero">
+          <img src="img/imgme.jpeg" alt="Foto de perfil de Alexander Guzmán">
+          <div class="hero-text">
+            <h1>Alexander Guzmán Yañez</h1>
+            <h2>Antropólogo · Investigación social y análisis de datos</h2>
+            <p>Antropólogo (PUC) especializado en métodos mixtos: etnografía, análisis de datos en R/Python y
+            automatización de procesos. Transformo investigación social en instrumentos para la toma de decisiones.</p>
+            <div class="hero-links">
+              <a class="btn" href="#proyectos">Ver proyectos</a>
+            </div>
           </div>
-          <h3>Situación de calle e intervención social en una comuna de Santiago</h3>
-          <p>Investigación etnográfica en conjunto con Daniel Morales sobre los factores que influyen en la permanencia en calle y en el
-          rechazo a los dispositivos municipales de apoyo. Seis hallazgos accionables y oportunidades de
-          diseño para una intervención centrada en la autonomía.</p>
-          <a class="btn" href="caso-situacion-calle.html">Ver caso completo</a>
         </div>
-      </div>
+      </section>
 
-      <div class="project-card">
-        <img src="img/observatorio_cover.png" alt="Mapa del observatorio territorial de situación de calle">
-        <div class="project-card-body">
-          <div>
-            <span class="tag">Datos abiertos</span>
-            <span class="tag">Visualización</span>
-            <span class="tag">Análisis territorial</span>
-          </div>
-          <h3>Observatorio territorial de situación calle</h3>
-          <p>Mapa interactivo comunal que cruza el Censo 2024 de personas en situación de calle con el
-          índice de vulnerabilidad socioterritorial (IGVUST): indicador visual coroplético por cuartil de vulnerabilidad,
-          indicadores nacionales y ranking comunal.</p>
-          <a class="btn" href="observatorio.html">Ver observatorio</a>
-        </div>
-      </div>
+      <!-- ============ PROYECTOS ============ -->
+      <section id="proyectos" class="container">
+        <div class="section-kicker">Archivo de casos · Escucha social &amp; datos</div>
+        <h2 class="section-title">Proyectos</h2>
+        <p style="text-align:center; color: var(--text-muted); max-width: 68ch; margin: 0 auto 22px;">
+          Casos de investigación social aplicada: evaluación y monitoreo de programas, diagnósticos
+          territoriales y productos de datos para la toma de decisiones.
+        </p>
 
-      <div class="project-card">
-        <img src="img/peopleanalytics.png" alt="Dashboard de People Analytics con distintos niveles de análisis">
-        <div class="project-card-body">
-          <div>
-            <span class="soon-badge">Próximamente</span>
-            <span class="tag">Análisis de datos</span>
-            <span class="tag">People Analytics</span>
-            <span class="tag">Toma de decisiones basadas en datos</span>
+        <div class="layer-switch-wrap">
+          <div class="layer-switch" role="tablist" aria-label="Filtrar capa analítica">
+            <button type="button" class="layer-btn active" data-layer="all">Todas las capas</button>
+            <button type="button" class="layer-btn" data-layer="etno">
+              <span class="dot-swatch" style="background: var(--accent);"></span>Etnografía
+            </button>
+            <button type="button" class="layer-btn" data-layer="datos">
+              <span class="dot-swatch" style="background: var(--secondary);"></span>Datos &amp; SIG
+            </button>
           </div>
-          <h3>People Analytics en Power BI: Distintos niveles de análisis</h3>
-          <p>El proyecto consiste en el análisis de un set de datos sintéticos sobre una organización de ~1.500 personas, 6 áreas y 40 equipos durante 36 meses.</p>
-          <a class="btn btn-outline" href="#proyectos">Próximamente</a>
         </div>
-      </div>
-    </div>
-  </section>
+
+        <div class="editorial-stack">
+          <article class="editorial-card" data-category="etno">
+            <div class="editorial-media">
+              <img src="img/case_study_cover.jpeg" alt="Registro de terreno del estudio sobre situación de calle">
+              <div class="media-scrim"></div>
+              <span class="media-index">01 · TERRENO · 2024</span>
+              <div class="media-caption">Trabajo de campo con equipos municipales y centro de reinserción (ago–oct 2024)</div>
+            </div>
+            <div class="editorial-body">
+              <div class="editorial-main">
+                <div class="meta-row">
+                  <span class="tag">Etnografía</span>
+                  <span class="tag">Teoría Fundamentada</span>
+                  <span class="tag">Política social</span>
+                </div>
+                <h3>Situación de calle e intervención social en una comuna de Santiago</h3>
+                <p class="field-question">
+                  “¿Por qué muchas personas en calle rechazan programas que ofrecen alojamiento y reinserción?”
+                </p>
+                <p class="editorial-desc">
+                  Investigación cualitativa junto a Daniel Morales sobre permanencia en calle y fricciones con
+                  dispositivos municipales. Traduce seis hallazgos situados en oportunidades de diseño centradas
+                  en la autonomía.
+                </p>
+                <details class="field-notes">
+                  <summary>Cuaderno de campo · 3 hallazgos clave</summary>
+                  <ul>
+                    <li><strong>Autonomía y rucos:</strong> el espacio propio se resignifica como hogar; su desalojo se vive como violencia institucional.</li>
+                    <li><strong>Economías activas:</strong> ingresos informales (~$10.000/día) que el régimen de internación interrumpe.</li>
+                    <li><strong>Redes y mascotas:</strong> las internaciones individuales que separan parejas o animales generan rechazo.</li>
+                  </ul>
+                </details>
+              </div>
+              <div class="card-actions">
+                <a class="btn" href="caso-situacion-calle.html">Ver caso completo <span class="btn-arrow">→</span></a>
+                <span class="meta-foot">6 hallazgos · 13 láminas</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="editorial-card reversed" data-category="datos">
+            <div class="editorial-media">
+              <img src="img/observatorio_cover.png" alt="Mapa del observatorio territorial de situación de calle">
+              <div class="media-scrim"></div>
+              <span class="media-index">02 · DATOS &amp; SIG · 2025</span>
+              <div class="media-caption">Mapa coroplético IGVUST + microdatos comunales Censo 2024 (INE / MDS)</div>
+            </div>
+            <div class="editorial-body">
+              <div class="editorial-main">
+                <div class="meta-row">
+                  <span class="tag data">Datos abiertos</span>
+                  <span class="tag data">Modelo hurdle</span>
+                  <span class="tag data">Leaflet / Python</span>
+                </div>
+                <h3>Observatorio territorial de situación calle</h3>
+                <p class="editorial-desc">
+                  Cruza los microdatos del Censo 2024 con el Índice de Vulnerabilidad Socioterritorial (IGVUST)
+                  para explorar dónde se concentra el fenómeno a escala nacional y contrastar la lectura
+                  etnográfica con modelos estadísticos reproducibles.
+                </p>
+                <div class="kpi-strip">
+                  <div class="kpi-mini">
+                    <div class="val">21.750</div>
+                    <div class="lbl">Personas en calle</div>
+                  </div>
+                  <div class="kpi-mini">
+                    <div class="val">100%</div>
+                    <div class="lbl">Urbanas con registro</div>
+                  </div>
+                  <div class="kpi-mini">
+                    <div class="val">346</div>
+                    <div class="lbl">Comunas analizadas</div>
+                  </div>
+                </div>
+                <details class="field-notes data-notes">
+                  <summary>Nota metodológica · modelo hurdle y robustez</summary>
+                  <ul>
+                    <li><strong>Presencia urbana clara:</strong> 82/82 comunas urbanas registran PSC vs. 37,3% en rurales.</li>
+                    <li><strong>Intensidad con cautela:</strong> el diferencial urbano/rural baja a 1,4–1,7 al excluir Colchane (106/790 hab.).</li>
+                    <li><strong>IGVUST:</strong> sin significancia estadística e intervalos anchos (falta de evidencia, no evidencia de ausencia).</li>
+                  </ul>
+                </details>
+              </div>
+              <div class="card-actions">
+                <a class="btn" href="observatorio.html">Explorar observatorio <span class="btn-arrow">→</span></a>
+                <span class="meta-foot">Python + CSV reproducibles</span>
+              </div>
+            </div>
+          </article>
+
+          <aside class="lab-card" data-category="datos">
+            <div class="lab-thumb">
+              <img src="img/peopleanalytics.png" alt="Dashboard de People Analytics con distintos niveles de análisis" loading="lazy">
+            </div>
+            <div>
+              <span class="soon-badge">En laboratorio · Próximamente</span>
+              <h4>People Analytics en Power BI: distintos niveles de análisis</h4>
+              <p>
+                Análisis de un set de datos sintéticos sobre una organización de ~1.500 personas, 6 áreas y
+                40 equipos durante 36 meses.
+              </p>
+            </div>
+            <div class="lab-specs">
+              POWER BI · PYTHON<br>
+              1.500 REGISTROS · 36M
+            </div>
+          </aside>
+        </div>
+      </section>
 
   <!-- ============ SOBRE MÍ ============ -->
   <section id="sobre-mi" class="container">
@@ -211,44 +310,234 @@
     </div>
   </section>
 
-  <footer>
-    Alexander Guzmán Yañez · Antropólogo · Santiago de Chile
-  </footer>
+    </main>
+
+    <footer>
+      <img class="author-seal" src="img/AGY_.jpeg" alt="Sello de autoría Antropología Aplicada — Alexander Guzmán Yañez" loading="lazy">
+      <div>Alexander Guzmán Yañez · Antropólogo · Santiago de Chile</div>
+    </footer>
+  </div>
 
   <script>
-    document.querySelectorAll('.project-card').forEach(function (card) {
-      card.addEventListener('click', function (e) {
-        if (e.target.closest('a')) return;
-        var enlace = card.querySelector('a.btn');
-        if (enlace) window.location.href = enlace.href;
-      });
-    });
-
     (function () {
-      var btn = document.getElementById('copiar-correo');
-      if (!btn) return;
-      var timer = null;
-      function confirmar() {
-        clearTimeout(timer);
-        btn.textContent = 'Correo copiado';
-        timer = setTimeout(function () { btn.textContent = 'Copiar correo'; }, 2000);
-      }
-      btn.addEventListener('click', function () {
-        var correo = btn.getAttribute('data-correo');
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(correo).then(confirmar);
-        } else {
-          var tmp = document.createElement('textarea');
-          tmp.value = correo;
-          tmp.style.position = 'fixed';
-          tmp.style.opacity = '0';
-          document.body.appendChild(tmp);
-          tmp.select();
-          document.execCommand('copy');
-          document.body.removeChild(tmp);
-          confirmar();
-        }
+      // Conmutador de capa analítica
+      var layerBtns = document.querySelectorAll('.layer-btn');
+      var items = document.querySelectorAll('[data-category]');
+      layerBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          layerBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var target = btn.getAttribute('data-layer');
+          items.forEach(function (el) {
+            if (target === 'all' || el.getAttribute('data-category') === target) {
+              el.classList.remove('dimmed');
+            } else {
+              el.classList.add('dimmed');
+            }
+          });
+        });
       });
+
+      // Copiar correo al portapapeles
+      var btnCorreo = document.getElementById('copiar-correo');
+      if (btnCorreo) {
+        var timer = null;
+        function confirmar() {
+          clearTimeout(timer);
+          btnCorreo.textContent = 'Correo copiado';
+          timer = setTimeout(function () { btnCorreo.textContent = 'Copiar correo'; }, 2000);
+        }
+        btnCorreo.addEventListener('click', function () {
+          var correo = btnCorreo.getAttribute('data-correo');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(correo).then(confirmar);
+          } else {
+            var tmp = document.createElement('textarea');
+            tmp.value = correo;
+            tmp.style.position = 'fixed';
+            tmp.style.opacity = '0';
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand('copy');
+            document.body.removeChild(tmp);
+            confirmar();
+          }
+        });
+      }
+
+      // Topografía aérea procedural (fBm + domain warping, 3 seeds, sutil fijo sin pulso ni relleno)
+      var canvas = document.getElementById('topo-canvas');
+      if (!canvas || !canvas.getContext) return;
+      var ctx = canvas.getContext('2d');
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var SEEDS = [
+        { key: 104729, scale: 0.00175, warpAmt: 0.85, warpScale: 0.95, anisoX: 0.82, anisoY: 1.18, driftX: 18, driftY: 3.5 },
+        { key: 224737, scale: 0.00150, warpAmt: 0.68, warpScale: 0.80, anisoX: 1.05, anisoY: 0.95, driftX: 15, driftY: -2.5 },
+        { key: 350377, scale: 0.00190, warpAmt: 1.05, warpScale: 0.72, anisoX: 0.72, anisoY: 1.32, driftX: 20, driftY: 2.0 }
+      ];
+      var cfg = SEEDS[Math.floor(Math.random() * SEEDS.length)];
+
+      var perm = new Uint8Array(512);
+      var gradVals = new Float32Array(256);
+      (function initNoise(seedNum) {
+        var s = seedNum >>> 0;
+        function rand() {
+          s = (s * 1664525 + 1013904223) >>> 0;
+          return s / 4294967296;
+        }
+        var p = new Uint8Array(256);
+        for (var i = 0; i < 256; i++) {
+          p[i] = i;
+          gradVals[i] = rand() * 2 - 1;
+        }
+        for (var j = 255; j > 0; j--) {
+          var k = Math.floor(rand() * (j + 1));
+          var tmp = p[j]; p[j] = p[k]; p[k] = tmp;
+        }
+        for (var m = 0; m < 512; m++) perm[m] = p[m & 255];
+      })(cfg.key);
+
+      function noise2D(x, y) {
+        var xi = Math.floor(x);
+        var yi = Math.floor(y);
+        var xf = x - xi;
+        var yf = y - yi;
+        var X = xi & 255;
+        var Y = yi & 255;
+        var u = xf * xf * xf * (xf * (xf * 6 - 15) + 10);
+        var v = yf * yf * yf * (yf * (yf * 6 - 15) + 10);
+        var aa = gradVals[perm[perm[X] + Y]];
+        var ba = gradVals[perm[perm[X + 1] + Y]];
+        var ab = gradVals[perm[perm[X] + Y + 1]];
+        var bb = gradVals[perm[perm[X + 1] + Y + 1]];
+        var x1 = aa + u * (ba - aa);
+        var x2 = ab + u * (bb - ab);
+        return x1 + v * (x2 - x1);
+      }
+
+      function fbm(x, y) {
+        return (
+          0.62 * noise2D(x, y) +
+          0.27 * noise2D(x * 2.03 + 17.3, y * 2.03 - 9.1) +
+          0.11 * noise2D(x * 4.07 - 31.7, y * 4.07 + 23.4)
+        );
+      }
+
+      function interp(v1, v2, level) {
+        var denom = v2 - v1;
+        if (Math.abs(denom) < 1e-6) return 0.5;
+        return (level - v1) / denom;
+      }
+
+      var LEVELS = [-0.52, -0.41, -0.30, -0.20, -0.10, 0.0, 0.10, 0.20, 0.30, 0.41, 0.52];
+      var width = 0, height = 0, dpr = 1;
+      var t = 0;
+      var scrollCurrent = window.scrollY || 0;
+      var lastTs = 0;
+
+      function drawFrame() {
+        ctx.clearRect(0, 0, width, height);
+        var step = width < 720 ? 26 : 22;
+        var cols = Math.ceil(width / step) + 1;
+        var rows = Math.ceil(height / step) + 1;
+        var grid = new Float32Array(cols * rows);
+
+        var sc = cfg.scale;
+        var driftX = -t * cfg.driftX;
+        var driftY = Math.sin(t * 0.22) * 18 + t * cfg.driftY + scrollCurrent * 0.24;
+        var morphT = t * 0.085;
+
+        for (var r = 0; r < rows; r++) {
+          var py = (r * step + driftY) * sc * cfg.anisoY;
+          var rowOff = r * cols;
+          for (var c = 0; c < cols; c++) {
+            var px = (c * step + driftX) * sc * cfg.anisoX;
+            var wx = fbm(px * cfg.warpScale + 5.2 + morphT * 0.35, py * cfg.warpScale + 1.3);
+            var wy = fbm(px * cfg.warpScale - 4.7, py * cfg.warpScale + 8.6 - morphT * 0.28);
+            grid[rowOff + c] = fbm(px + cfg.warpAmt * wx, py + cfg.warpAmt * wy);
+          }
+        }
+
+        for (var li = 0; li < LEVELS.length; li++) {
+          var level = LEVELS[li];
+          var isIndex = (li === 2 || li === 5 || li === 8);
+          ctx.beginPath();
+          ctx.lineWidth = isIndex ? 1.15 : 0.78;
+          ctx.strokeStyle = isIndex
+            ? 'rgba(29, 91, 110, 0.115)'
+            : 'rgba(28, 35, 33, 0.058)';
+
+          for (var r3 = 0; r3 < rows - 1; r3++) {
+            var yA = r3 * step;
+            var yB = yA + step;
+            var rowA = r3 * cols;
+            var rowB = rowA + cols;
+
+            for (var c3 = 0; c3 < cols - 1; c3++) {
+              var v0 = grid[rowA + c3];
+              var v1 = grid[rowA + c3 + 1];
+              var v2 = grid[rowB + c3 + 1];
+              var v3 = grid[rowB + c3];
+
+              var mask =
+                (v0 > level ? 8 : 0) |
+                (v1 > level ? 4 : 0) |
+                (v2 > level ? 2 : 0) |
+                (v3 > level ? 1 : 0);
+              if (mask === 0 || mask === 15) continue;
+
+              var xA = c3 * step;
+              var xB = xA + step;
+
+              var pts = [];
+              var b0 = v0 > level, b1 = v1 > level, b2 = v2 > level, b3 = v3 > level;
+              if (b0 !== b1) pts.push([xA + interp(v0, v1, level) * step, yA]);
+              if (b1 !== b2) pts.push([xB, yA + interp(v1, v2, level) * step]);
+              if (b2 !== b3) pts.push([xA + interp(v3, v2, level) * step, yB]);
+              if (b3 !== b0) pts.push([xA, yA + interp(v0, v3, level) * step]);
+
+              if (pts.length === 2) {
+                ctx.moveTo(pts[0][0], pts[0][1]);
+                ctx.lineTo(pts[1][0], pts[1][1]);
+              } else if (pts.length === 4) {
+                ctx.moveTo(pts[0][0], pts[0][1]);
+                ctx.lineTo(pts[1][0], pts[1][1]);
+                ctx.moveTo(pts[2][0], pts[2][1]);
+                ctx.lineTo(pts[3][0], pts[3][1]);
+              }
+            }
+          }
+          ctx.stroke();
+        }
+      }
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawFrame();
+      }
+
+      function loop(ts) {
+        if (!document.hidden && ts - lastTs >= 34) {
+          lastTs = ts;
+          t += 0.015;
+          var targetScroll = window.scrollY || 0;
+          scrollCurrent += (targetScroll - scrollCurrent) * 0.08;
+          drawFrame();
+        }
+        window.requestAnimationFrame(loop);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      if (!reducedMotion) {
+        window.requestAnimationFrame(loop);
+      }
     })();
   </script>
 
