@@ -194,12 +194,16 @@
   <section id="contacto" class="container">
     <h2 class="section-title">Contacto</h2>
     <div class="well" style="text-align: center;">
-      <p style="margin: 0 auto 20px;">
-        Si buscas conversar sobre investigación social aplicada, análisis de datos o People Analytics,
-        puedes escribirme directamente o revisar mis perfiles y CV.
+      <p style="margin: 0 auto 12px;">
+        Si buscas trabajar conmigo o conversar sobre investigación social aplicada y análisis de datos,
+        puedes escribirme por correo o revisar mis perfiles y CV.
+      </p>
+      <p style="margin: 0 auto 20px; color: var(--text);">
+        <strong>Correo:</strong>
+        <span style="font-family: var(--font-data); font-size: var(--fs-data);">aguzman7@uc.cl</span>
       </p>
       <div class="hero-links" style="justify-content: center; margin-top: 0;">
-        <a class="btn" href="mailto:aguzman7@uc.cl">aguzman7@uc.cl</a>
+        <button type="button" class="btn" id="copiar-correo" data-correo="aguzman7@uc.cl">Copiar correo</button>
         <a class="btn btn-outline" href="https://www.linkedin.com/in/alexander-guzmán-yañez-689122227" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn btn-outline" href="https://github.com/Alexanderguzman-ant" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn-outline" href="docs/CV_Alexander_Guzman.pdf" target="_blank" rel="noopener">Descargar CV</a>
@@ -219,6 +223,33 @@
         if (enlace) window.location.href = enlace.href;
       });
     });
+
+    (function () {
+      var btn = document.getElementById('copiar-correo');
+      if (!btn) return;
+      var timer = null;
+      function confirmar() {
+        clearTimeout(timer);
+        btn.textContent = 'Correo copiado';
+        timer = setTimeout(function () { btn.textContent = 'Copiar correo'; }, 2000);
+      }
+      btn.addEventListener('click', function () {
+        var correo = btn.getAttribute('data-correo');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(correo).then(confirmar);
+        } else {
+          var tmp = document.createElement('textarea');
+          tmp.value = correo;
+          tmp.style.position = 'fixed';
+          tmp.style.opacity = '0';
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand('copy');
+          document.body.removeChild(tmp);
+          confirmar();
+        }
+      });
+    })();
   </script>
 
   <script data-goatcounter="https://alexanderant.goatcounter.com/count"
