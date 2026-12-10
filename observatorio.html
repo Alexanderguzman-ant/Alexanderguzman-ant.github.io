@@ -394,14 +394,33 @@
 </head>
 <body>
 
-  <nav class="nav">
-    <a class="nav-brand" href="index.html">Alexander Guzmán</a>
-    <div class="nav-links">
-      <a href="index.html#inicio">Inicio</a>
-      <a href="index.html#proyectos">Proyectos</a>
-      <a href="index.html#sobre-mi">Sobre mí</a>
-      <a href="index.html#experiencia">Experiencia</a>
-      <a href="index.html#contacto">Contacto</a>
+  <nav class="nav" aria-label="Navegación principal">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="img/emblema-agy.png" alt="" width="38" height="38">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Alexander Guzmán</span>
+          <span class="brand-sub">Antropología aplicada</span>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#inicio">Inicio</a>
+        <a href="index.html#proyectos" class="active">Proyectos</a>
+        <a href="index.html#sobre-mi">Sobre mí</a>
+        <a href="index.html#experiencia">Experiencia</a>
+        <a href="index.html#contacto" class="nav-cta">Contacto</a>
+      </div>
     </div>
   </nav>
 
@@ -578,6 +597,22 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
     'use strict';
+
+    (function () {
+      var btn = document.getElementById('nav-toggle');
+      var links = document.getElementById('nav-links');
+      if (!btn || !links) return;
+      function setOpen(open) {
+        links.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.innerHTML = open
+          ? '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>'
+          : '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>';
+      }
+      btn.addEventListener('click', function () { setOpen(!links.classList.contains('open')); });
+      links.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    })();
 
     var REGIONES = {
       15: 'Arica y Parinacota', 1: 'Tarapacá', 2: 'Antofagasta', 3: 'Atacama',

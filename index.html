@@ -87,14 +87,33 @@
   <canvas class="topo-canvas" id="topo-canvas" aria-hidden="true"></canvas>
 
   <div class="page-layer">
-    <nav class="nav">
-      <a class="nav-brand" href="index.html">Alexander Guzmán</a>
-      <div class="nav-links">
-        <a href="#inicio">Inicio</a>
-        <a href="#proyectos">Proyectos</a>
-        <a href="#sobre-mi">Sobre mí</a>
-        <a href="#experiencia">Experiencia</a>
-        <a href="#contacto">Contacto</a>
+    <nav class="nav" aria-label="Navegación principal">
+      <div class="nav-inner">
+        <a class="nav-brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="img/emblema-agy.png" alt="" width="38" height="38">
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Alexander Guzmán</span>
+            <span class="brand-sub">Antropología aplicada</span>
+          </span>
+        </a>
+
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+
+        <div class="nav-links" id="nav-links">
+          <a href="#inicio" class="active">Inicio</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#sobre-mi">Sobre mí</a>
+          <a href="#experiencia">Experiencia</a>
+          <a href="#contacto" class="nav-cta">Contacto</a>
+        </div>
       </div>
     </nav>
 
@@ -102,14 +121,23 @@
       <!-- ============ INICIO ============ -->
       <section id="inicio" class="container">
         <div class="hero">
-          <img src="img/imgme.jpeg" alt="Foto de perfil de Alexander Guzmán">
+          <div class="hero-portrait-wrap">
+            <img class="hero-portrait" src="img/imgme.jpeg" alt="Foto de perfil de Alexander Guzmán">
+          </div>
           <div class="hero-text">
+            <div class="hero-kicker">Antropología aplicada · Métodos mixtos · Santiago, CL</div>
             <h1>Alexander Guzmán Yañez</h1>
             <h2>Antropólogo · Investigación social y análisis de datos</h2>
             <p>Antropólogo (PUC) especializado en métodos mixtos: etnografía, análisis de datos en R/Python y
             automatización de procesos. Transformo investigación social en instrumentos para la toma de decisiones.</p>
-            <div class="hero-links">
-              <a class="btn" href="#proyectos">Ver proyectos</a>
+            <div class="hero-pillars">
+              <span class="pillar-item"><span class="pillar-dot" style="background: var(--accent);"></span>Escucha en terreno</span>
+              <span class="pillar-item"><span class="pillar-dot" style="background: var(--secondary);"></span>Datos &amp; SIG</span>
+              <span class="pillar-item"><span class="pillar-dot" style="background: var(--text);"></span>Decisiones con evidencia</span>
+            </div>
+            <div class="hero-actions">
+              <a class="btn" href="#proyectos">Ver proyectos <span class="btn-arrow">→</span></a>
+              <a class="link-subtle" href="#contacto">Ir a contacto</a>
             </div>
           </div>
         </div>
@@ -320,6 +348,49 @@
 
   <script>
     (function () {
+      // Menú móvil y sección activa en navegación
+      var navToggle = document.getElementById('nav-toggle');
+      var navLinks = document.getElementById('nav-links');
+      if (navToggle && navLinks) {
+        function setMenuOpen(open) {
+          navLinks.classList.toggle('open', open);
+          navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          navToggle.innerHTML = open
+            ? '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>'
+            : '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>';
+        }
+        navToggle.addEventListener('click', function () {
+          setMenuOpen(!navLinks.classList.contains('open'));
+        });
+        navLinks.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () { setMenuOpen(false); });
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') setMenuOpen(false);
+        });
+
+        // Indicador de sección activa al hacer scroll
+        if ('IntersectionObserver' in window) {
+          var linksById = {};
+          navLinks.querySelectorAll('a[href^="#"]').forEach(function (a) {
+            linksById[a.getAttribute('href').slice(1)] = a;
+          });
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              var targetLink = linksById[entry.target.id];
+              if (!targetLink) return;
+              navLinks.querySelectorAll('a').forEach(function (x) { x.classList.remove('active'); });
+              targetLink.classList.add('active');
+            });
+          }, { rootMargin: '-30% 0px -55% 0px' });
+          Object.keys(linksById).forEach(function (id) {
+            var sec = document.getElementById(id);
+            if (sec) observer.observe(sec);
+          });
+        }
+      }
+
       // Conmutador de capa analítica
       var layerBtns = document.querySelectorAll('.layer-btn');
       var items = document.querySelectorAll('[data-category]');
