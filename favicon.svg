@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#9A4626"/>
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#F7F4EF" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" letter-spacing="1">AG</text>
+  <text x="41" y="50" text-anchor="middle" fill="#F7F4EF" font-family="Garamond, 'EB Garamond', 'Cormorant Garamond', 'Palatino Linotype', Georgia, serif" font-size="38" font-weight="500">G</text>
+  <text x="23.5" y="39" text-anchor="middle" fill="#F7F4EF" stroke="#9A4626" stroke-width="2.2" paint-order="stroke" font-family="Garamond, 'EB Garamond', 'Cormorant Garamond', 'Palatino Linotype', Georgia, serif" font-size="38" font-weight="500">A</text>
 </svg>
