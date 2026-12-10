@@ -147,22 +147,10 @@
       <section id="proyectos" class="container">
         <div class="section-kicker">Archivo de casos · Escucha social &amp; datos</div>
         <h2 class="section-title">Proyectos</h2>
-        <p style="text-align:center; color: var(--text-muted); max-width: 68ch; margin: 0 auto 22px;">
+        <p style="text-align:center; color: var(--text-muted); max-width: 68ch; margin: 0 auto 32px;">
           Casos de investigación social aplicada: evaluación y monitoreo de programas, diagnósticos
           territoriales y productos de datos para la toma de decisiones.
         </p>
-
-        <div class="layer-switch-wrap">
-          <div class="layer-switch" role="tablist" aria-label="Filtrar capa analítica">
-            <button type="button" class="layer-btn active" data-layer="all">Todas las capas</button>
-            <button type="button" class="layer-btn" data-layer="etno">
-              <span class="dot-swatch" style="background: var(--accent);"></span>Etnografía
-            </button>
-            <button type="button" class="layer-btn" data-layer="datos">
-              <span class="dot-swatch" style="background: var(--secondary);"></span>Datos &amp; SIG
-            </button>
-          </div>
-        </div>
 
         <div class="editorial-stack">
           <article class="editorial-card" data-category="etno">
@@ -390,24 +378,6 @@
           });
         }
       }
-
-      // Conmutador de capa analítica
-      var layerBtns = document.querySelectorAll('.layer-btn');
-      var items = document.querySelectorAll('[data-category]');
-      layerBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          layerBtns.forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          var target = btn.getAttribute('data-layer');
-          items.forEach(function (el) {
-            if (target === 'all' || el.getAttribute('data-category') === target) {
-              el.classList.remove('dimmed');
-            } else {
-              el.classList.add('dimmed');
-            }
-          });
-        });
-      });
 
       // Copiar correo al portapapeles
       var btnCorreo = document.getElementById('copiar-correo');
