@@ -1270,6 +1270,8 @@ body {
 .postit.caution li::before { color: var(--text); }
 
 .deck-controls {
+  grid-column: 1 / -1;
+  grid-row: 2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1354,6 +1356,7 @@ body {
     grid-column: 1;
     grid-row: auto;
     height: 310px;
+    overflow: hidden;
     order: 1;
   }
   .photo-card {
@@ -1372,6 +1375,13 @@ body {
   .cover-overlay { padding: 18px 20px; }
   .cover-overlay h1 { font-size: 22px; }
   .cover-sub { font-size: 13.5px; }
+  .deck-controls {
+    grid-column: 1;
+    grid-row: auto;
+    order: 2;
+    margin-top: 2px;
+    gap: 10px;
+  }
   .side-col,
   .side-col.left,
   .side-col.right {
@@ -1381,8 +1391,8 @@ body {
     padding: 0;
     transform: none;
   }
-  .side-col.left { order: 2; }
-  .side-col.right { order: 3; }
+  .side-col.left { order: 3; }
+  .side-col.right { order: 4; }
   .postit.tilt-l,
   .postit.tilt-r { transform: none; }
 }
@@ -1496,6 +1506,10 @@ footer {
     width: calc(100% - 28px);
     height: 254px;
   }
+  .deck-arrow { width: 34px; height: 34px; font-size: 15px; }
+  .deck-dots { gap: 5px; }
+  .dot { width: 7px; height: 7px; }
+  .dot.active { width: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
