@@ -94,7 +94,7 @@ body {
 .nav {
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 1200;
   background: rgba(247, 244, 239, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
