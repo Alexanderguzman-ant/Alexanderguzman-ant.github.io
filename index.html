@@ -81,7 +81,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&text=ALEXANDERGUZM%C3%81N&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261210-2">
+  <link rel="stylesheet" href="styles.css?v=20261210-3">
 </head>
 <body>
 
@@ -305,25 +305,57 @@
 
   <!-- ============ CONTACTO ============ -->
   <section id="contacto" class="container">
-    <h2 class="section-title">Contacto</h2>
-    <div class="well" style="text-align: center;">
-      <p style="margin: 0 auto 12px;">
-        Si buscas trabajar conmigo o conversar sobre investigación social aplicada y análisis de datos,
-        puedes escribirme por correo o revisar mis perfiles y CV.
-      </p>
-      <p style="margin: 0 auto 20px; color: var(--text);">
-        <strong>Correo:</strong>
-        <span style="font-family: var(--font-data); font-size: var(--fs-data);">aguzman7@uc.cl</span>
-      </p>
-      <div class="hero-links" style="justify-content: center; margin-top: 0;">
-        <button type="button" class="btn" id="copiar-correo" data-correo="aguzman7@uc.cl">Copiar correo</button>
-        <a class="btn btn-outline btn-icon" href="https://www.linkedin.com/in/alexander-guzmán-yañez-689122227" target="_blank" rel="noopener" aria-label="LinkedIn de Alexander Guzmán" title="LinkedIn">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-        </a>
-        <a class="btn btn-outline btn-icon" href="https://github.com/Alexanderguzman-ant" target="_blank" rel="noopener" aria-label="GitHub de Alexander Guzmán" title="GitHub">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
-        </a>
-        <a class="btn btn-outline" href="docs/CV_Alexander_Guzman.pdf" target="_blank" rel="noopener">Descargar CV</a>
+    <div class="contact-box">
+      <div class="contact-head">
+        <div class="section-kicker">Contacto</div>
+        <h2 class="section-title">Buzón de mensajes</h2>
+        <p class="contact-lead">
+          Si buscas trabajar conmigo o conversar sobre investigación social aplicada y análisis de datos,
+          escríbeme desde aquí o revisa mis perfiles y CV.
+        </p>
+      </div>
+
+      <div class="contact-card">
+        <form class="contact-form" id="contact-form" action="https://formspree.io/f/xkjbjnqg" method="POST">
+          <input type="hidden" name="_subject" value="Nuevo mensaje desde portafolio — Alexander Guzmán">
+          <input type="text" name="_gotcha" class="contact-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="contact-row">
+            <div class="contact-field">
+              <label for="contact-name">Nombre</label>
+              <input id="contact-name" name="name" type="text" placeholder="Tu nombre" autocomplete="name" required>
+            </div>
+            <div class="contact-field">
+              <label for="contact-email">Correo</label>
+              <input id="contact-email" name="email" type="email" placeholder="nombre@organizacion.cl" autocomplete="email" required>
+            </div>
+          </div>
+
+          <div class="contact-field">
+            <label for="contact-message">Mensaje</label>
+            <textarea id="contact-message" name="message" placeholder="Cuéntame brevemente sobre el proyecto, equipo o consulta..." required></textarea>
+          </div>
+
+          <div class="contact-footer">
+            <span class="contact-hint">Respuesta directa por correo</span>
+            <button type="submit" class="btn" id="contact-submit">Enviar mensaje →</button>
+          </div>
+
+          <div class="contact-status" id="contact-status" role="status" aria-live="polite"></div>
+        </form>
+
+        <div class="contact-links">
+          <span class="contact-links-label">Perfiles y currículum</span>
+          <div class="social-row">
+            <a class="btn btn-outline btn-icon" href="https://www.linkedin.com/in/alexander-guzmán-yañez-689122227" target="_blank" rel="noopener" aria-label="LinkedIn de Alexander Guzmán" title="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a class="btn btn-outline btn-icon" href="https://github.com/Alexanderguzman-ant" target="_blank" rel="noopener" aria-label="GitHub de Alexander Guzmán" title="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+            </a>
+            <a class="btn btn-outline" href="docs/CV_Alexander_Guzman.pdf" target="_blank" rel="noopener">Descargar CV</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -381,30 +413,39 @@
         }
       }
 
-      // Copiar correo al portapapeles
-      var btnCorreo = document.getElementById('copiar-correo');
-      if (btnCorreo) {
-        var timer = null;
-        function confirmar() {
-          clearTimeout(timer);
-          btnCorreo.textContent = 'Correo copiado';
-          timer = setTimeout(function () { btnCorreo.textContent = 'Copiar correo'; }, 2000);
-        }
-        btnCorreo.addEventListener('click', function () {
-          var correo = btnCorreo.getAttribute('data-correo');
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(correo).then(confirmar);
-          } else {
-            var tmp = document.createElement('textarea');
-            tmp.value = correo;
-            tmp.style.position = 'fixed';
-            tmp.style.opacity = '0';
-            document.body.appendChild(tmp);
-            tmp.select();
-            document.execCommand('copy');
-            document.body.removeChild(tmp);
-            confirmar();
-          }
+      // Buzón de contacto (Formspree con confirmación en línea sin salir de la página)
+      var contactForm = document.getElementById('contact-form');
+      if (contactForm && window.fetch) {
+        var submitBtn = document.getElementById('contact-submit');
+        var statusBox = document.getElementById('contact-status');
+        contactForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var originalText = submitBtn.textContent;
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Enviando...';
+          statusBox.classList.remove('is-visible', 'is-error');
+          statusBox.textContent = '';
+
+          fetch(contactForm.action, {
+            method: 'POST',
+            body: new FormData(contactForm),
+            headers: { 'Accept': 'application/json' }
+          }).then(function (res) {
+            if (res.ok) {
+              statusBox.textContent = 'Mensaje enviado. Gracias por escribir, te responderé a la brevedad.';
+              statusBox.classList.add('is-visible');
+              contactForm.reset();
+            } else {
+              statusBox.textContent = 'No se pudo enviar el mensaje. Revisa los campos o inténtalo nuevamente.';
+              statusBox.classList.add('is-visible', 'is-error');
+            }
+          }).catch(function () {
+            statusBox.textContent = 'Error de conexión al enviar. Inténtalo de nuevo en unos segundos.';
+            statusBox.classList.add('is-visible', 'is-error');
+          }).finally(function () {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+          });
         });
       }
 
