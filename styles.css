@@ -431,6 +431,23 @@ body {
   .btn-outline:hover { background: var(--accent); color: #FFFFFF; }
 }
 
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  min-width: 44px;
+  min-height: 44px;
+  line-height: 1;
+}
+
+.btn-icon svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  fill: currentColor;
+}
+
 /* ---------- Wells y listas ---------- */
 .well {
   background: rgba(255, 255, 255, 0.93);
