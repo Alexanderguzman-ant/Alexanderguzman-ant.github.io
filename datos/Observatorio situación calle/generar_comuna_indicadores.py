@@ -1,9 +1,9 @@
 """Regenera assets/observatorio/comuna_indicadores.json desde los microdatos
 del Censo 2024 y la cartilla IGVUST comunal (MDS).
 
-Uso (desde esta carpeta):
+Uso (desde la raíz del repositorio o desde esta carpeta):
 
-    python generar_comuna_indicadores.py <ruta/personas_censo2024.parquet>
+    python "datos/Observatorio situación calle/generar_comuna_indicadores.py" <ruta/personas_censo2024.parquet>
 
 Entradas:
 
@@ -30,19 +30,23 @@ Definiciones (identicas a las del analisis original en R):
     en el microdato (denominadores pequenos, tasa inestable segun INE);
     None en comunas sin PSC (la tasa no aplica).
 
-Salida: ../assets/observatorio/comuna_indicadores.json (una entrada por
-comuna, ordenada por codigo CUT).
+Salida: assets/observatorio/comuna_indicadores.json (resuelta respecto a la
+raíz del repositorio; una entrada por comuna, ordenada por codigo CUT).
 """
 
 import json
 import math
+from pathlib import Path
 import sys
 
 import pandas as pd
 
-PARQUET = sys.argv[1] if len(sys.argv) > 1 else "personas_censo2024.parquet"
-IGVUST = "202510_igvust_comunal_cuartil.xlsx"
-SALIDA = "../assets/observatorio/comuna_indicadores.json"
+BASE = Path(__file__).resolve().parent   # datos/Observatorio situación calle/
+RAIZ = BASE.parent.parent                # raíz del repositorio
+
+PARQUET = Path(sys.argv[1]) if len(sys.argv) > 1 else BASE / "personas_censo2024.parquet"
+IGVUST = BASE / "202510_igvust_comunal_cuartil.xlsx"
+SALIDA = RAIZ / "assets" / "observatorio" / "comuna_indicadores.json"
 
 COLS = ["comuna", "tipo_operativo", "sexo", "edad", "discapacidad",
         "escolaridad", "comuna_bajo_umbral"]
