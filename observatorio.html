@@ -1018,16 +1018,13 @@
       if (d.bajo_umbral) {
         razonTxt = 'No comparable (*)';
       } else if (d.psc_x1000 != null && ctx.tasaNac > 0) {
-        var ratio = d.psc_x1000 / ctx.tasaNac;
-        if (ratio >= 1.5) {
-          razonTxt = ratio.toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) +
-            ' veces promedio país <span class="popup-sub">(' + ctx.tasaNacTxt + ')</span>';
-        } else if (ratio >= 1.05) {
-          razonTxt = '+' + Math.round((ratio - 1) * 100) + '% sobre promedio país <span class="popup-sub">(' + ctx.tasaNacTxt + ')</span>';
-        } else if (ratio > 0.95) {
-          razonTxt = 'En promedio país <span class="popup-sub">(' + ctx.tasaNacTxt + ')</span>';
+        var diffPct = Math.round(((d.psc_x1000 / ctx.tasaNac) - 1) * 100);
+        if (diffPct > 0) {
+          razonTxt = '+' + diffPct + '% sobre promedio país <span class="popup-sub">(' + ctx.tasaNacTxt + ')</span>';
+        } else if (diffPct < 0) {
+          razonTxt = Math.abs(diffPct) + '% bajo promedio país <span class="popup-sub">(' + ctx.tasaNacTxt + ')</span>';
         } else {
-          razonTxt = Math.round((1 - ratio) * 100) + '% bajo promedio país <span class="popup-sub">(' + ctx.tasaNacTxt + ')</span>';
+          razonTxt = 'Igual al promedio país <span class="popup-sub">(' + ctx.tasaNacTxt + ')</span>';
         }
       }
       var edadTxt = d.edad_promedio != null
