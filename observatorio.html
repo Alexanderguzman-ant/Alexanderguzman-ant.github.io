@@ -25,14 +25,14 @@
   <style>
     /* ---------- Observatorio territorial ---------- */
     .obs-container {
-      max-width: 1220px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 28px 24px 36px;
+      padding: 20px 24px 28px;
     }
 
     .obs-header {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
 
     .obs-kicker {
@@ -67,22 +67,22 @@
       background: var(--bg-panel);
       border: var(--border-w) solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 14px 16px;
-      margin-bottom: 18px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow-sm);
     }
 
     .controls-grid {
       display: grid;
       grid-template-columns: 1fr 1fr 1.15fr;
-      gap: 12px;
+      gap: 10px;
       align-items: end;
     }
 
     .ctrl-field {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
       position: relative;
     }
 
@@ -106,14 +106,14 @@
     .ctrl-field select,
     .ctrl-field input[type="text"] {
       width: 100%;
-      height: 40px;
+      height: 36px;
       background: var(--bg);
       color: var(--text);
       border: var(--border-w) solid var(--border-strong);
       border-radius: var(--radius-md);
-      padding: 0 12px;
+      padding: 0 11px;
       font-family: var(--font-body);
-      font-size: 14.5px;
+      font-size: 14px;
       transition: border-color 160ms ease-out, background-color 160ms ease-out, box-shadow 160ms ease-out;
     }
 
@@ -201,14 +201,14 @@
 
     /* Sub-barra activa: miga de pan + reset */
     .scope-strip {
-      margin-top: 12px;
-      padding-top: 10px;
+      margin-top: 8px;
+      padding-top: 8px;
       border-top: var(--border-w) solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .breadcrumbs {
@@ -262,9 +262,9 @@
     /* Layout principal: mapa + panel */
     .obs-layout {
       display: grid;
-      grid-template-columns: 1.18fr 1fr;
-      gap: 20px;
-      align-items: start;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 16px;
+      align-items: stretch;
     }
 
     /* Aislamiento de z-index: encierra las capas internas de Leaflet (200–1000) bajo .nav (1200) */
@@ -272,15 +272,18 @@
       position: relative;
       z-index: 1;
       isolation: isolate;
+      display: flex;
+      flex-direction: column;
       background: var(--bg-panel);
       border: var(--border-w) solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 12px;
+      padding: 10px;
       box-shadow: var(--shadow-sm);
     }
 
     #mapa {
-      height: 620px;
+      flex: 1 1 auto;
+      min-height: 510px;
       border-radius: 10px;
       background: #172125;
       border: var(--border-w) solid var(--border);
@@ -321,7 +324,7 @@
       background: var(--bg-panel);
       border: var(--border-w) solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 20px 22px;
+      padding: 14px 16px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -330,14 +333,14 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .panel-box h2 {
       font-family: var(--font-display);
-      font-size: 21px;
+      font-size: 19px;
       font-weight: 500;
-      line-height: 1.24;
+      line-height: 1.22;
       color: var(--text);
     }
 
@@ -346,7 +349,7 @@
       font-size: 11px;
       color: var(--secondary);
       background: var(--secondary-soft);
-      padding: 3px 9px;
+      padding: 2px 9px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
@@ -354,72 +357,72 @@
 
     .kpis {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 12px;
     }
 
-    .kpis.impar #kpi-extra { grid-column: 1 / -1; }
+    .kpis.impar #kpi-extra { grid-column: span 2; }
 
     .kpi-nota {
       color: var(--accent);
       background: var(--accent-soft);
       border-left: 3px solid var(--accent);
       border-radius: var(--radius-sm);
-      padding: 7px 10px;
-      font-size: 12.5px;
-      margin: -8px 0 16px;
+      padding: 6px 9px;
+      font-size: 12px;
+      margin: -6px 0 10px;
     }
 
     .kpi {
       background: var(--bg);
       border: var(--border-w) solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
+      border-radius: 8px;
+      padding: 8px 10px;
     }
 
     .kpi .valor {
       font-family: var(--font-data);
-      font-size: 21px;
+      font-size: 17px;
       font-weight: 600;
       color: var(--secondary);
       font-variant-numeric: tabular-nums;
-      line-height: 1.2;
+      line-height: 1.18;
     }
 
     .kpi .etiqueta {
-      font-size: 12.5px;
+      font-size: 11.5px;
       color: var(--text-muted);
-      margin-top: 3px;
-      line-height: 1.32;
+      margin-top: 2px;
+      line-height: 1.25;
     }
 
     /* Top 10 dinámico y clicable */
     .tops-wrap {
       border-top: var(--border-w) solid var(--border);
-      padding-top: 16px;
+      padding-top: 10px;
     }
 
     .tops-meta {
       font-family: var(--font-data);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-subtle);
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .tops {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 14px;
     }
 
     .tops h3 {
       font-family: var(--font-body);
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--text);
-      margin-bottom: 10px;
-      line-height: 1.3;
+      margin-bottom: 6px;
+      line-height: 1.25;
     }
 
     .top10-row {
@@ -428,9 +431,9 @@
       text-align: left;
       background: transparent;
       border: none;
-      padding: 4px 6px;
-      margin: 0 -6px 4px;
-      border-radius: 6px;
+      padding: 2px 6px;
+      margin: 0 -6px 2px;
+      border-radius: 5px;
       cursor: pointer;
       font-family: inherit;
       transition: background-color 140ms ease-out;
@@ -443,8 +446,8 @@
       display: flex;
       justify-content: space-between;
       gap: 6px;
-      font-size: 13px;
-      margin-bottom: 3px;
+      font-size: 12px;
+      margin-bottom: 2px;
     }
 
     .top10-row .lbl b {
@@ -457,7 +460,7 @@
 
     .top10-row .lbl span {
       font-family: var(--font-data);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
       flex-shrink: 0;
@@ -466,7 +469,7 @@
     .top10-bar {
       background: var(--bg-elevated);
       border-radius: 999px;
-      height: 7px;
+      height: 5px;
       overflow: hidden;
     }
 
@@ -480,9 +483,9 @@
 
     .top-nota {
       color: var(--text-subtle);
-      font-size: 12px;
-      margin-top: 10px;
-      line-height: 1.45;
+      font-size: 11.5px;
+      margin-top: 8px;
+      line-height: 1.38;
     }
 
     /* Popup comunal */
@@ -625,7 +628,9 @@
     @media (max-width: 960px) {
       .controls-grid { grid-template-columns: 1fr; gap: 10px; }
       .obs-layout { grid-template-columns: 1fr; }
-      #mapa { height: 54vh; min-height: 360px; }
+      #mapa { flex: none; height: 54vh; min-height: 360px; }
+      .kpis { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .kpis.impar #kpi-extra { grid-column: 1 / -1; }
       .tops { grid-template-columns: 1fr; gap: 18px; }
     }
 
