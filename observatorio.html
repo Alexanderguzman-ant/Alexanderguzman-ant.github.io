@@ -1014,11 +1014,22 @@
         ? (shareReg >= 99.95 ? '100%' : shareReg.toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%')
         : 's/d';
       var rankNac = ctx.rankPscNac[cod];
-      var razonTxt = d.bajo_umbral
-        ? fmtTasa(d.psc_x1000) + ' *'
-        : (d.psc_x1000 != null
-            ? fmtTasa(d.psc_x1000) + ' <span class="popup-sub">(' + (d.psc_x1000 / ctx.tasaNac).toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '× país)</span>'
-            : 's/d');
+      var razonTxt = 's/d';
+      if (d.bajo_umbral) {
+        razonTxt = 'No comparable (*)';
+      } else if (d.psc_x1000 != null && ctx.tasaNac > 0) {
+        var ratio = d.psc_x1000 / ctx.tasaNac;
+        if (ratio >= 1.5) {
+          razonTxt = ratio.toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) +
+            ' veces el promedio país <span class="popup-sub">(' + ctx.tasaNacTxt + ')</span>';
+        } else if (ratio >= 1.05) {
+          razonTxt = '+' + Math.round((ratio - 1) * 100) + '% sobre el país <span class="popup-sub">(' + ctx.tasaNacTxt + ')</span>';
+        } else if (ratio > 0.95) {
+          razonTxt = 'En línea con el país <span class="popup-sub">(' + ctx.tasaNacTxt + ')</span>';
+        } else {
+          razonTxt = Math.round((1 - ratio) * 100) + '% bajo el país <span class="popup-sub">(' + ctx.tasaNacTxt + ')</span>';
+        }
+      }
       var edadTxt = d.edad_promedio != null
         ? d.edad_promedio.toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' años <span class="popup-sub">(país: ' + ctx.edadNacTxt + ')</span>'
         : 's/d';
@@ -1069,6 +1080,7 @@
           conPsc: conPsc,
           sinPsc: cods.length - conPsc,
           tasaNac: 1000 * totalPsc / POB_NACIONAL,
+          tasaNacTxt: fmtTasa(1000 * totalPsc / POB_NACIONAL),
           edadNacTxt: nEdad ? (wEdad / nEdad).toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : 's/d',
           pscPorReg: pscPorReg,
           rankPscNac: rankPscNac
@@ -1180,7 +1192,23 @@
           });
         }
       }).addTo(mapa);
-      mapa.fitBounds(capaComunas.getBounds());
+
+      // Excluir islas oceánicas (Juan Fernández 5104, Isla de Pascua 5201) del encuadre automático
+      // nacional y de la Región de Valparaíso; al seleccionarlas como comuna, sí hacen zoom directo.
+      var ISLAS_OCEANICAS = { 5104: true, 5201: true };
+      function boundsContinentales(reg) {
+        var bounds = L.latLngBounds([]);
+        capaComunas.eachLayer(function (layer) {
+          var codNum = layer.feature.properties.cod_com;
+          if (ISLAS_OCEANICAS[codNum]) return;
+          if (reg != null && Math.floor(codNum / 1000) !== reg) return;
+          bounds.extend(layer.getBounds());
+        });
+        return bounds;
+      }
+
+      var initBounds = boundsContinentales(null);
+      if (initBounds.isValid()) mapa.fitBounds(initBounds, { padding: [16, 16] });
 
       // Etiquetas de lugares sobre el coroplético
       mapa.createPane('labels');
@@ -1385,7 +1413,8 @@
         state.cod = null;
         mapa.closePopup();
         quitarResalte();
-        mapa.fitBounds(capaComunas.getBounds());
+        var b = boundsContinentales(null);
+        if (b.isValid()) mapa.fitBounds(b, { padding: [16, 16] });
         syncPanels();
       }
 
@@ -1396,14 +1425,9 @@
         mapa.closePopup();
         quitarResalte();
 
-        var grupo = L.featureGroup();
-        capaComunas.eachLayer(function (layer) {
-          if (Math.floor(layer.feature.properties.cod_com / 1000) === state.reg) {
-            grupo.addLayer(L.rectangle(layer.getBounds()));
-          }
-        });
-        if (grupo.getLayers().length) {
-          mapa.fitBounds(grupo.getBounds(), { padding: [20, 20] });
+        var b = boundsContinentales(state.reg);
+        if (b.isValid()) {
+          mapa.fitBounds(b, { padding: [20, 20] });
         }
         syncPanels();
       }
