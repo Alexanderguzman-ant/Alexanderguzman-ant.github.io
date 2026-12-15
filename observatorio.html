@@ -488,18 +488,44 @@
       line-height: 1.38;
     }
 
-    /* Popup comunal */
+    /* Popup comunal (lectura territorial comparativa) */
+    .popup-comuna { min-width: 220px; }
+
     .popup-comuna h4 {
       font-family: var(--font-display);
       font-size: 15.5px;
-      margin-bottom: 6px;
+      margin: 0 0 2px;
       color: var(--text);
+      line-height: 1.2;
     }
 
-    .popup-comuna table { font-size: 13px; border-collapse: collapse; }
-    .popup-comuna td { padding: 2px 4px; }
-    .popup-comuna td:first-child { color: var(--text-muted); padding-left: 0; }
-    .popup-comuna td:last-child { font-variant-numeric: tabular-nums; }
+    .popup-comuna .popup-reg {
+      font-family: var(--font-data);
+      font-size: 10.5px;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 7px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .popup-comuna .popup-cero {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-left: 2.5px solid var(--border-strong);
+      padding: 4px 7px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .popup-comuna table { width: 100%; font-size: 12.5px; border-collapse: collapse; }
+    .popup-comuna td { padding: 2.5px 4px; vertical-align: top; }
+    .popup-comuna td:first-child { color: var(--text-muted); padding-left: 0; white-space: nowrap; }
+    .popup-comuna td:last-child { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; color: var(--text); }
+    .popup-comuna .popup-sub { color: var(--text-subtle); font-weight: 400; font-size: 11px; }
+    .popup-comuna .popup-nota { font-size: 11px; color: var(--accent); margin-top: 5px; line-height: 1.3; }
 
     /* Resumen del análisis estadístico */
     .resumen-analisis {
@@ -961,24 +987,54 @@
       return mejor;
     }
 
-    function popupHtml(d, cod) {
-      var nombre = d && d.comuna ? d.comuna : 'Comuna ' + cod;
+    function popupHtml(d, cod, ctx, nombreGeo) {
+      var nombre = nombreGeo || (d && d.comuna ? d.comuna : 'Comuna ' + cod);
       if (!d) return '<div class="popup-comuna"><h4>' + nombre + '</h4>Sin datos</div>';
+      var regCod = Math.floor(parseInt(cod, 10) / 1000);
+      var regNombre = REGIONES[regCod] || d.region || '';
+      var igTxt = d.c_ig_nac != null
+        ? 'Q' + d.c_ig_nac + ' · #' + d.rank_nac + ' <span class="popup-sub">de ' + ctx.totalComunas + '</span>'
+        : 's/d';
+
+      var html = '<div class="popup-comuna"><h4>' + nombre + '</h4>' +
+        '<div class="popup-reg">' + regNombre + '</div>';
+
+      if (!(d.n_psc > 0)) {
+        html += '<div class="popup-cero"><b>Sin registros de PSC</b> en Censo 2024 <span class="popup-sub">(1 de ' + ctx.sinPsc + ' comunas)</span></div>';
+        html += '<table>' +
+          '<tr><td>IGVUST nacional</td><td><b>' + igTxt + '</b></td></tr>' +
+          '<tr><td>Población censada</td><td><b>' + (d.pob_total != null ? fmt(d.pob_total) : 's/d') + '</b></td></tr>' +
+          '</table></div>';
+        return html;
+      }
+
+      var pscReg = ctx.pscPorReg[regCod] || 0;
+      var shareReg = pscReg > 0 ? (100 * d.n_psc / pscReg) : null;
+      var shareTxt = shareReg != null
+        ? (shareReg >= 99.95 ? '100%' : shareReg.toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%')
+        : 's/d';
+      var rankNac = ctx.rankPscNac[cod];
+      var razonTxt = d.bajo_umbral
+        ? fmtTasa(d.psc_x1000) + ' *'
+        : (d.psc_x1000 != null
+            ? fmtTasa(d.psc_x1000) + ' <span class="popup-sub">(' + (d.psc_x1000 / ctx.tasaNac).toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '× país)</span>'
+            : 's/d');
+      var edadTxt = d.edad_promedio != null
+        ? d.edad_promedio.toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' años <span class="popup-sub">(país: ' + ctx.edadNacTxt + ')</span>'
+        : 's/d';
+
       var filas = [
-        ['Personas en calle', d.n_psc > 0 ? fmt(d.n_psc) : 'Sin registro'],
-        ['Población comunal', d.pob_total != null ? fmt(d.pob_total) : 's/d'],
-        ['PSC por 1.000 hab.', d.psc_x1000 != null ? fmtTasa(d.psc_x1000) + (d.bajo_umbral ? ' *' : '') : 's/d'],
-        ['Cuartil vulnerabilidad', d.c_ig_nac != null ? d.c_ig_nac + ' de 4' : 's/d'],
-        ['Escolaridad promedio', d.escolaridad_promedio != null ? fmtPct(d.escolaridad_promedio).replace('%', ' años') : 's/d'],
-        ['% discapacidad', d.pct_discapacidad != null ? fmtPct(d.pct_discapacidad) : 's/d'],
-        ['% hombres', d.pct_hombres != null ? fmtPct(d.pct_hombres) : 's/d'],
-        ['% mujeres', d.pct_hombres != null ? fmtPct(100 - d.pct_hombres) : 's/d']
+        ['IGVUST nacional', igTxt],
+        ['Peso en región', shareTxt + ' <span class="popup-sub">de las PSC</span>'],
+        ['Puesto en Chile', rankNac ? '#' + rankNac + ' <span class="popup-sub">de ' + ctx.conPsc + ' con PSC</span>' : 's/d'],
+        ['Tasa vs. país', razonTxt],
+        ['Edad promedio', edadTxt]
       ];
-      var html = '<div class="popup-comuna"><h4>' + nombre + '</h4><table>';
+      html += '<table>';
       filas.forEach(function (f) { html += '<tr><td>' + f[0] + '</td><td><b>' + f[1] + '</b></td></tr>'; });
       html += '</table>';
       if (d.bajo_umbral) {
-        html += '<div style="font-size:11px; color:#66706C; margin-top:4px;">* tasa inestable: población bajo umbral estadístico (INE)</div>';
+        html += '<div class="popup-nota">* Tasa bajo umbral estadístico INE: no comparable por denominador pequeño.</div>';
       }
       return html + '</div>';
     }
@@ -989,6 +1045,35 @@
     ]).then(function (res) {
       var geojson = res[0], datos = res[1];
       var POB_NACIONAL = 18480432;
+
+      // Contexto comparativo nacional y regional para las tarjetas del mapa
+      var ctxPopup = (function () {
+        var totalPsc = 0, wEdad = 0, nEdad = 0, conPsc = 0, pscPorReg = {}, listaPos = [];
+        var cods = Object.keys(datos);
+        cods.forEach(function (k) {
+          var d = datos[k];
+          var reg = Math.floor(parseInt(k, 10) / 1000);
+          pscPorReg[reg] = (pscPorReg[reg] || 0) + (d.n_psc || 0);
+          totalPsc += (d.n_psc || 0);
+          if (d.n_psc > 0) {
+            conPsc++;
+            listaPos.push([k, d.n_psc]);
+            if (d.edad_promedio != null) { wEdad += d.edad_promedio * d.n_psc; nEdad += d.n_psc; }
+          }
+        });
+        listaPos.sort(function (a, b) { return b[1] - a[1]; });
+        var rankPscNac = {};
+        listaPos.forEach(function (item, idx) { rankPscNac[item[0]] = idx + 1; });
+        return {
+          totalComunas: cods.length,
+          conPsc: conPsc,
+          sinPsc: cods.length - conPsc,
+          tasaNac: 1000 * totalPsc / POB_NACIONAL,
+          edadNacTxt: nEdad ? (wEdad / nEdad).toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : 's/d',
+          pscPorReg: pscPorReg,
+          rankPscNac: rankPscNac
+        };
+      })();
 
       var norm = function (s) {
         return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -1079,7 +1164,7 @@
         onEachFeature: function (feature, layer) {
           var cod = String(feature.properties.cod_com);
           capasPorCod[cod] = layer;
-          layer.bindPopup(popupHtml(datos[cod], cod));
+          layer.bindPopup(popupHtml(datos[cod], cod, ctxPopup, feature.properties.comuna));
           layer.on('click', function () {
             selectComuna(cod, { zoomTo: false, openPopup: false });
           });
