@@ -764,7 +764,7 @@
                 <div id="top10-tasa"></div>
               </div>
             </div>
-            <p class="top-nota">El ranking por tasa excluye las comunas bajo el umbral de publicación
+            <p class="top-nota" id="top-nota">El ranking por tasa excluye las comunas bajo el umbral de publicación
             del INE (*), por la inestabilidad de sus denominadores pequeños.</p>
           </div>
         </div>
@@ -1217,8 +1217,17 @@
         }).join('');
       }
 
+      function fmtListaNombres(arr) {
+        var nombres = arr.map(function (c) { return c.nombre; });
+        if (nombres.length <= 1) return nombres[0] || '';
+        return nombres.slice(0, -1).join(', ') + ' y ' + nombres[nombres.length - 1];
+      }
+
       function renderRankings() {
-        var conPsc = getComunasEnAlcance().filter(function (c) { return c.dato && c.dato.n_psc > 0; });
+        var alcance = getComunasEnAlcance();
+        var conPsc = alcance.filter(function (c) { return c.dato && c.dato.n_psc > 0; });
+        var sinPsc = alcance.filter(function (c) { return !c.dato || !(c.dato.n_psc > 0); });
+        var exclTasa = conPsc.filter(function (c) { return c.dato.bajo_umbral; });
         var topN = conPsc.slice().sort(function (a, b) { return b.dato.n_psc - a.dato.n_psc; }).slice(0, 10);
         var topT = conPsc.filter(function (c) { return c.dato.psc_x1000 != null && !c.dato.bajo_umbral; })
           .sort(function (a, b) { return b.dato.psc_x1000 - a.dato.psc_x1000; }).slice(0, 10);
@@ -1232,6 +1241,29 @@
 
         renderTop10('top10-n', topN, function (c) { return c.dato.n_psc; }, fmt);
         renderTop10('top10-tasa', topT, function (c) { return c.dato.psc_x1000; }, fmtTasa);
+
+        var notaEl = document.getElementById('top-nota');
+        if (notaEl) {
+          if (state.reg) {
+            var partes = [];
+            if (sinPsc.length) {
+              partes.push(sinPsc.length <= 6
+                ? 'Sin registros de PSC (' + sinPsc.length + ' de ' + alcance.length + '): ' + fmtListaNombres(sinPsc) + '.'
+                : 'Sin registros de PSC en esta región: ' + sinPsc.length + ' de ' + alcance.length + ' comunas.');
+            }
+            if (exclTasa.length) {
+              partes.push((exclTasa.length === 1 ? 'Excluida' : 'Excluidas') +
+                ' del ranking por tasa por umbral INE (*): ' + fmtListaNombres(exclTasa) + '.');
+            }
+            notaEl.textContent = partes.length
+              ? partes.join(' ')
+              : 'Todas las comunas de esta región (' + alcance.length + ') registran PSC y superan el umbral estadístico del INE.';
+          } else {
+            notaEl.textContent = 'El ranking incluye solo comunas con registros (se omiten ' + sinPsc.length +
+              ' sin registros de PSC) y el de tasa excluye además ' + exclTasa.length +
+              ' comunas bajo umbral estadístico del INE (*) por denominadores pequeños.';
+          }
+        }
       }
 
       function syncPanels() {
