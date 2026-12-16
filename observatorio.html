@@ -729,7 +729,7 @@
           </div>
 
           <div class="ctrl-field">
-            <label for="sel-comuna">Comuna <span class="ctrl-count" id="lbl-comuna-count">345 comunas</span></label>
+            <label for="sel-comuna">Comuna <span class="ctrl-count" id="lbl-comuna-count">346 comunas</span></label>
             <select id="sel-comuna">
               <option value="">Todas las comunas…</option>
             </select>
@@ -1088,17 +1088,26 @@
         return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       };
 
-      // Catálogo unificado de comunas (orden alfabético en español)
-      var COMUNAS = geojson.features.map(function (f) {
-        var cod = String(f.properties.cod_com);
-        var reg = Math.floor(f.properties.cod_com / 1000);
+      // Catálogo unificado de las 346 comunas (incluye Antártica 12202, sin polígono en el GeoJSON)
+      var nombreGeoPorCod = {};
+      geojson.features.forEach(function (f) {
+        nombreGeoPorCod[String(f.properties.cod_com)] = f.properties.comuna;
+      });
+      var NOMBRES_EXTRA = { '12202': 'Antártica' };
+
+      var COMUNAS = Object.keys(datos).map(function (cod) {
+        var codNum = parseInt(cod, 10);
+        var reg = Math.floor(codNum / 1000);
+        var d = datos[cod];
+        var nombre = nombreGeoPorCod[cod] || NOMBRES_EXTRA[cod] || (d && d.comuna) || ('Comuna ' + cod);
         return {
           cod: cod,
           reg: reg,
-          nombre: f.properties.comuna,
+          nombre: nombre,
           region: REGIONES[reg] || '',
-          clave: norm(f.properties.comuna),
-          dato: datos[cod] || null
+          clave: norm(nombre),
+          dato: d || null,
+          sinMapa: !nombreGeoPorCod[cod]
         };
       }).sort(function (a, b) { return a.nombre.localeCompare(b.nombre, 'es'); });
 
@@ -1272,8 +1281,10 @@
         lista.forEach(function (c) {
           var op = document.createElement('option');
           op.value = c.cod;
-          var n = c.dato && c.dato.n_psc > 0 ? ' (' + fmt(c.dato.n_psc) + ')' : '';
-          op.textContent = c.nombre + n;
+          var sufijo = c.dato && c.dato.n_psc > 0
+            ? ' (' + fmt(c.dato.n_psc) + ')'
+            : (c.sinMapa ? ' (sin mapa)' : '');
+          op.textContent = c.nombre + sufijo;
           selComuna.appendChild(op);
         });
 
@@ -1433,17 +1444,26 @@
         opts = opts || { zoomTo: true, openPopup: true };
         var layer = capasPorCod[cod];
         var c = comunaPorCod[cod];
-        if (!layer || !c) return;
+        if (!c) return;
 
         state.reg = c.reg;
         state.cod = cod;
-        resaltar(layer);
 
-        if (opts.zoomTo !== false) {
-          mapa.fitBounds(layer.getBounds(), { maxZoom: 12, padding: [30, 30] });
-        }
-        if (opts.openPopup !== false) {
-          layer.openPopup(centroComuna(layer.feature));
+        if (layer) {
+          resaltar(layer);
+          if (opts.zoomTo !== false) {
+            mapa.fitBounds(layer.getBounds(), { maxZoom: 12, padding: [30, 30] });
+          }
+          if (opts.openPopup !== false) {
+            layer.openPopup(centroComuna(layer.feature));
+          }
+        } else {
+          mapa.closePopup();
+          quitarResalte();
+          if (opts.zoomTo !== false) {
+            var b = boundsContinentales(c.reg);
+            if (b.isValid()) mapa.fitBounds(b, { padding: [20, 20] });
+          }
         }
 
         inputBusca.value = '';
@@ -1492,7 +1512,8 @@
           listaBusca.innerHTML = '<div class="vacio">Sin resultados en ' + (state.reg ? REGIONES[state.reg] : 'Chile') + '</div>';
         } else {
           listaBusca.innerHTML = matches.map(function (c) {
-            return '<div class="item" data-cod="' + c.cod + '"><span>' + c.nombre + '</span><small>' + c.region + '</small></div>';
+            var meta = c.sinMapa ? c.region + ' · sin mapa' : c.region;
+            return '<div class="item" data-cod="' + c.cod + '"><span>' + c.nombre + '</span><small>' + meta + '</small></div>';
           }).join('');
         }
         listaBusca.classList.add('visible');
