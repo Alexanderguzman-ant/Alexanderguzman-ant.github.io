@@ -708,11 +708,11 @@
       <a class="back-link" href="index.html#proyectos">← Volver a proyectos</a>
 
       <header class="obs-header">
-        <div class="obs-kicker">Datos abiertos · Censo 2024 &amp; SIVUST</div>
+        <div class="obs-kicker">Datos abiertos · Censo 2024 &amp; SIVUST (oct. 2025)</div>
         <h1>Observatorio territorial de situación calle</h1>
         <p>
           El Censo 2024 registró 21.750 personas en situación calle en Chile. Este observatorio cruza ese
-          conteo comunal con el Índice de Vulnerabilidad Socioterritorial (SIVUST) para visualizar dónde
+          conteo comunal con el Índice de Vulnerabilidad Socioterritorial (SIVUST, oct. 2025) para visualizar dónde
           se registra esta población y evaluar si su distribución coincide o no con características del
           territorio como la vulnerabilidad comunal, el carácter urbano/rural y el tamaño poblacional.
         </p>
@@ -854,7 +854,7 @@
                 </tbody>
               </table>
             </div>
-            <span class="tabla-nota">Clasificación territorial según SIVUST (MDS). Antártica no posee clasificación y se asigna a Rural; no altera los porcentajes.</span>
+            <span class="tabla-nota">Clasificación territorial según SIVUST (MDS, oct. 2025). Antártica no posee clasificación y se asigna a Rural; no altera los porcentajes.</span>
           </li>
           <li><b>Falta de evidencia concluyente sobre la vulnerabilidad comunal (IGVUST):</b> una vez
             considerados el tamaño poblacional, el carácter urbano y los efectos regionales, ningún
@@ -1139,7 +1139,7 @@
 
       var ETIQUETAS_NACIONAL = ['Personas en situación calle (Censo 2024)', '% hombres', 'Edad promedio', '% con discapacidad', '% mujeres', 'Tasa nacional por 1.000 hab.', 'Población total (Censo 2024)'];
       var ETIQUETAS_REGION = ['Personas en situación calle', '% hombres', 'Edad promedio', '% con discapacidad', '% mujeres', 'Tasa regional por 1.000 hab.', 'Población regional (Censo 2024)'];
-      var ETIQUETAS_COMUNA = ['Personas en situación calle', 'Cuartil vulnerabilidad (IGVUST)', 'Escolaridad promedio', '% con discapacidad', '% hombres', '% mujeres', 'PSC por 1.000 hab.', 'Población comunal (Censo 2024)'];
+      var ETIQUETAS_COMUNA = ['Personas en situación calle', 'Cuartil vulnerabilidad (IGVUST, oct. 2025)', 'Escolaridad promedio', '% con discapacidad', '% hombres', '% mujeres', 'PSC por 1.000 hab.', 'Población comunal (Censo 2024)'];
 
       // ---------- Agregaciones (nacional / regional) ----------
       function calcularAgregado(listaCods, pobForzada) {
@@ -1229,7 +1229,7 @@
       var leyenda = L.control({ position: 'bottomright' });
       leyenda.onAdd = function () {
         var div = L.DomUtil.create('div', 'leyenda');
-        div.innerHTML = '<b>Cuartil de vulnerabilidad (IGVUST)</b>' +
+        div.innerHTML = '<b>Cuartil de vulnerabilidad (IGVUST, oct. 2025)</b>' +
           [1, 2, 3, 4].map(function (q) {
             return '<span class="sw" style="background:' + COLORES_CUARTIL[q] + '"></span>Cuartil ' + q +
               (q === 1 ? ' (mayor)' : q === 4 ? ' (menor)' : '') + '<br>';
