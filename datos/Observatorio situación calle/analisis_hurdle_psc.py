@@ -138,7 +138,9 @@ no con su producción. En otras palabras, la ausencia de registro en un
 territorio no implica necesariamente ausencia del fenómeno, y la presencia
 visible no implica que el territorio lo haya generado.
 
-Para reproducir:  python analisis_hurdle_psc.py   (dentro de la carpeta datos/)
+Para reproducir:  python "datos/Observatorio situación calle/analisis_hurdle_psc.py"
+                  (o `python analisis_hurdle_psc.py` dentro de esa carpeta;
+                  las rutas se resuelven respecto a la ubicación del script)
 Salidas: resultados_hurdle_psc.csv — coeficientes de todas las variantes
          (OR = cuánto más probable es la presencia; IRR = cuánto mayor podría
          ser la tasa; en ambos casos, 1 significa "sin diferencia");
@@ -147,6 +149,7 @@ Salidas: resultados_hurdle_psc.csv — coeficientes de todas las variantes
 """
 
 import json
+from pathlib import Path
 import warnings
 
 import numpy as np
@@ -156,8 +159,11 @@ import statsmodels.formula.api as smf
 
 warnings.simplefilter('ignore')
 
+BASE = Path(__file__).resolve().parent   # datos/Observatorio situación calle/
+RAIZ = BASE.parent.parent                # raíz del repositorio
+
 # ---------------- Dataset ----------------
-with open('../assets/observatorio/comuna_indicadores.json', encoding='utf-8') as f:
+with open(RAIZ / 'assets' / 'observatorio' / 'comuna_indicadores.json', encoding='utf-8') as f:
     datos = json.load(f)
 
 df = pd.DataFrame(datos).T
@@ -170,13 +176,13 @@ for col in ['n_psc', 'pob_total', 'c_ig_nac', 'psc_x1000', 'edad_promedio',
     df[col] = pd.to_numeric(df[col], errors='coerce')
 df['bajo_umbral'] = df['bajo_umbral'].astype(bool)
 
-ig = pd.read_excel('202510_igvust_comunal_cuartil.xlsx')[['cod_com', 'Clasificación']]
+ig = pd.read_excel(BASE / '202510_igvust_comunal_cuartil.xlsx')[['cod_com', 'Clasificación']]
 df = df.merge(ig, on='cod_com', how='left')
 df['Clasificación'] = df['Clasificación'].fillna('Rural')  # Antártica (12202)
 
 # Umbral INE: el JSON solo marca las 6 comunas bajo umbral CON PSC (para el * de la
 # tasa); la exclusión de sensibilidad usa las 51 del archivo de población.
-pob = pd.read_excel('poblacion_comunal_censo2024.xlsx')[['comuna', 'bajo_umbral']]
+pob = pd.read_excel(BASE / 'poblacion_comunal_censo2024.xlsx')[['comuna', 'bajo_umbral']]
 pob = pob.rename(columns={'comuna': 'cod_com', 'bajo_umbral': 'bajo_umbral_ine'})
 df = df.merge(pob, on='cod_com', how='left')
 df['bajo_umbral_ine'] = df['bajo_umbral_ine'].fillna(False).astype(bool)
@@ -253,7 +259,7 @@ for nombre, d in variantes.items():
     modelos[nombre] = (logit, nb)
 
 resultados = pd.concat(tablas, ignore_index=True)
-resultados.to_csv('resultados_hurdle_psc.csv', index=False)
+resultados.to_csv(BASE / 'resultados_hurdle_psc.csv', index=False)
 
 # ---------------- Salida por consola ----------------
 pd.set_option('display.width', 200)
@@ -307,6 +313,6 @@ diag = pd.concat([
     pd.DataFrame(resumenes).assign(seccion='resumen_variantes'),
     top_inf.assign(seccion='cook_logit_principal'),
 ], ignore_index=True).reindex(columns=COLS_DIAG)
-diag.to_csv('resultados_hurdle_diagnosticos.csv', index=False)
+diag.to_csv(BASE / 'resultados_hurdle_diagnosticos.csv', index=False)
 
-print('\nResultados guardados en resultados_hurdle_psc.csv y resultados_hurdle_diagnosticos.csv')
+print(f'\nResultados guardados en {BASE / "resultados_hurdle_psc.csv"} y {BASE / "resultados_hurdle_diagnosticos.csv"}')

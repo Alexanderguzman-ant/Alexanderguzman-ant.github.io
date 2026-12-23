@@ -26,7 +26,7 @@ El recorrido del proyecto sigue esa intuición, en tres movimientos:
    (coroplético por cuartil de vulnerabilidad IGVUST del MDS, círculos
    proporcionales al conteo, tasas por 1.000 habitantes) con indicadores
    comunales, regionales y nacionales.
-3. **Contraste y matiz** (`datos/analisis_hurdle_psc.py`). El análisis
+3. **Contraste y matiz** (`datos/Observatorio situación calle/analisis_hurdle_psc.py`). El análisis
    estadístico comunal (modelo hurdle: dónde aparece el fenómeno y con qué
    intensidad) pone a prueba la lectura etnográfica y la matiza desde un
    ángulo más estructural.
@@ -75,8 +75,10 @@ datos/Observatorio situación calle/
 - Las geometrías comunales (`assets/observatorio/comunas.geojson`) provienen
   de la División Político-Administrativa oficial (SUBDERE/MINVU),
   simplificadas preservando topología.
-- Para replicar el análisis: `python analisis_hurdle_psc.py` dentro de
-  `datos/` (el script documenta decisiones analíticas y limitaciones).
+- Para replicar el análisis: `python "datos/Observatorio situación calle/analisis_hurdle_psc.py"`
+  desde la raíz del repositorio (o `python analisis_hurdle_psc.py` dentro de
+  `datos/Observatorio situación calle/`; el script documenta decisiones
+  analíticas y limitaciones).
 
 ## Estructura del sitio
 
