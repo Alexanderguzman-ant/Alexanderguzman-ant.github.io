@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Observatorio territorial de situación calle — Alexander Guzmán</title>
   <meta name="description" content="Observatorio territorial de situación de calle en Chile: mapa interactivo comunal con datos del Censo 2024 y el Índice de Vulnerabilidad Socioterritorial (SIVUST).">
   <link rel="canonical" href="https://alexanderguzman-ant.github.io/observatorio.html">
@@ -16,7 +17,7 @@
   <meta property="og:image" content="https://alexanderguzman-ant.github.io/img/observatorio_cover.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="styles.css">
@@ -52,7 +53,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 12px;
-      font-family: 'Poppins', sans-serif;
+      font-family: var(--font-body);
       font-size: 14px;
       cursor: pointer;
     }
@@ -78,7 +79,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 12px;
-      font-family: 'Poppins', sans-serif;
+      font-family: var(--font-body);
       font-size: 14px;
       width: 220px;
       max-width: 100%;
@@ -130,7 +131,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 14px;
-      font-family: 'Poppins', sans-serif;
+      font-family: var(--font-body);
       font-size: 13.5px;
       cursor: pointer;
       margin: -8px 0 20px;
@@ -308,6 +309,55 @@
     .resumen-analisis a { color: var(--accent-hover); }
     .resumen-analisis a:hover { text-decoration: underline; }
 
+    .tabla-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 14px 0 6px;
+    }
+
+    .tabla-resumen {
+      width: 100%;
+      max-width: 560px;
+      border-collapse: collapse;
+      font-size: var(--fs-small);
+    }
+
+    .tabla-resumen thead tr {
+      border-bottom: 1px solid var(--border-strong);
+      color: var(--text-muted);
+    }
+
+    .tabla-resumen tbody tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tabla-resumen th,
+    .tabla-resumen td {
+      padding: 6px 10px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabla-resumen th { font-weight: 600; }
+
+    .tabla-resumen th:first-child,
+    .tabla-resumen td:first-child {
+      padding-left: 0;
+      text-align: left;
+    }
+
+    .tabla-resumen th:last-child,
+    .tabla-resumen td:last-child {
+      padding-right: 0;
+    }
+
+    .tabla-nota {
+      display: block;
+      margin-top: 6px;
+      font-size: var(--fs-micro);
+      color: var(--text-muted);
+    }
+
     /* Nota metodológica y fuentes */
     .fuentes {
       max-width: var(--maxw);
@@ -330,17 +380,47 @@
       .kpis { grid-template-columns: 1fr; }
       .tops { grid-template-columns: 1fr; }
     }
+
+    @media (max-width: 720px) {
+      .resumen-analisis,
+      .fuentes { padding-left: 16px; padding-right: 16px; }
+      .resumen-analisis .caja { padding: 18px 16px; }
+      .resumen-analisis li { padding-left: 16px; }
+      .tabla-resumen { font-size: 12.5px; }
+      .tabla-resumen th,
+      .tabla-resumen td { padding: 6px 4px; }
+    }
   </style>
 </head>
 <body>
 
-  <nav class="nav">
-    <a class="nav-brand" href="index.html">Alexander Guzmán</a>
-    <div class="nav-links">
-      <a href="index.html#inicio">Inicio</a>
-      <a href="index.html#sobre-mi">Sobre mí</a>
-      <a href="index.html#proyectos">Proyectos</a>
-      <a href="index.html#contacto">Contacto</a>
+  <nav class="nav" aria-label="Navegación principal">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="img/emblema-agy.png" alt="" width="38" height="38">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Alexander Guzmán</span>
+          <span class="brand-sub">Antropología aplicada</span>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+
+      <div class="nav-links" id="nav-links">
+        <a href="index.html#inicio">Inicio</a>
+        <a href="index.html#proyectos" class="active">Proyectos</a>
+        <a href="index.html#sobre-mi">Sobre mí</a>
+        <a href="index.html#experiencia">Experiencia</a>
+        <a href="index.html#contacto" class="nav-cta">Contacto</a>
+      </div>
     </div>
   </nav>
 
@@ -421,41 +501,43 @@
           está distorsionada por Colchane (106 personas en 790 habitantes); al excluirlo —o al retirar
           el corredor norte y las comunas bajo umbral INE—, la razón baja a un rango de 1,4–1,7 y
           bordea o pierde la significancia estadística.
-          <table style="width:100%; max-width:560px; margin:14px 0 6px; border-collapse:collapse; font-size:13.5px;">
-            <thead>
-              <tr style="border-bottom:1px solid #3a3a3a; color: var(--text-muted); text-align:left;">
-                <th style="padding:6px 10px 6px 0; font-weight:600;">Tipo de comuna</th>
-                <th style="padding:6px 10px; font-weight:600;">Comunas</th>
-                <th style="padding:6px 10px; font-weight:600;">Con registro</th>
-                <th style="padding:6px 10px; font-weight:600;">Sin registro</th>
-                <th style="padding:6px 10px; font-weight:600;">% con registro</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr style="border-bottom:1px solid #2a2a2a;">
-                <td style="padding:6px 10px 6px 0;">Urbana</td>
-                <td style="padding:6px 10px;">82</td>
-                <td style="padding:6px 10px;">82</td>
-                <td style="padding:6px 10px;">0</td>
-                <td style="padding:6px 10px;"><b>100%</b></td>
-              </tr>
-              <tr style="border-bottom:1px solid #2a2a2a;">
-                <td style="padding:6px 10px 6px 0;">Mixta</td>
-                <td style="padding:6px 10px;">78</td>
-                <td style="padding:6px 10px;">51</td>
-                <td style="padding:6px 10px;">27</td>
-                <td style="padding:6px 10px;">65,4%</td>
-              </tr>
-              <tr style="border-bottom:1px solid #2a2a2a;">
-                <td style="padding:6px 10px 6px 0;">Rural</td>
-                <td style="padding:6px 10px;">185</td>
-                <td style="padding:6px 10px;">69</td>
-                <td style="padding:6px 10px;">116</td>
-                <td style="padding:6px 10px;">37,3%</td>
-              </tr>
-            </tbody>
-          </table>
-          <span style="font-size:12.5px; color: var(--text-muted);">Clasificación territorial según SIVUST (MDS). Antártica no posee clasificación y se asigna a Rural; no altera los porcentajes.</span>
+          <div class="tabla-wrap">
+            <table class="tabla-resumen">
+              <thead>
+                <tr>
+                  <th>Tipo de comuna</th>
+                  <th>Comunas</th>
+                  <th>Con registro</th>
+                  <th>Sin registro</th>
+                  <th>% con registro</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Urbana</td>
+                  <td>82</td>
+                  <td>82</td>
+                  <td>0</td>
+                  <td><b>100%</b></td>
+                </tr>
+                <tr>
+                  <td>Mixta</td>
+                  <td>78</td>
+                  <td>51</td>
+                  <td>27</td>
+                  <td>65,4%</td>
+                </tr>
+                <tr>
+                  <td>Rural</td>
+                  <td>185</td>
+                  <td>69</td>
+                  <td>116</td>
+                  <td>37,3%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <span class="tabla-nota">Clasificación territorial según SIVUST (MDS). Antártica no posee clasificación y se asigna a Rural; no altera los porcentajes.</span>
         </li>
         <li><b>Falta de evidencia concluyente sobre la vulnerabilidad comunal (IGVUST):</b> una vez
           considerados el tamaño poblacional, el carácter urbano y los efectos regionales, ningún
@@ -515,6 +597,22 @@
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
     'use strict';
+
+    (function () {
+      var btn = document.getElementById('nav-toggle');
+      var links = document.getElementById('nav-links');
+      if (!btn || !links) return;
+      function setOpen(open) {
+        links.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.innerHTML = open
+          ? '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>'
+          : '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>';
+      }
+      btn.addEventListener('click', function () { setOpen(!links.classList.contains('open')); });
+      links.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    })();
 
     var REGIONES = {
       15: 'Arica y Parinacota', 1: 'Tarapacá', 2: 'Antofagasta', 3: 'Atacama',
