@@ -99,6 +99,12 @@ LIMITACIONES DECLARADAS
   - Los datos son un corte en el tiempo y a nivel comunal: lo que se reporta
     son asociaciones entre territorios, no causas ni comportamientos
     individuales (falacia ecológica).
+  - Desfase temporal entre fuentes: el Censo 2024 se levantó entre marzo y
+    julio de 2024, mientras que el corte del SIVUST/IGVUST utilizado es de
+    octubre de 2025 (~15 meses después). Aunque el IGVUST captura condiciones
+    estructurales de cambio lento (con insumos administrativos rezagados) y
+    entra agrupado en cuartiles, este desfase refuerza la lectura estrictamente
+    exploratoria y no causal del modelo.
   - El censo sub-registra poblaciones ocultas y el esfuerzo de conteo varía
     entre comunas; parte de los contrastes rurales podría deberse a la
     medición y no a una ausencia real del fenómeno.

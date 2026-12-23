@@ -25,14 +25,14 @@
   <style>
     /* ---------- Observatorio territorial ---------- */
     .obs-container {
-      max-width: 1220px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 28px 24px 36px;
+      padding: 20px 24px 28px;
     }
 
     .obs-header {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
 
     .obs-kicker {
@@ -67,22 +67,22 @@
       background: var(--bg-panel);
       border: var(--border-w) solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 14px 16px;
-      margin-bottom: 18px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow-sm);
     }
 
     .controls-grid {
       display: grid;
       grid-template-columns: 1fr 1fr 1.15fr;
-      gap: 12px;
+      gap: 10px;
       align-items: end;
     }
 
     .ctrl-field {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
       position: relative;
     }
 
@@ -106,14 +106,14 @@
     .ctrl-field select,
     .ctrl-field input[type="text"] {
       width: 100%;
-      height: 40px;
+      height: 36px;
       background: var(--bg);
       color: var(--text);
       border: var(--border-w) solid var(--border-strong);
       border-radius: var(--radius-md);
-      padding: 0 12px;
+      padding: 0 11px;
       font-family: var(--font-body);
-      font-size: 14.5px;
+      font-size: 14px;
       transition: border-color 160ms ease-out, background-color 160ms ease-out, box-shadow 160ms ease-out;
     }
 
@@ -201,14 +201,14 @@
 
     /* Sub-barra activa: miga de pan + reset */
     .scope-strip {
-      margin-top: 12px;
-      padding-top: 10px;
+      margin-top: 8px;
+      padding-top: 8px;
       border-top: var(--border-w) solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .breadcrumbs {
@@ -262,9 +262,9 @@
     /* Layout principal: mapa + panel */
     .obs-layout {
       display: grid;
-      grid-template-columns: 1.18fr 1fr;
-      gap: 20px;
-      align-items: start;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 16px;
+      align-items: stretch;
     }
 
     /* Aislamiento de z-index: encierra las capas internas de Leaflet (200–1000) bajo .nav (1200) */
@@ -272,15 +272,18 @@
       position: relative;
       z-index: 1;
       isolation: isolate;
+      display: flex;
+      flex-direction: column;
       background: var(--bg-panel);
       border: var(--border-w) solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 12px;
+      padding: 10px;
       box-shadow: var(--shadow-sm);
     }
 
     #mapa {
-      height: 620px;
+      flex: 1 1 auto;
+      min-height: 510px;
       border-radius: 10px;
       background: #172125;
       border: var(--border-w) solid var(--border);
@@ -321,7 +324,7 @@
       background: var(--bg-panel);
       border: var(--border-w) solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 20px 22px;
+      padding: 14px 16px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -330,14 +333,14 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .panel-box h2 {
       font-family: var(--font-display);
-      font-size: 21px;
+      font-size: 19px;
       font-weight: 500;
-      line-height: 1.24;
+      line-height: 1.22;
       color: var(--text);
     }
 
@@ -346,7 +349,7 @@
       font-size: 11px;
       color: var(--secondary);
       background: var(--secondary-soft);
-      padding: 3px 9px;
+      padding: 2px 9px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
@@ -354,72 +357,72 @@
 
     .kpis {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 12px;
     }
 
-    .kpis.impar #kpi-extra { grid-column: 1 / -1; }
+    .kpis.impar #kpi-extra { grid-column: span 2; }
 
     .kpi-nota {
       color: var(--accent);
       background: var(--accent-soft);
       border-left: 3px solid var(--accent);
       border-radius: var(--radius-sm);
-      padding: 7px 10px;
-      font-size: 12.5px;
-      margin: -8px 0 16px;
+      padding: 6px 9px;
+      font-size: 12px;
+      margin: -6px 0 10px;
     }
 
     .kpi {
       background: var(--bg);
       border: var(--border-w) solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
+      border-radius: 8px;
+      padding: 8px 10px;
     }
 
     .kpi .valor {
       font-family: var(--font-data);
-      font-size: 21px;
+      font-size: 17px;
       font-weight: 600;
       color: var(--secondary);
       font-variant-numeric: tabular-nums;
-      line-height: 1.2;
+      line-height: 1.18;
     }
 
     .kpi .etiqueta {
-      font-size: 12.5px;
+      font-size: 11.5px;
       color: var(--text-muted);
-      margin-top: 3px;
-      line-height: 1.32;
+      margin-top: 2px;
+      line-height: 1.25;
     }
 
     /* Top 10 dinámico y clicable */
     .tops-wrap {
       border-top: var(--border-w) solid var(--border);
-      padding-top: 16px;
+      padding-top: 10px;
     }
 
     .tops-meta {
       font-family: var(--font-data);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-subtle);
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .tops {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 14px;
     }
 
     .tops h3 {
       font-family: var(--font-body);
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--text);
-      margin-bottom: 10px;
-      line-height: 1.3;
+      margin-bottom: 6px;
+      line-height: 1.25;
     }
 
     .top10-row {
@@ -428,9 +431,9 @@
       text-align: left;
       background: transparent;
       border: none;
-      padding: 4px 6px;
-      margin: 0 -6px 4px;
-      border-radius: 6px;
+      padding: 2px 6px;
+      margin: 0 -6px 2px;
+      border-radius: 5px;
       cursor: pointer;
       font-family: inherit;
       transition: background-color 140ms ease-out;
@@ -443,8 +446,8 @@
       display: flex;
       justify-content: space-between;
       gap: 6px;
-      font-size: 13px;
-      margin-bottom: 3px;
+      font-size: 12px;
+      margin-bottom: 2px;
     }
 
     .top10-row .lbl b {
@@ -457,7 +460,7 @@
 
     .top10-row .lbl span {
       font-family: var(--font-data);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
       flex-shrink: 0;
@@ -466,7 +469,7 @@
     .top10-bar {
       background: var(--bg-elevated);
       border-radius: 999px;
-      height: 7px;
+      height: 5px;
       overflow: hidden;
     }
 
@@ -480,23 +483,49 @@
 
     .top-nota {
       color: var(--text-subtle);
-      font-size: 12px;
-      margin-top: 10px;
-      line-height: 1.45;
+      font-size: 11.5px;
+      margin-top: 8px;
+      line-height: 1.38;
     }
 
-    /* Popup comunal */
+    /* Popup comunal (lectura territorial comparativa) */
+    .popup-comuna { min-width: 220px; }
+
     .popup-comuna h4 {
       font-family: var(--font-display);
       font-size: 15.5px;
-      margin-bottom: 6px;
+      margin: 0 0 2px;
       color: var(--text);
+      line-height: 1.2;
     }
 
-    .popup-comuna table { font-size: 13px; border-collapse: collapse; }
-    .popup-comuna td { padding: 2px 4px; }
-    .popup-comuna td:first-child { color: var(--text-muted); padding-left: 0; }
-    .popup-comuna td:last-child { font-variant-numeric: tabular-nums; }
+    .popup-comuna .popup-reg {
+      font-family: var(--font-data);
+      font-size: 10.5px;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 7px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .popup-comuna .popup-cero {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-left: 2.5px solid var(--border-strong);
+      padding: 4px 7px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .popup-comuna table { width: 100%; font-size: 12.5px; border-collapse: collapse; }
+    .popup-comuna td { padding: 2.5px 4px; vertical-align: top; }
+    .popup-comuna td:first-child { color: var(--text-muted); padding-left: 0; white-space: nowrap; }
+    .popup-comuna td:last-child { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; color: var(--text); }
+    .popup-comuna .popup-sub { color: var(--text-subtle); font-weight: 400; font-size: 11px; }
+    .popup-comuna .popup-nota { font-size: 11px; color: var(--accent); margin-top: 5px; line-height: 1.3; }
 
     /* Resumen del análisis estadístico */
     .resumen-analisis {
@@ -625,7 +654,9 @@
     @media (max-width: 960px) {
       .controls-grid { grid-template-columns: 1fr; gap: 10px; }
       .obs-layout { grid-template-columns: 1fr; }
-      #mapa { height: 54vh; min-height: 360px; }
+      #mapa { flex: none; height: 54vh; min-height: 360px; }
+      .kpis { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .kpis.impar #kpi-extra { grid-column: 1 / -1; }
       .tops { grid-template-columns: 1fr; gap: 18px; }
     }
 
@@ -677,13 +708,13 @@
       <a class="back-link" href="index.html#proyectos">← Volver a proyectos</a>
 
       <header class="obs-header">
-        <div class="obs-kicker">Datos abiertos · Censo 2024 &amp; SIVUST</div>
+        <div class="obs-kicker">Datos abiertos · Censo 2024 &amp; SIVUST (oct. 2025)</div>
         <h1>Observatorio territorial de situación calle</h1>
         <p>
-          El Censo 2024 registró 21.750 personas en situación calle en Chile. Este observatorio cruza esa
-          cifra comunal con el Índice de Vulnerabilidad Socioterritorial (SIVUST) para explorar dónde se
-          concentra la población y con qué características territoriales —vulnerabilidad, carácter
-          urbano/rural y tamaño poblacional— se relaciona.
+          El Censo 2024 registró 21.750 personas en situación calle en Chile. Este observatorio cruza ese
+          conteo comunal con el Índice de Vulnerabilidad Socioterritorial (SIVUST, oct. 2025) para visualizar dónde
+          se registra esta población y evaluar si su distribución coincide o no con características del
+          territorio como la vulnerabilidad comunal, el carácter urbano/rural y el tamaño poblacional.
         </p>
       </header>
 
@@ -698,7 +729,7 @@
           </div>
 
           <div class="ctrl-field">
-            <label for="sel-comuna">Comuna <span class="ctrl-count" id="lbl-comuna-count">345 comunas</span></label>
+            <label for="sel-comuna">Comuna <span class="ctrl-count" id="lbl-comuna-count">346 comunas</span></label>
             <select id="sel-comuna">
               <option value="">Todas las comunas…</option>
             </select>
@@ -759,7 +790,7 @@
                 <div id="top10-tasa"></div>
               </div>
             </div>
-            <p class="top-nota">El ranking por tasa excluye las comunas bajo el umbral de publicación
+            <p class="top-nota" id="top-nota">El ranking por tasa excluye las comunas bajo el umbral de publicación
             del INE (*), por la inestabilidad de sus denominadores pequeños.</p>
           </div>
         </div>
@@ -770,9 +801,9 @@
       <div class="caja">
         <h2>Más allá del mapa: ¿con qué se relaciona la distribución?</h2>
         <p>
-          Además de visualizar dónde se concentra la población, exploramos estadísticamente con qué
-          características comunales —vulnerabilidad (IGVUST), carácter urbano/rural y tamaño
-          poblacional— se relaciona esta distribución, en dos preguntas:
+          Además de visualizar dónde se registra la población, evaluamos estadísticamente si esta
+          distribución se asocia o no con características comunales —vulnerabilidad (IGVUST), carácter
+          urbano/rural y tamaño poblacional— en dos preguntas:
           <b>¿en qué comunas aparece el fenómeno?</b> (incorporando las 346 comunas, incluidas las 144
           sin registros) y <b>¿qué tan intenso es donde aparece?</b> (las 202 comunas con registros,
           donde además se pone a prueba la robustez del modelo excluyendo casos anómalos como Colchane y
@@ -823,7 +854,7 @@
                 </tbody>
               </table>
             </div>
-            <span class="tabla-nota">Clasificación territorial según SIVUST (MDS). Antártica no posee clasificación y se asigna a Rural; no altera los porcentajes.</span>
+            <span class="tabla-nota">Clasificación territorial según SIVUST (MDS, oct. 2025). Antártica no posee clasificación y se asigna a Rural; no altera los porcentajes.</span>
           </li>
           <li><b>Falta de evidencia concluyente sobre la vulnerabilidad comunal (IGVUST):</b> una vez
             considerados el tamaño poblacional, el carácter urbano y los efectos regionales, ningún
@@ -956,24 +987,62 @@
       return mejor;
     }
 
-    function popupHtml(d, cod) {
-      var nombre = d && d.comuna ? d.comuna : 'Comuna ' + cod;
+    function popupHtml(d, cod, ctx, nombreGeo) {
+      var nombre = nombreGeo || (d && d.comuna ? d.comuna : 'Comuna ' + cod);
       if (!d) return '<div class="popup-comuna"><h4>' + nombre + '</h4>Sin datos</div>';
+      var regCod = Math.floor(parseInt(cod, 10) / 1000);
+      var regNombre = REGIONES[regCod] || d.region || '';
+      var igTxt = d.c_ig_nac != null
+        ? 'Q' + d.c_ig_nac + ' · #' + d.rank_nac + ' <span class="popup-sub">de ' + ctx.totalComunas + '</span>'
+        : 's/d';
+
+      var html = '<div class="popup-comuna"><h4>' + nombre + '</h4>' +
+        '<div class="popup-reg">' + regNombre + '</div>';
+
+      if (!(d.n_psc > 0)) {
+        html += '<div class="popup-cero"><b>Sin registros de PSC</b> en Censo 2024 <span class="popup-sub">(1 de ' + ctx.sinPsc + ' comunas)</span></div>';
+        html += '<table>' +
+          '<tr><td>IGVUST nacional</td><td><b>' + igTxt + '</b></td></tr>' +
+          '<tr><td>Población censada</td><td><b>' + (d.pob_total != null ? fmt(d.pob_total) : 's/d') + '</b></td></tr>' +
+          '</table></div>';
+        return html;
+      }
+
+      var pscReg = ctx.pscPorReg[regCod] || 0;
+      var shareReg = pscReg > 0 ? (100 * d.n_psc / pscReg) : null;
+      var shareTxt = shareReg != null
+        ? (shareReg >= 99.95 ? '100%' : shareReg.toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%')
+        : 's/d';
+      var rankNac = ctx.rankPscNac[cod];
+      var razonTxt = 's/d';
+      if (d.bajo_umbral) {
+        razonTxt = 'No comparable (*)';
+      } else if (d.psc_x1000 != null && ctx.tasaNac > 0) {
+        var diffPct = Math.round(((d.psc_x1000 / ctx.tasaNac) - 1) * 100);
+        if (diffPct > 0) {
+          razonTxt = '+' + diffPct + '% sobre promedio país <span class="popup-sub">(' + ctx.tasaNacTxt + ')</span>';
+        } else if (diffPct < 0) {
+          razonTxt = Math.abs(diffPct) + '% bajo promedio país <span class="popup-sub">(' + ctx.tasaNacTxt + ')</span>';
+        } else {
+          razonTxt = 'Igual al promedio país <span class="popup-sub">(' + ctx.tasaNacTxt + ')</span>';
+        }
+      }
+      var edadTxt = d.edad_promedio != null
+        ? d.edad_promedio.toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' años <span class="popup-sub">(país: ' + ctx.edadNacTxt + ')</span>'
+        : 's/d';
+
       var filas = [
-        ['Personas en calle', d.n_psc > 0 ? fmt(d.n_psc) : 'Sin registro'],
-        ['Población comunal', d.pob_total != null ? fmt(d.pob_total) : 's/d'],
-        ['PSC por 1.000 hab.', d.psc_x1000 != null ? fmtTasa(d.psc_x1000) + (d.bajo_umbral ? ' *' : '') : 's/d'],
-        ['Cuartil vulnerabilidad', d.c_ig_nac != null ? d.c_ig_nac + ' de 4' : 's/d'],
-        ['Escolaridad promedio', d.escolaridad_promedio != null ? fmtPct(d.escolaridad_promedio).replace('%', ' años') : 's/d'],
-        ['% discapacidad', d.pct_discapacidad != null ? fmtPct(d.pct_discapacidad) : 's/d'],
-        ['% hombres', d.pct_hombres != null ? fmtPct(d.pct_hombres) : 's/d'],
-        ['% mujeres', d.pct_hombres != null ? fmtPct(100 - d.pct_hombres) : 's/d']
+        ['IGVUST nacional', igTxt],
+        ['Peso en región', shareTxt + ' <span class="popup-sub">de las PSC</span>'],
+        ['Puesto en Chile', rankNac ? '#' + rankNac + ' <span class="popup-sub">de ' + ctx.conPsc + ' con PSC</span>' : 's/d'],
+        ['Tasa vs. país', razonTxt],
+        ['Edad promedio', edadTxt]
       ];
-      var html = '<div class="popup-comuna"><h4>' + nombre + '</h4><table>';
+      html += '<table>';
       filas.forEach(function (f) { html += '<tr><td>' + f[0] + '</td><td><b>' + f[1] + '</b></td></tr>'; });
       html += '</table>';
       if (d.bajo_umbral) {
-        html += '<div style="font-size:11px; color:#66706C; margin-top:4px;">* tasa inestable: población bajo umbral estadístico (INE)</div>';
+        html += '<div class="popup-nota">* Tasa bajo umbral estadístico INE: no comparable por denominador pequeño.</div>';
       }
       return html + '</div>';
     }
@@ -985,21 +1054,60 @@
       var geojson = res[0], datos = res[1];
       var POB_NACIONAL = 18480432;
 
+      // Contexto comparativo nacional y regional para las tarjetas del mapa
+      var ctxPopup = (function () {
+        var totalPsc = 0, wEdad = 0, nEdad = 0, conPsc = 0, pscPorReg = {}, listaPos = [];
+        var cods = Object.keys(datos);
+        cods.forEach(function (k) {
+          var d = datos[k];
+          var reg = Math.floor(parseInt(k, 10) / 1000);
+          pscPorReg[reg] = (pscPorReg[reg] || 0) + (d.n_psc || 0);
+          totalPsc += (d.n_psc || 0);
+          if (d.n_psc > 0) {
+            conPsc++;
+            listaPos.push([k, d.n_psc]);
+            if (d.edad_promedio != null) { wEdad += d.edad_promedio * d.n_psc; nEdad += d.n_psc; }
+          }
+        });
+        listaPos.sort(function (a, b) { return b[1] - a[1]; });
+        var rankPscNac = {};
+        listaPos.forEach(function (item, idx) { rankPscNac[item[0]] = idx + 1; });
+        return {
+          totalComunas: cods.length,
+          conPsc: conPsc,
+          sinPsc: cods.length - conPsc,
+          tasaNac: 1000 * totalPsc / POB_NACIONAL,
+          tasaNacTxt: fmtTasa(1000 * totalPsc / POB_NACIONAL),
+          edadNacTxt: nEdad ? (wEdad / nEdad).toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : 's/d',
+          pscPorReg: pscPorReg,
+          rankPscNac: rankPscNac
+        };
+      })();
+
       var norm = function (s) {
         return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       };
 
-      // Catálogo unificado de comunas (orden alfabético en español)
-      var COMUNAS = geojson.features.map(function (f) {
-        var cod = String(f.properties.cod_com);
-        var reg = Math.floor(f.properties.cod_com / 1000);
+      // Catálogo unificado de las 346 comunas (incluye Antártica 12202, sin polígono en el GeoJSON)
+      var nombreGeoPorCod = {};
+      geojson.features.forEach(function (f) {
+        nombreGeoPorCod[String(f.properties.cod_com)] = f.properties.comuna;
+      });
+      var NOMBRES_EXTRA = { '12202': 'Antártica' };
+
+      var COMUNAS = Object.keys(datos).map(function (cod) {
+        var codNum = parseInt(cod, 10);
+        var reg = Math.floor(codNum / 1000);
+        var d = datos[cod];
+        var nombre = nombreGeoPorCod[cod] || NOMBRES_EXTRA[cod] || (d && d.comuna) || ('Comuna ' + cod);
         return {
           cod: cod,
           reg: reg,
-          nombre: f.properties.comuna,
+          nombre: nombre,
           region: REGIONES[reg] || '',
-          clave: norm(f.properties.comuna),
-          dato: datos[cod] || null
+          clave: norm(nombre),
+          dato: d || null,
+          sinMapa: !nombreGeoPorCod[cod]
         };
       }).sort(function (a, b) { return a.nombre.localeCompare(b.nombre, 'es'); });
 
@@ -1031,7 +1139,7 @@
 
       var ETIQUETAS_NACIONAL = ['Personas en situación calle (Censo 2024)', '% hombres', 'Edad promedio', '% con discapacidad', '% mujeres', 'Tasa nacional por 1.000 hab.', 'Población total (Censo 2024)'];
       var ETIQUETAS_REGION = ['Personas en situación calle', '% hombres', 'Edad promedio', '% con discapacidad', '% mujeres', 'Tasa regional por 1.000 hab.', 'Población regional (Censo 2024)'];
-      var ETIQUETAS_COMUNA = ['Personas en situación calle', 'Cuartil vulnerabilidad (IGVUST)', 'Escolaridad promedio', '% con discapacidad', '% hombres', '% mujeres', 'PSC por 1.000 hab.', 'Población comunal (Censo 2024)'];
+      var ETIQUETAS_COMUNA = ['Personas en situación calle', 'Cuartil vulnerabilidad (IGVUST, oct. 2025)', 'Escolaridad promedio', '% con discapacidad', '% hombres', '% mujeres', 'PSC por 1.000 hab.', 'Población comunal (Censo 2024)'];
 
       // ---------- Agregaciones (nacional / regional) ----------
       function calcularAgregado(listaCods, pobForzada) {
@@ -1074,7 +1182,7 @@
         onEachFeature: function (feature, layer) {
           var cod = String(feature.properties.cod_com);
           capasPorCod[cod] = layer;
-          layer.bindPopup(popupHtml(datos[cod], cod));
+          layer.bindPopup(popupHtml(datos[cod], cod, ctxPopup, feature.properties.comuna));
           layer.on('click', function () {
             selectComuna(cod, { zoomTo: false, openPopup: false });
           });
@@ -1090,7 +1198,23 @@
           });
         }
       }).addTo(mapa);
-      mapa.fitBounds(capaComunas.getBounds());
+
+      // Excluir islas oceánicas (Juan Fernández 5104, Isla de Pascua 5201) del encuadre automático
+      // nacional y de la Región de Valparaíso; al seleccionarlas como comuna, sí hacen zoom directo.
+      var ISLAS_OCEANICAS = { 5104: true, 5201: true };
+      function boundsContinentales(reg) {
+        var bounds = L.latLngBounds([]);
+        capaComunas.eachLayer(function (layer) {
+          var codNum = layer.feature.properties.cod_com;
+          if (ISLAS_OCEANICAS[codNum]) return;
+          if (reg != null && Math.floor(codNum / 1000) !== reg) return;
+          bounds.extend(layer.getBounds());
+        });
+        return bounds;
+      }
+
+      var initBounds = boundsContinentales(null);
+      if (initBounds.isValid()) mapa.fitBounds(initBounds, { padding: [16, 16] });
 
       // Etiquetas de lugares sobre el coroplético
       mapa.createPane('labels');
@@ -1105,7 +1229,7 @@
       var leyenda = L.control({ position: 'bottomright' });
       leyenda.onAdd = function () {
         var div = L.DomUtil.create('div', 'leyenda');
-        div.innerHTML = '<b>Cuartil de vulnerabilidad (IGVUST)</b>' +
+        div.innerHTML = '<b>Cuartil de vulnerabilidad (IGVUST, oct. 2025)</b>' +
           [1, 2, 3, 4].map(function (q) {
             return '<span class="sw" style="background:' + COLORES_CUARTIL[q] + '"></span>Cuartil ' + q +
               (q === 1 ? ' (mayor)' : q === 4 ? ' (menor)' : '') + '<br>';
@@ -1157,8 +1281,10 @@
         lista.forEach(function (c) {
           var op = document.createElement('option');
           op.value = c.cod;
-          var n = c.dato && c.dato.n_psc > 0 ? ' (' + fmt(c.dato.n_psc) + ')' : '';
-          op.textContent = c.nombre + n;
+          var sufijo = c.dato && c.dato.n_psc > 0
+            ? ' (' + fmt(c.dato.n_psc) + ')'
+            : (c.sinMapa ? ' (sin mapa)' : '');
+          op.textContent = c.nombre + sufijo;
           selComuna.appendChild(op);
         });
 
@@ -1212,8 +1338,17 @@
         }).join('');
       }
 
+      function fmtListaNombres(arr) {
+        var nombres = arr.map(function (c) { return c.nombre; });
+        if (nombres.length <= 1) return nombres[0] || '';
+        return nombres.slice(0, -1).join(', ') + ' y ' + nombres[nombres.length - 1];
+      }
+
       function renderRankings() {
-        var conPsc = getComunasEnAlcance().filter(function (c) { return c.dato && c.dato.n_psc > 0; });
+        var alcance = getComunasEnAlcance();
+        var conPsc = alcance.filter(function (c) { return c.dato && c.dato.n_psc > 0; });
+        var sinPsc = alcance.filter(function (c) { return !c.dato || !(c.dato.n_psc > 0); });
+        var exclTasa = conPsc.filter(function (c) { return c.dato.bajo_umbral; });
         var topN = conPsc.slice().sort(function (a, b) { return b.dato.n_psc - a.dato.n_psc; }).slice(0, 10);
         var topT = conPsc.filter(function (c) { return c.dato.psc_x1000 != null && !c.dato.bajo_umbral; })
           .sort(function (a, b) { return b.dato.psc_x1000 - a.dato.psc_x1000; }).slice(0, 10);
@@ -1227,6 +1362,29 @@
 
         renderTop10('top10-n', topN, function (c) { return c.dato.n_psc; }, fmt);
         renderTop10('top10-tasa', topT, function (c) { return c.dato.psc_x1000; }, fmtTasa);
+
+        var notaEl = document.getElementById('top-nota');
+        if (notaEl) {
+          if (state.reg) {
+            var partes = [];
+            if (sinPsc.length) {
+              partes.push(sinPsc.length <= 6
+                ? 'Sin registros de PSC (' + sinPsc.length + ' de ' + alcance.length + '): ' + fmtListaNombres(sinPsc) + '.'
+                : 'Sin registros de PSC en esta región: ' + sinPsc.length + ' de ' + alcance.length + ' comunas.');
+            }
+            if (exclTasa.length) {
+              partes.push((exclTasa.length === 1 ? 'Excluida' : 'Excluidas') +
+                ' del ranking por tasa por umbral INE (*): ' + fmtListaNombres(exclTasa) + '.');
+            }
+            notaEl.textContent = partes.length
+              ? partes.join(' ')
+              : 'Todas las comunas de esta región (' + alcance.length + ') registran PSC y superan el umbral estadístico del INE.';
+          } else {
+            notaEl.textContent = 'El ranking incluye solo comunas con registros (se omiten ' + sinPsc.length +
+              ' sin registros de PSC) y el de tasa excluye además ' + exclTasa.length +
+              ' comunas bajo umbral estadístico del INE (*) por denominadores pequeños.';
+          }
+        }
       }
 
       function syncPanels() {
@@ -1263,7 +1421,8 @@
         state.cod = null;
         mapa.closePopup();
         quitarResalte();
-        mapa.fitBounds(capaComunas.getBounds());
+        var b = boundsContinentales(null);
+        if (b.isValid()) mapa.fitBounds(b, { padding: [16, 16] });
         syncPanels();
       }
 
@@ -1274,14 +1433,9 @@
         mapa.closePopup();
         quitarResalte();
 
-        var grupo = L.featureGroup();
-        capaComunas.eachLayer(function (layer) {
-          if (Math.floor(layer.feature.properties.cod_com / 1000) === state.reg) {
-            grupo.addLayer(L.rectangle(layer.getBounds()));
-          }
-        });
-        if (grupo.getLayers().length) {
-          mapa.fitBounds(grupo.getBounds(), { padding: [20, 20] });
+        var b = boundsContinentales(state.reg);
+        if (b.isValid()) {
+          mapa.fitBounds(b, { padding: [20, 20] });
         }
         syncPanels();
       }
@@ -1290,17 +1444,26 @@
         opts = opts || { zoomTo: true, openPopup: true };
         var layer = capasPorCod[cod];
         var c = comunaPorCod[cod];
-        if (!layer || !c) return;
+        if (!c) return;
 
         state.reg = c.reg;
         state.cod = cod;
-        resaltar(layer);
 
-        if (opts.zoomTo !== false) {
-          mapa.fitBounds(layer.getBounds(), { maxZoom: 12, padding: [30, 30] });
-        }
-        if (opts.openPopup !== false) {
-          layer.openPopup(centroComuna(layer.feature));
+        if (layer) {
+          resaltar(layer);
+          if (opts.zoomTo !== false) {
+            mapa.fitBounds(layer.getBounds(), { maxZoom: 12, padding: [30, 30] });
+          }
+          if (opts.openPopup !== false) {
+            layer.openPopup(centroComuna(layer.feature));
+          }
+        } else {
+          mapa.closePopup();
+          quitarResalte();
+          if (opts.zoomTo !== false) {
+            var b = boundsContinentales(c.reg);
+            if (b.isValid()) mapa.fitBounds(b, { padding: [20, 20] });
+          }
         }
 
         inputBusca.value = '';
@@ -1349,7 +1512,8 @@
           listaBusca.innerHTML = '<div class="vacio">Sin resultados en ' + (state.reg ? REGIONES[state.reg] : 'Chile') + '</div>';
         } else {
           listaBusca.innerHTML = matches.map(function (c) {
-            return '<div class="item" data-cod="' + c.cod + '"><span>' + c.nombre + '</span><small>' + c.region + '</small></div>';
+            var meta = c.sinMapa ? c.region + ' · sin mapa' : c.region;
+            return '<div class="item" data-cod="' + c.cod + '"><span>' + c.nombre + '</span><small>' + meta + '</small></div>';
           }).join('');
         }
         listaBusca.classList.add('visible');

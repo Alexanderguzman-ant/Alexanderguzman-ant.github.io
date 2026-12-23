@@ -14,7 +14,7 @@ herramientas:
   - "GeoJSON"
   - "HTML/CSS/JavaScript estático"
 estado: "publicado"
-actualizado: "2026-12-09"
+actualizado: "2026-12-15"
 ---
 
 # Observatorio territorial de situación calle
@@ -66,6 +66,7 @@ Quienes viven en calle no provienen necesariamente de la comuna donde fueron cen
 ## Limitaciones declaradas
 
 - **Corte transversal y agregación comunal:** los resultados expresan asociaciones entre territorios, no causalidad ni conductas individuales (riesgo de falacia ecológica).
+- **Desfase temporal entre fuentes:** el operativo del Censo 2024 se realizó entre marzo y julio de 2024, mientras que el corte del SIVUST/IGVUST utilizado corresponde a octubre de 2025 (~15 meses después). Dado que el IGVUST resume vulnerabilidad socioterritorial estructural (con insumos administrativos rezagados) y entra al modelo en cuartiles amplios, se espera alta estabilidad interanual; con todo, el desfase refuerza que los resultados deben leerse como asociaciones exploratorias y no como causalidad.
 - **Aproximación exploratoria en intensidad:** la segunda etapa se estima sobre conteos positivos sin ajuste formal de truncamiento en cero.
 - **Autocorrelación espacial:** no se calculó el índice I de Moran por disponibilidad de librerías; los efectos fijos regionales absorben solo parte de la estructura espacial.
 - **Subregistro y calle oculta:** el censo puede subregistrar poblaciones móviles o no visibles y el esfuerzo de conteo varía entre comunas. La ausencia de registro en 144 comunas rurales puede dialogar con lo que la literatura denomina *hidden homelessness* (calle oculta), una hipótesis conceptual que estos datos no permiten confirmar para Chile.
