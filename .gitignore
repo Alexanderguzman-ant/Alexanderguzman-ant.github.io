@@ -1,2 +1,23 @@
-# Datos crudos y microdatos: no subir al repo
-datos/__pycache__/
+# Python y entornos virtuales
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Power BI Desktop (artefactos locales PBIP que nunca se suben a git)
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+**/.pbi/editorSettings.json
+*.pbix
+
+# Privacidad desde el diseño: nunca subir predicciones individuales ni verdad oculta nueva
+**/Pred_Riesgo.csv
+
+# People Analytics en desarrollo (ignorado temporalmente hasta cierre de P4-P6 y saneamiento de rutas)
+datos/People_analytics/People_analytics_portafolio.pbip
+datos/People_analytics/People_analytics_portafolio.Report/
+datos/People_analytics/People_analytics_portafolio.SemanticModel/
+datos/People_analytics/data/Tablas_modelos/
+datos/People_analytics/analisis_causal_roi.py
+datos/People_analytics/modelo_predictivo.py
+datos/People_analytics/generar_calidad_metadatos.py
