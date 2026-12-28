@@ -1,0 +1,489 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 866.21621621621625,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 4609.3820733955054,
+            "y": 373.24901056361546
+          },
+          "nodeIndex": "Dim_cargo",
+          "nodeLineageTag": "e71574f3-36c7-4fa0-9604-e0c3e2903f97",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 5717.77428989808,
+            "y": 759.73549705010191
+          },
+          "nodeIndex": "Dim_curso",
+          "nodeLineageTag": "d8089a08-6bc1-4d71-9d83-bd9e7668b4ea",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 4882.3762161967852,
+            "y": 806.64871430115181
+          },
+          "nodeIndex": "Dim_empleado",
+          "nodeLineageTag": "2dc06963-35b4-4545-a9e4-ec9464d7c5ea",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 4920.1928842063162,
+            "y": 248.54036280898492
+          },
+          "nodeIndex": "Dim_equipo",
+          "nodeLineageTag": "80b2bcb0-f1b3-42f3-b021-974f9585b8a7",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 4304.3844881608411,
+            "y": 589.05073390949133
+          },
+          "nodeIndex": "Fact_empleado_mes",
+          "nodeLineageTag": "80bd72c4-5300-4635-9574-cbb19da4acae",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 5439.9833646610314,
+            "y": 609.115938138684
+          },
+          "nodeIndex": "Fact_formacion",
+          "nodeLineageTag": "788f3349-ac1f-43f7-bc2f-5bfacd465fc2",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 4882.1059459265152,
+            "y": 477.09581818249939
+          },
+          "nodeIndex": "Dim_Fecha",
+          "nodeLineageTag": "044a5056-422d-4af3-8251-d77826885e23",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 6487.1035311611795,
+            "y": 491.07190947097246
+          },
+          "nodeIndex": "Puente_Dotacion",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 921.89396688084241,
+            "y": 213.863555756543
+          },
+          "nodeIndex": "Calibracion",
+          "nodeLineageTag": "418ea150-97a8-4287-834e-69110acc6fac",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 623.8188809788204,
+            "y": 107.35088667743543
+          },
+          "nodeIndex": "Curva_Captura",
+          "nodeLineageTag": "af4e4408-6cdc-49fc-b9af-7c3d49e42374",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2023.8685598819925,
+            "y": 496.57333488793967
+          },
+          "nodeIndex": "Diccionario_Datos",
+          "nodeLineageTag": "8bc6a4db-75e1-4ae5-8cc0-e3c0c8bc0591",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.0902446248457,
+            "y": 315.89732480678634
+          },
+          "nodeIndex": "Dim_Modelo",
+          "nodeLineageTag": "925c1936-1078-473e-b328-91122df29f4b",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 635.16447792557051,
+            "y": 465.21632333168907
+          },
+          "nodeIndex": "Dim_Particion",
+          "nodeLineageTag": "337edd6d-7f24-4979-a737-1a7f3ca48981",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1501.392964107119,
+            "y": 345.5023975749483
+          },
+          "nodeIndex": "Dim_Segmento_Tipo",
+          "nodeLineageTag": "1a34acb7-7837-43f5-89bf-755f763fd32e",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1217.1845821501956,
+            "y": 238.17237825575796
+          },
+          "nodeIndex": "Efecto_Causal",
+          "nodeLineageTag": "8cbd53c5-e96f-4c8d-90a4-8e0c26dbc5fc",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2307.8685598819925,
+            "y": 460.57333488793967
+          },
+          "nodeIndex": "Efecto_Presencialidad",
+          "nodeLineageTag": "01b3c549-548e-41e9-a22a-f136b73e7938",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1789.8685598819925,
+            "y": 178.29043463804589
+          },
+          "nodeIndex": "Efecto_Verdadero",
+          "nodeLineageTag": "5fa3b59b-51df-4660-a1aa-5d5eacd019d4",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 80.919323253240918,
+            "y": 496.52542061442938
+          },
+          "nodeIndex": "Equidad",
+          "nodeLineageTag": "f1c2f26e-26fb-496d-b9cf-957f2b3aa53f",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 132.02447125829741
+          },
+          "nodeIndex": "Importancia_SHAP",
+          "nodeLineageTag": "472c047a-8f05-4937-b1b4-c6097d353b61",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 379.06370474882635,
+            "y": 661.795783098444
+          },
+          "nodeIndex": "Metricas_Modelo",
+          "nodeLineageTag": "82109b75-04f2-4ea5-be19-55f9834168b7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2591.8685598819925,
+            "y": 496.57333488793967
+          },
+          "nodeIndex": "Monte_Carlo",
+          "nodeLineageTag": "cf14b149-10c2-4c3d-9732-46c4d9bc343f",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 933.18458215019575,
+            "y": 539.4492873098568
+          },
+          "nodeIndex": "Pred_Riesgo_Agregado",
+          "nodeLineageTag": "f1bbb2e8-7d1b-467b-87c8-88abbfa18229",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2875.8685598819925,
+            "y": 508.57333488793967
+          },
+          "nodeIndex": "Puente_ROI",
+          "nodeLineageTag": "ee1424cb-e323-44e0-9783-b5fb7146fc15",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1470.1485300514291,
+            "y": 590.85623513783344
+          },
+          "nodeIndex": "ROI_Formacion",
+          "nodeLineageTag": "0d347f62-f327-481f-92ec-23fd4c76c7a4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3159.8685598819925,
+            "y": 460.57333488793967
+          },
+          "nodeIndex": "Sensibilidad_ROI",
+          "nodeLineageTag": "2a428dd8-da6d-4df2-941e-fac6bc2e131e",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3443.8685598819925,
+            "y": 496.57333488793967
+          },
+          "nodeIndex": "Sensibilidad_U",
+          "nodeLineageTag": "975daf89-e799-449b-8777-055a82994c94",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3727.8685598819925,
+            "y": 508.57333488793967
+          },
+          "nodeIndex": "Supuestos",
+          "nodeLineageTag": "2b042fdd-57eb-40d1-a7de-18d627d705d3",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4011.8685598819925,
+            "y": 484.57333488793967
+          },
+          "nodeIndex": "Validaciones",
+          "nodeLineageTag": "f2cf94f8-3554-4f89-8fb3-4980dc7bef56",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 6721.1035311611795,
+            "y": 496.89473116113493
+          },
+          "nodeIndex": "Dim_Banda_Antiguedad",
+          "nodeLineageTag": "b27d6a11-44c1-4f92-a813-59c80a7d0101",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 7005.1035311611795,
+            "y": 448.89473116113493
+          },
+          "nodeIndex": "Param_Multiplo_Reemplazo",
+          "nodeLineageTag": "c418d9f0-22b4-4e8a-9f11-77a2b501c101",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 7239.1035311611795,
+            "y": 480.84219649705551
+          },
+          "nodeIndex": "Dim_Escenario_ROI",
+          "nodeLineageTag": "9f2e1c40-5b8a-4d3e-8f1a-2c4b6d8e0f01",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 7523.1035311611795,
+            "y": 480.84219649705551
+          },
+          "nodeIndex": "Dim_Metodo",
+          "nodeLineageTag": "4e8b7a10-2c3d-4f5a-9b1e-8d7c6b5a4f01",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 8375.4865811758737,
+            "y": 363.27456141623725
+          },
+          "nodeIndex": "Bibliografia",
+          "nodeLineageTag": "9e5f6070-3c4d-4e5f-a06b-1c2d3e4f5001",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 8091.3050923543642,
+            "y": 432.11925937608248
+          },
+          "nodeIndex": "Dim_Categoria_Glosario",
+          "nodeLineageTag": "7c3d4e50-1a2b-4c3d-8e4f-9a0b1c2d3e01",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 8609.4865811758737,
+            "y": 386.26711680603671
+          },
+          "nodeIndex": "Efecto_Productividad",
+          "nodeLineageTag": "5b1a8c20-3e4f-4a1b-9c2d-7e8f9a0b1c01",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 7807.1035311611795,
+            "y": 381.25967219583617
+          },
+          "nodeIndex": "Glosario_Siglas",
+          "nodeLineageTag": "8d4e5f60-2b3c-4d4e-9f5a-0b1c2d3e4f01",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 74,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

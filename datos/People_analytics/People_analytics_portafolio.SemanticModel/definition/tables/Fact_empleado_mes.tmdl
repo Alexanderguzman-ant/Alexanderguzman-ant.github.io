@@ -1,0 +1,799 @@
+table Fact_empleado_mes
+	lineageTag: 80bd72c4-5300-4635-9574-cbb19da4acae
+
+	measure Salidas = SUM ( Fact_Empleado_Mes[salida_mes] )
+		formatString: 0
+		displayFolder: 01 Base
+		lineageTag: f84f2574-a37d-4b4d-847d-3a73bfc6e86a
+
+	measure 'Ingresos (Flag)' = SUM ( Fact_Empleado_Mes[Flag_Ingreso] )
+		formatString: 0
+		displayFolder: 01 Base
+		lineageTag: 37fc1579-97e1-4e75-b165-5de0341d5e22
+
+	measure 'Dotación al cierre' =
+			
+			VAR UltimoMes = MAX ( Fact_Empleado_Mes[mes] )
+			RETURN
+			    CALCULATE (
+			        COUNTROWS ( Fact_Empleado_Mes ),
+			        Fact_Empleado_Mes[mes] = UltimoMes,
+			        Fact_Empleado_Mes[salida_mes] = 0
+			    )
+		formatString: 0
+		displayFolder: 01 Base
+		lineageTag: f1f81700-d00f-4427-8946-b58494546cd6
+
+	measure Renuncias = SUM(Fact_empleado_mes[renuncia_mes])
+		formatString: 0
+		displayFolder: 01 Base
+		lineageTag: 695da04a-5b63-4713-9806-2ac961784a2b
+
+	measure Despidos = SUM(Fact_empleado_mes[despido_mes])
+		formatString: 0
+		displayFolder: 01 Base
+		lineageTag: f8e4d5e7-40fd-4e08-af85-1313059925df
+
+	measure 'Meses en ventana 12m' =
+			CALCULATE (
+			    DISTINCTCOUNT ( Dim_Fecha[anio_mes] ),
+			    DATESINPERIOD ( Dim_Fecha[fecha], EOMONTH ( MAX ( Dim_Fecha[fecha] ), 0 ), -12, MONTH )
+			)
+		formatString: 0
+		displayFolder: 02 Ventana 12m
+		lineageTag: 69c2257b-7b7f-4bcd-a54e-304be90c95f6
+
+	measure 'Personas-mes 12m' =
+			CALCULATE (
+			    COUNTROWS ( Fact_empleado_mes ),
+			    DATESINPERIOD ( Dim_Fecha[fecha], EOMONTH ( MAX ( Dim_Fecha[fecha] ), 0 ), -12, MONTH )
+			)
+		formatString: 0
+		displayFolder: 02 Ventana 12m
+		lineageTag: c110c204-6709-4bd2-adf5-dd254196e09c
+
+	measure 'Dotacion promedio 12m' = Divide([Personas-mes 12m], [Meses en ventana 12m])
+		formatString: #,0.0
+		displayFolder: 02 Ventana 12m
+		lineageTag: f243c258-fbde-4955-a5f7-d845ebcef561
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Renuncias 12m' =
+			CALCULATE (
+			    [Renuncias],
+			    DATESINPERIOD ( Dim_Fecha[fecha], EOMONTH ( MAX ( Dim_Fecha[fecha] ), 0 ), -12, MONTH )
+			)
+		formatString: 0
+		displayFolder: 02 Ventana 12m
+		lineageTag: ac4bda52-9024-40e9-a7c7-4290e3469b50
+
+	measure 'Despidos 12m' =
+			CALCULATE (
+			    [Despidos],
+			    DATESINPERIOD ( Dim_Fecha[fecha], EOMONTH ( MAX ( Dim_Fecha[fecha] ), 0 ), -12, MONTH )
+			)
+		formatString: 0
+		displayFolder: 02 Ventana 12m
+		lineageTag: 9dbfd76f-d556-42e6-afaf-0d0fb8ea04a7
+
+	measure 'Rotacion voluntaria 12m' =
+			IF ([Meses en ventana 12m] = 12,
+			                DIVIDE([Renuncias 12m], [Dotacion promedio 12m]))
+		formatString: 0.0%
+		displayFolder: 02 Ventana 12m
+		lineageTag: ad44e4af-7f47-4932-8cda-eace874fda56
+
+	measure 'Rotacion involuntaria 12m' = IF([Meses en ventana 12m] = 12, DIVIDE([Despidos 12m], [Dotacion promedio 12m]))
+		formatString: 0.0%
+		displayFolder: 02 Ventana 12m
+		lineageTag: c8d3334c-d243-4740-b0cc-57c6cfa0fa07
+
+	measure 'Rotacion temprana 12m' =
+			IF (
+			    [Meses en ventana 12m] = 12,
+			    DIVIDE (
+			        CALCULATE (
+			            [Renuncias 12m],
+			            REMOVEFILTERS ( Dim_Banda_Antiguedad ),
+			            REMOVEFILTERS ( Fact_empleado_mes[banda_antiguedad], Fact_empleado_mes[orden_banda] ),
+			            Fact_empleado_mes[antiguedad_meses] < 12
+			        ),
+			        CALCULATE (
+			            [Dotacion promedio 12m],
+			            REMOVEFILTERS ( Dim_Banda_Antiguedad ),
+			            REMOVEFILTERS ( Fact_empleado_mes[banda_antiguedad], Fact_empleado_mes[orden_banda] ),
+			            Fact_empleado_mes[antiguedad_meses] < 12
+			        )
+			    )
+			)
+		formatString: 0.0%
+		displayFolder: 02 Ventana 12m
+		lineageTag: 22ceda70-e3bd-4425-92f1-acb6565b4c85
+
+	measure 'Personas con electivo 12m' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( Fact_Empleado_Mes[emp_id] ),
+			    Fact_Empleado_Mes[inicio_formacion_elec] = 1,
+			    DATESINPERIOD ( Dim_Fecha[fecha], EOMONTH ( MAX ( Dim_Fecha[fecha] ), 0 ), -12, MONTH )
+			)
+		formatString: 0
+		displayFolder: 04 Formación
+		lineageTag: ef38aa45-cf9a-4aa8-b59f-b380fe89b02b
+
+	measure 'Participacion en electivo 12m' =
+			IF([Meses en ventana 12m] = 12,
+			        DIVIDE([Personas con electivo 12m], [Dotacion promedio 12m]))
+		formatString: 0.0%
+		displayFolder: 04 Formación
+		lineageTag: 745ce12e-4467-4ea0-b268-2277fc11be72
+
+	measure 'Horas electivas por persona 12m' =
+			IF (
+			    [Meses en ventana 12m] = 12,
+			    DIVIDE ( [Horas electivas 12m], [Dotacion promedio 12m] )
+			)
+		formatString: 0.00
+		displayFolder: 04 Formación
+		lineageTag: 0c342d20-05cc-468c-b04c-0323d06b967b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Teletrabajo' =
+			
+			VAR UltimoMes = MAX ( Fact_Empleado_Mes[mes] )
+			RETURN
+			    CALCULATE (
+			        DIVIDE (
+			            SUM ( Fact_Empleado_Mes[dias_teletrabajo] ),
+			            SUM ( Fact_Empleado_Mes[dias_presenciales] ) + SUM ( Fact_Empleado_Mes[dias_teletrabajo] )
+			        ),
+			        Fact_Empleado_Mes[mes] = UltimoMes
+			    )
+		formatString: 0.0%
+		displayFolder: 05 Último mes
+		lineageTag: 015fabe7-116c-4a41-928e-440caf55bd2a
+
+	measure Ausentismo =
+			
+			VAR UltimoMes = MAX ( Fact_Empleado_Mes[mes] )
+			RETURN
+			    CALCULATE (
+			        DIVIDE (
+			            SUM ( Fact_Empleado_Mes[ausentismo_dias] ),
+			            SUM ( Fact_Empleado_Mes[dias_habiles_mes] )
+			        ),
+			        Fact_Empleado_Mes[mes] = UltimoMes
+			    )
+		formatString: 0.0%
+		displayFolder: 05 Último mes
+		lineageTag: dfc6e884-49ac-4712-8827-0e2122bd4e2a
+
+	measure 'Engagement promedio' =
+			
+			VAR UltimoMes = MAX ( Fact_Empleado_Mes[mes] )
+			RETURN
+			    CALCULATE ( AVERAGE ( Fact_Empleado_Mes[engagement] ), Fact_Empleado_Mes[mes] = UltimoMes )
+		formatString: 0.0
+		displayFolder: 05 Último mes
+		lineageTag: 97bfd72b-2bf3-4def-bd00-28b4039bd443
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Días ausencia' =
+			
+			SUM ( Fact_Empleado_Mes[dias_licencia] )
+			    + SUM ( Fact_Empleado_Mes[dias_vacaciones] )
+			    + SUM ( Fact_Empleado_Mes[dias_permiso] )
+		formatString: 0
+		displayFolder: 01 Base
+		lineageTag: b7f43887-f72d-4bbe-b992-e4c2aa00fc5f
+
+	/// Rotación voluntaria 12m a nivel empresa (ignora filtros de Dim_equipo) para línea de referencia en G3 (P1) y G5 (P2).
+	measure 'Rotacion voluntaria 12m empresa' = CALCULATE ( [Rotacion voluntaria 12m], ALL ( Dim_equipo ) )
+		formatString: 0.0%
+		displayFolder: 02 Ventana 12m
+		lineageTag: d4ca10b4-8a58-422a-8f17-89c99c3ad176
+
+	/// Dotación al cierre en el mismo mes del año anterior (tarjeta KPI P1).
+	measure 'Dotación al cierre AA' = CALCULATE ( [Dotación al cierre], DATEADD ( Dim_Fecha[fecha], -1, YEAR ) )
+		formatString: #,0
+		displayFolder: 02 Ventana 12m\Año anterior
+		lineageTag: b05601d8-d67f-458a-8e02-6240ab935d9f
+
+	/// Rotación voluntaria 12m del año anterior (objetivo KPI P1).
+	measure 'Rotacion voluntaria 12m AA' = CALCULATE ( [Rotacion voluntaria 12m], DATEADD ( Dim_Fecha[fecha], -1, YEAR ) )
+		formatString: 0.0%
+		displayFolder: 02 Ventana 12m\Año anterior
+		lineageTag: 25d02118-95d1-41a5-8f89-6847e3ad3131
+
+	/// Rotación temprana 12m del año anterior (referencia tarjeta P1).
+	measure 'Rotacion temprana 12m AA' = CALCULATE ( [Rotacion temprana 12m], DATEADD ( Dim_Fecha[fecha], -1, YEAR ) )
+		formatString: 0.0%
+		displayFolder: 02 Ventana 12m\Año anterior
+		lineageTag: a39d1784-b2f4-4180-b9d5-218c84efd1a7
+
+	/// Participación en formación electiva 12m del año anterior (referencia tarjeta P1).
+	measure 'Participacion en electivo 12m AA' = CALCULATE ( [Participacion en electivo 12m], DATEADD ( Dim_Fecha[fecha], -1, YEAR ) )
+		formatString: 0.0%
+		displayFolder: 02 Ventana 12m\Año anterior
+		lineageTag: 101b0fc6-414e-4904-80a4-96f087fcde24
+
+	/// Horas electivas por persona 12m del año anterior (referencia tarjeta P1).
+	measure 'Horas electivas por persona 12m AA' = CALCULATE ( [Horas electivas por persona 12m], DATEADD ( Dim_Fecha[fecha], -1, YEAR ) )
+		formatString: 0.00
+		displayFolder: 02 Ventana 12m\Año anterior
+		lineageTag: a4f97c20-bf37-483b-a2e2-4c34b17d44aa
+
+	/// Porcentaje de teletrabajo en el mismo mes del año anterior (referencia tarjeta P1).
+	measure '% Teletrabajo AA' = CALCULATE ( [% Teletrabajo], DATEADD ( Dim_Fecha[fecha], -1, YEAR ) )
+		formatString: 0.0%
+		displayFolder: 05 Último mes\Año anterior
+		lineageTag: 209be0e6-9e5d-443b-a6ca-caa54acbb0a1
+
+	/// Tasa de ausentismo en el mismo mes del año anterior (referencia tarjeta P1).
+	measure 'Ausentismo AA' = CALCULATE ( [Ausentismo], DATEADD ( Dim_Fecha[fecha], -1, YEAR ) )
+		formatString: 0.0%
+		displayFolder: 05 Último mes\Año anterior
+		lineageTag: f9ecc4da-562a-4d67-8972-78e2a2e02aa9
+
+	/// Engagement promedio en el mismo mes del año anterior (referencia tarjeta P1).
+	measure 'Engagement promedio AA' = CALCULATE ( [Engagement promedio], DATEADD ( Dim_Fecha[fecha], -1, YEAR ) )
+		formatString: 0.0
+		displayFolder: 05 Último mes\Año anterior
+		lineageTag: effd1ab8-2f88-478a-a0a1-b2a4f78fb80a
+
+	/// Hazard discreto mensual de renuncia voluntaria: renuncias / personas-mes del contexto.
+	measure 'Tasa de renuncia mensual' = DIVIDE ( [Renuncias], COUNTROWS ( Fact_empleado_mes ) )
+		formatString: 0.00%
+		displayFolder: 03 Rotación y Retención
+		lineageTag: 141f8fe9-67bc-443d-a57d-5a39727a160b
+
+	/// Supervivencia sintética causa-específica (tabla de vida de período) acumulada hasta la antigüedad t; despidos tratados como censura derecha. Exige soporte muestral n >= 10 personas-mes en cada mes 0..t.
+	measure 'Retención voluntaria acumulada' =
+			VAR MaxAnt = MAX ( Fact_empleado_mes[antiguedad_meses] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( MaxAnt ),
+			        CALCULATE (
+			            VAR Pasos =
+			                ADDCOLUMNS (
+			                    FILTER (
+			                        ALL (
+			                            Fact_empleado_mes[antiguedad_meses],
+			                            Fact_empleado_mes[banda_antiguedad],
+			                            Fact_empleado_mes[orden_banda]
+			                        ),
+			                        Fact_empleado_mes[antiguedad_meses] <= MaxAnt
+			                    ),
+			                    "@n", COALESCE ( CALCULATE ( COUNTROWS ( Fact_empleado_mes ) ), 0 ),
+			                    "@s", 1 - [Tasa de renuncia mensual]
+			                )
+			            VAR MinN = MINX ( Pasos, [@n] )
+			            RETURN
+			                IF (
+			                    COUNTROWS ( Pasos ) = MaxAnt + 1 && MinN >= 10,
+			                    PRODUCTX ( Pasos, [@s] )
+			                ),
+			            REMOVEFILTERS ( Dim_Banda_Antiguedad )
+			        )
+			    )
+		formatString: 0.0%
+		displayFolder: 03 Rotación y Retención
+		lineageTag: b84fc6a9-acdc-415b-9d9c-a093051e2ffc
+
+	/// Supervivencia sintética causa-específica al completar 12 meses de antigüedad (meses 0 a 11) en el período seleccionado, con resguardo muestral n >= 10 por tramo mensual.
+	measure 'Retención voluntaria a 12 meses' =
+			CALCULATE (
+			    [Retención voluntaria acumulada],
+			    REMOVEFILTERS ( Dim_Banda_Antiguedad ),
+			    REMOVEFILTERS ( Fact_empleado_mes[banda_antiguedad], Fact_empleado_mes[orden_banda] ),
+			    Fact_empleado_mes[antiguedad_meses] = 11
+			)
+		formatString: 0.0%
+		displayFolder: 03 Rotación y Retención
+		lineageTag: 01dbd4eb-872a-47b1-812f-51fc356cf562
+
+	/// Proporción de las renuncias de los últimos 12 meses ocurridas con antigüedad menor a 12 meses.
+	measure '% renuncias en primer año 12m' =
+			IF (
+			    [Meses en ventana 12m] = 12,
+			    DIVIDE (
+			        CALCULATE ( [Renuncias 12m], Fact_empleado_mes[antiguedad_meses] < 12 ),
+			        [Renuncias 12m]
+			    )
+			)
+		formatString: 0.0%
+		displayFolder: 03 Rotación y Retención
+		lineageTag: 2eb441dd-a9be-45a7-82a6-0d3058dd7684
+
+	/// Antigüedad promedio en años de las personas que renunciaron en los últimos 12 meses.
+	measure 'Antigüedad al renunciar (años)' =
+			IF (
+			    [Meses en ventana 12m] = 12,
+			    DIVIDE (
+			        CALCULATE (
+			            AVERAGE ( Fact_empleado_mes[antiguedad_meses] ),
+			            Fact_empleado_mes[renuncia_mes] = 1,
+			            DATESINPERIOD ( Dim_Fecha[fecha], EOMONTH ( MAX ( Dim_Fecha[fecha] ), 0 ), -12, MONTH )
+			        ),
+			        12
+			    )
+			)
+		formatString: 0.0
+		displayFolder: 03 Rotación y Retención
+		lineageTag: 1d961ac8-f2ad-4c2f-901d-6bd92a3f3f52
+
+	/// Rotación voluntaria 12m restringida a segmentos con dotación promedio >= 20 personas (resguardo de volatilidad muestral).
+	measure 'Rotacion voluntaria 12m (n mín 20)' = IF ( [Dotacion promedio 12m] >= 20, [Rotacion voluntaria 12m] )
+		formatString: 0.0%
+		displayFolder: 03 Rotación y Retención
+		lineageTag: f1ec881b-1032-4603-97e5-0023cbf33e00
+
+	/// Diferencia en puntos porcentuales (pp) entre la rotación voluntaria 12m del segmento y la empresa.
+	measure 'Brecha vs empresa (pp)' =
+			IF (
+			    NOT ISBLANK ( [Rotacion voluntaria 12m] ),
+			    ( [Rotacion voluntaria 12m] - [Rotacion voluntaria 12m empresa] ) * 100
+			)
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: 03 Rotación y Retención
+		lineageTag: 3acd4cd7-187b-4ee6-bd29-3d125f1f185e
+
+	/// Participación en formación electiva 12m a nivel empresa (ignora filtros de Dim_equipo) para línea de referencia en G2 (P3).
+	measure 'Participacion en electivo 12m empresa' = CALCULATE ( [Participacion en electivo 12m], ALL ( Dim_equipo ) )
+		formatString: 0.0%
+		displayFolder: 04 Formación
+		lineageTag: 6f54c00a-05c6-4d91-a773-fce0e230ae86
+
+	/// Color de fondo (hex) para mapa de calor G3 (P2) en escala crema -> naranjo -> terracota; celdas con n < 20 quedan en blanco.
+	measure 'Color fondo heatmap rotación' =
+			VAR v = [Rotacion voluntaria 12m (n mín 20)]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( v ), BLANK (),
+			        v < 0.08, "#FFF6EE",
+			        v < 0.12, "#FDE2CC",
+			        v < 0.16, "#F5B98A",
+			        v < 0.22, "#E5854B",
+			        "#B84A27"
+			    )
+		displayFolder: 07 Formato visual
+		lineageTag: f5977463-aaeb-4f41-a555-5a39f47e8151
+
+	/// Color de texto (hex) con contraste WCAG AA para mapa de calor G3 (P2).
+	measure 'Color texto heatmap rotación' =
+			VAR v = [Rotacion voluntaria 12m (n mín 20)]
+			RETURN
+			    IF ( ISBLANK ( v ), BLANK (), IF ( v >= 0.22, "#FFFFFF", "#1C2321" ) )
+		displayFolder: 07 Formato visual
+		lineageTag: 58b92ab6-1980-4215-a566-db3515ddf35e
+
+	/// Color de fondo (hex) para mapa de calor G3 (P3) en escala celeste -> azul petróleo.
+	measure 'Color fondo heatmap formación' =
+			VAR v = [Participacion en electivo 12m (n mín 20)]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( v ), BLANK (),
+			        v < 0.15, "#F4F8FA",
+			        v < 0.20, "#D9EBF0",
+			        v < 0.25, "#A9D1DC",
+			        v < 0.30, "#5F9EB0",
+			        "#1D5B6E"
+			    )
+		displayFolder: 07 Formato visual
+		lineageTag: b47d67af-cc73-4a10-953a-b7b610dd95b4
+
+	/// Color de texto (hex) con contraste WCAG AA (>= 4.5:1): blanco solo en celdas oscuras >= 30% (#1D5B6E, 7.4:1); oscuro en el resto (#5F9EB0 -> 5.8:1).
+	measure 'Color texto heatmap formación' =
+			VAR v = [Participacion en electivo 12m (n mín 20)]
+			RETURN
+			    IF ( ISBLANK ( v ), BLANK (), IF ( v >= 0.30, "#FFFFFF", "#1C2321" ) )
+		displayFolder: 07 Formato visual
+		lineageTag: c12932c2-373b-451b-9797-1cbc63728438
+
+	/// Subtítulo dinámico con referencia año anterior (AA) para tarjeta Rotación temprana 12m en P1.
+	measure 'Texto AA Rotacion temprana 12m' =
+			VAR aa = [Rotacion temprana 12m AA]
+			VAR act = [Rotacion temprana 12m]
+			VAR dif = ( act - aa ) * 100
+			RETURN
+			    IF (
+			        ISBLANK ( aa ),
+			        "Últimos 12m · Sin ref. AA",
+			        "Últimos 12m · AA: " & FORMAT ( aa, "0.0%" ) & " (" & FORMAT ( dif, "+0.0;-0.0;0.0" ) & " pp)"
+			    )
+		displayFolder: 07 Formato visual
+		lineageTag: 37c46938-1c9e-4593-a58c-e0476a20a7ae
+
+	/// Subtítulo dinámico con referencia año anterior (AA) para tarjeta Participación electivas 12m en P1.
+	measure 'Texto AA Participacion electivo 12m' =
+			VAR aa = [Participacion en electivo 12m AA]
+			VAR act = [Participacion en electivo 12m]
+			VAR dif = ( act - aa ) * 100
+			RETURN
+			    IF (
+			        ISBLANK ( aa ),
+			        "Últimos 12m · Sin ref. AA",
+			        "Últimos 12m · AA: " & FORMAT ( aa, "0.0%" ) & " (" & FORMAT ( dif, "+0.0;-0.0;0.0" ) & " pp)"
+			    )
+		displayFolder: 07 Formato visual
+		lineageTag: 3b1fe244-2e39-419f-a562-b3402a2efdd9
+
+	/// Subtítulo dinámico con referencia año anterior (AA) para tarjeta Horas electivas por persona 12m en P1.
+	measure 'Texto AA Horas electivas 12m' =
+			VAR aa = [Horas electivas por persona 12m AA]
+			VAR act = [Horas electivas por persona 12m]
+			RETURN
+			    IF (
+			        ISBLANK ( aa ),
+			        "Últimos 12m · Sin ref. AA",
+			        "Últimos 12m · AA: " & FORMAT ( aa, "0.00" ) & " (" & FORMAT ( act - aa, "+0.00;-0.00;0.00" ) & " h)"
+			    )
+		displayFolder: 07 Formato visual
+		lineageTag: 3b2b1c13-5075-4bff-94d3-c288eafa5bf9
+
+	/// Subtítulo dinámico con referencia año anterior (AA) para tarjeta % Teletrabajo en P1.
+	measure 'Texto AA Teletrabajo' =
+			VAR aa = [% Teletrabajo AA]
+			VAR act = [% Teletrabajo]
+			VAR dif = ( act - aa ) * 100
+			RETURN
+			    IF (
+			        ISBLANK ( aa ),
+			        "Último mes · Sin ref. AA",
+			        "Último mes · AA: " & FORMAT ( aa, "0.0%" ) & " (" & FORMAT ( dif, "+0.0;-0.0;0.0" ) & " pp)"
+			    )
+		displayFolder: 07 Formato visual
+		lineageTag: 875ac959-a056-4ac2-a4f2-82023289b7de
+
+	/// Subtítulo dinámico con referencia año anterior (AA) para tarjeta Ausentismo en P1.
+	measure 'Texto AA Ausentismo' =
+			VAR aa = [Ausentismo AA]
+			VAR act = [Ausentismo]
+			VAR dif = ( act - aa ) * 100
+			RETURN
+			    IF (
+			        ISBLANK ( aa ),
+			        "Último mes · Sin ref. AA",
+			        "Último mes · AA: " & FORMAT ( aa, "0.0%" ) & " (" & FORMAT ( dif, "+0.0;-0.0;0.0" ) & " pp)"
+			    )
+		displayFolder: 07 Formato visual
+		lineageTag: 028fc950-9595-4beb-b449-ecef44687126
+
+	/// Subtítulo dinámico con referencia año anterior (AA) para tarjeta Engagement promedio en P1.
+	measure 'Texto AA Engagement' =
+			VAR aa = [Engagement promedio AA]
+			VAR act = [Engagement promedio]
+			RETURN
+			    IF (
+			        ISBLANK ( aa ),
+			        "Último mes · Sin ref. AA",
+			        "Último mes · AA: " & FORMAT ( aa, "0.0" ) & " (" & FORMAT ( act - aa, "+0.0;-0.0;0.0" ) & " pts)"
+			    )
+		displayFolder: 07 Formato visual
+		lineageTag: 7a0a108d-f849-43b6-9a83-e1c82f1c38a8
+
+	/// Participación en formación electiva 12m restringida a segmentos con dotación promedio >= 20 personas (resguardo de volatilidad muestral en P3 G3).
+	measure 'Participacion en electivo 12m (n mín 20)' = IF ( [Dotacion promedio 12m] >= 20, [Participacion en electivo 12m] )
+		formatString: 0.0%
+		displayFolder: 04 Formación
+		lineageTag: 6238afbf-a848-4292-af3d-dc4f7024800c
+
+	/// Horas efectivas registradas en formación electiva en el contexto seleccionado.
+	measure 'Horas electivas (efectivas)' = SUM ( Fact_empleado_mes[horas_formacion_elec] )
+		formatString: #,0.#
+		displayFolder: 04 Formación
+		lineageTag: 0c342d20-05cc-468c-b04c-0323d06b9601
+
+	/// Horas efectivas registradas en formación electiva en la ventana móvil de 12 meses.
+	measure 'Horas electivas 12m' =
+			CALCULATE (
+			    [Horas electivas (efectivas)],
+			    DATESINPERIOD ( Dim_Fecha[fecha], EOMONTH ( MAX ( Dim_Fecha[fecha] ), 0 ), -12, MONTH )
+			)
+		formatString: #,0.#
+		displayFolder: 04 Formación
+		lineageTag: 0c342d20-05cc-468c-b04c-0323d06b9602
+
+	column emp_id
+		dataType: string
+		lineageTag: 2857e17f-355e-4d97-b732-7f00ee3369e2
+		summarizeBy: none
+		sourceColumn: emp_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: dateTime
+		formatString: mmmm "de" yyyy
+		lineageTag: fb7bc608-8037-41b0-85b3-e8d933e5252c
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column equipo_id
+		dataType: string
+		lineageTag: 39c10061-8ad3-427b-83fc-5269e16be045
+		summarizeBy: none
+		sourceColumn: equipo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cargo_id
+		dataType: string
+		lineageTag: 99cd8019-9119-415c-bf63-4432f4c81f22
+		summarizeBy: none
+		sourceColumn: cargo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column antiguedad_meses
+		dataType: int64
+		formatString: 0
+		lineageTag: e88a06cb-b007-4137-9fa1-36588bf6e816
+		summarizeBy: none
+		sourceColumn: antiguedad_meses
+
+		annotation SummarizationSetBy = Automatic
+
+	column salario_mensual
+		dataType: decimal
+		formatString: \$#,0.###############;\$-#,0.###############;\$#,0.###############
+		lineageTag: 385a1c2d-77ac-42b5-95f7-07d2fe3166ec
+		summarizeBy: sum
+		sourceColumn: salario_mensual
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"es-CL"}
+
+	column desempeno
+		dataType: double
+		formatString: 0
+		lineageTag: ea372e4a-747a-459f-9975-2db78a6b6f49
+		summarizeBy: none
+		sourceColumn: desempeno
+
+		annotation SummarizationSetBy = Automatic
+
+	column engagement
+		dataType: double
+		formatString: 0
+		lineageTag: 9bd93b9e-e903-4b9f-b034-94b3d86466ea
+		summarizeBy: none
+		sourceColumn: engagement
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_habiles_mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a9f35ee-0153-46df-b9aa-14f3537b7236
+		summarizeBy: sum
+		sourceColumn: dias_habiles_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_politica_presencial
+		dataType: int64
+		formatString: 0
+		lineageTag: 84e8b513-d282-432f-921f-b581c84a041a
+		summarizeBy: sum
+		sourceColumn: dias_politica_presencial
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_presenciales
+		dataType: int64
+		formatString: 0
+		lineageTag: 15fd1dd1-9bcc-4e84-ba1e-bbc66f5969af
+		summarizeBy: sum
+		sourceColumn: dias_presenciales
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_teletrabajo
+		dataType: int64
+		formatString: 0
+		lineageTag: d2f5f2d7-503a-4e90-8cb4-c0a0e5f4f0e2
+		summarizeBy: sum
+		sourceColumn: dias_teletrabajo
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_licencia
+		dataType: int64
+		formatString: 0
+		lineageTag: 01556f52-9045-4b90-a140-fad8f6f94651
+		summarizeBy: sum
+		sourceColumn: dias_licencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_vacaciones
+		dataType: int64
+		formatString: 0
+		lineageTag: cfc50868-d951-4973-8c34-1edd4ca59a3b
+		summarizeBy: sum
+		sourceColumn: dias_vacaciones
+
+		annotation SummarizationSetBy = Automatic
+
+	column dias_permiso
+		dataType: int64
+		formatString: 0
+		lineageTag: 06ff0a75-9db2-4b8e-81c2-3f1e01b1897c
+		summarizeBy: sum
+		sourceColumn: dias_permiso
+
+		annotation SummarizationSetBy = Automatic
+
+	column ausentismo_dias
+		dataType: int64
+		formatString: 0
+		lineageTag: 80078119-d85a-4550-b4b4-442de32b14ec
+		summarizeBy: sum
+		sourceColumn: ausentismo_dias
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_critico
+		dataType: int64
+		formatString: 0
+		lineageTag: a5601c1c-6597-4ce2-a86f-70eac9cc5f2f
+		summarizeBy: none
+		sourceColumn: mes_critico
+
+		annotation SummarizationSetBy = Automatic
+
+	column horas_formacion_obl
+		dataType: double
+		formatString: 0
+		lineageTag: fc557790-2bcd-44f6-be96-a84877495f24
+		summarizeBy: sum
+		sourceColumn: horas_formacion_obl
+
+		annotation SummarizationSetBy = Automatic
+
+	column horas_formacion_elec
+		dataType: double
+		lineageTag: c3cac1d8-1b6b-4b71-b786-ae046c147a2f
+		summarizeBy: sum
+		sourceColumn: horas_formacion_elec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column inicio_formacion_elec
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f69fcce-2917-4bb5-bb96-a30f189dee38
+		summarizeBy: sum
+		sourceColumn: inicio_formacion_elec
+
+		annotation SummarizationSetBy = Automatic
+
+	column promocion_mes
+		dataType: int64
+		formatString: 0
+		lineageTag: f6e3cff9-b241-4410-ae4d-e26d119f4787
+		summarizeBy: sum
+		sourceColumn: promocion_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column meses_desde_ult_promocion
+		dataType: int64
+		formatString: 0
+		lineageTag: 844d7f30-9b3b-4475-bf77-4b63510ee769
+		summarizeBy: none
+		sourceColumn: meses_desde_ult_promocion
+
+		annotation SummarizationSetBy = Automatic
+
+	column meses_desde_ult_aumento
+		dataType: int64
+		formatString: 0
+		lineageTag: eefeb83b-eaf0-4256-a02c-86cc0cf8265f
+		summarizeBy: none
+		sourceColumn: meses_desde_ult_aumento
+
+		annotation SummarizationSetBy = Automatic
+
+	column renuncia_mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 721c1d09-0d1f-482d-b8fd-5b90307b8f0d
+		summarizeBy: sum
+		sourceColumn: renuncia_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column despido_mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 152d1cd5-2b5b-465b-95b2-ff588e4ca52f
+		summarizeBy: sum
+		sourceColumn: despido_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column salida_mes
+		dataType: int64
+		formatString: 0
+		lineageTag: b031335f-553a-4cd1-b230-6a4c12df292c
+		summarizeBy: sum
+		sourceColumn: salida_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Flag_Ingreso =
+			
+			VAR PrimerMesGlobal = MIN(Dim_Fecha[fecha]) -- or CALCULATE(MIN(Dim_Fecha[fecha]), ALL(Dim_Fecha))
+			RETURN
+			IF ( Fact_Empleado_Mes[antiguedad_meses] = 0 && Fact_Empleado_Mes[mes] > PrimerMesGlobal, 1, 0 )
+		formatString: 0
+		lineageTag: 97c7ed09-e85a-4933-98ce-c7a4113ff664
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column banda_antiguedad =
+			SWITCH (
+			    TRUE (),
+			    Fact_empleado_mes[antiguedad_meses] < 12, "0-1 año",
+			    Fact_empleado_mes[antiguedad_meses] < 36, "1-3 años",
+			    Fact_empleado_mes[antiguedad_meses] < 60, "3-5 años",
+			    "5+ años"
+			)
+		lineageTag: a67b8b4c-d1d7-47d6-b989-c48d2c49d671
+		summarizeBy: none
+		sortByColumn: orden_banda
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column orden_banda =
+			
+			SWITCH (
+			    TRUE (),
+			    Fact_Empleado_Mes[antiguedad_meses] < 12, 1,
+			    Fact_Empleado_Mes[antiguedad_meses] < 36, 2,
+			    Fact_Empleado_Mes[antiguedad_meses] < 60, 3,
+			    4
+			)
+		isHidden
+		formatString: 0
+		lineageTag: 46c36953-a789-4332-921c-e167bbb6d2b0
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_empleado_mes = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_people_analytics\Fact_Empleado_Mes.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Decimales en-US" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"desempeno", type number}, {"engagement", type number}, {"horas_formacion_obl", type number}, {"horas_formacion_elec", type number}}, "en-US"),
+				    #"Tipos base" = Table.TransformColumnTypes(#"Decimales en-US", {{"emp_id", type text}, {"mes", type date}, {"equipo_id", type text}, {"cargo_id", type text}, {"antiguedad_meses", Int64.Type}, {"salario_mensual", Currency.Type}, {"dias_habiles_mes", Int64.Type}, {"dias_politica_presencial", Int64.Type}, {"dias_presenciales", Int64.Type}, {"dias_teletrabajo", Int64.Type}, {"dias_licencia", Int64.Type}, {"dias_vacaciones", Int64.Type}, {"dias_permiso", Int64.Type}, {"ausentismo_dias", Int64.Type}, {"mes_critico", Int64.Type}, {"inicio_formacion_elec", Int64.Type}, {"promocion_mes", Int64.Type}, {"meses_desde_ult_promocion", Int64.Type}, {"meses_desde_ult_aumento", Int64.Type}, {"renuncia_mes", Int64.Type}, {"despido_mes", Int64.Type}, {"salida_mes", Int64.Type}})
+				in
+				    #"Tipos base"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

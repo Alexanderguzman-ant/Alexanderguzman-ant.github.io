@@ -1,0 +1,21 @@
+fuerza_U,metodo,efecto_pp,ee_mc_pp
+0.0,AIPW,-1.73,0.177
+0.0,IPW,-2.195,0.149
+0.0,Ingenuo,-4.771,0.141
+0.0,Regresión ajustada,-1.43,0.133
+0.5,AIPW,-1.914,0.219
+0.5,IPW,-2.49,0.218
+0.5,Ingenuo,-4.842,0.216
+0.5,Regresión ajustada,-1.956,0.199
+1.0,AIPW,0.643,0.302
+1.0,IPW,-0.249,0.232
+1.0,Ingenuo,-2.686,0.219
+1.0,Regresión ajustada,-0.494,0.152
+1.5,AIPW,2.674,0.354
+1.5,IPW,1.382,0.225
+1.5,Ingenuo,-0.486,0.264
+1.5,Regresión ajustada,-0.211,0.132
+2.0,AIPW,5.194,0.325
+2.0,IPW,3.561,0.256
+2.0,Ingenuo,1.79,0.332
+2.0,Regresión ajustada,-0.108,0.199

@@ -1,0 +1,6 @@
+/// Ruta local a la carpeta data/ del proyecto People Analytics (centraliza el origen de Tablas_people_analytics y Tablas_modelos).
+expression pRutaDatos = "C:\Users\alexg\Alexanderguzman-ant.github.io\datos\People_analytics\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f31a910a-aa09-4678-b1cb-8015f45bfa1f
+
+	annotation PBI_ResultType = Text
+

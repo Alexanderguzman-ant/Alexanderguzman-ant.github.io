@@ -1,0 +1,121 @@
+replica,semilla,metodo,efecto_pp
+1,2000,Ingenuo,-2.052
+1,2000,Regresión ajustada,-0.532
+1,2000,IPW,1.586
+1,2000,AIPW,2.971
+2,2001,Ingenuo,-3.167
+2,2001,Regresión ajustada,-0.239
+2,2001,IPW,-0.687
+2,2001,AIPW,0.805
+3,2002,Ingenuo,-3.377
+3,2002,Regresión ajustada,-0.317
+3,2002,IPW,-0.65
+3,2002,AIPW,-0.052
+4,2003,Ingenuo,-3.272
+4,2003,Regresión ajustada,-1.492
+4,2003,IPW,-1.959
+4,2003,AIPW,-1.719
+5,2004,Ingenuo,-2.969
+5,2004,Regresión ajustada,-1.385
+5,2004,IPW,-1.501
+5,2004,AIPW,-1.015
+6,2005,Ingenuo,-3.649
+6,2005,Regresión ajustada,-1.855
+6,2005,IPW,-2.964
+6,2005,AIPW,-2.499
+7,2006,Ingenuo,-2.031
+7,2006,Regresión ajustada,-0.936
+7,2006,IPW,-0.657
+7,2006,AIPW,-0.496
+8,2007,Ingenuo,-3.702
+8,2007,Regresión ajustada,-1.062
+8,2007,IPW,-0.61
+8,2007,AIPW,0.16
+9,2008,Ingenuo,-2.72
+9,2008,Regresión ajustada,-1.812
+9,2008,IPW,-0.992
+9,2008,AIPW,-0.412
+10,2009,Ingenuo,-2.777
+10,2009,Regresión ajustada,-0.361
+10,2009,IPW,-1.337
+10,2009,AIPW,-0.995
+11,2010,Ingenuo,-3.645
+11,2010,Regresión ajustada,-1.442
+11,2010,IPW,-1.659
+11,2010,AIPW,-1.108
+12,2011,Ingenuo,-4.129
+12,2011,Regresión ajustada,-1.739
+12,2011,IPW,-2.407
+12,2011,AIPW,-1.506
+13,2012,Ingenuo,-3.583
+13,2012,Regresión ajustada,-1.446
+13,2012,IPW,-1.878
+13,2012,AIPW,-0.536
+14,2013,Ingenuo,-1.937
+14,2013,Regresión ajustada,-0.68
+14,2013,IPW,-0.356
+14,2013,AIPW,0.06
+15,2014,Ingenuo,-2.886
+15,2014,Regresión ajustada,-1.248
+15,2014,IPW,-1.094
+15,2014,AIPW,-0.457
+16,2015,Ingenuo,-2.668
+16,2015,Regresión ajustada,-0.78
+16,2015,IPW,0.154
+16,2015,AIPW,1.248
+17,2016,Ingenuo,-4.349
+17,2016,Regresión ajustada,-1.894
+17,2016,IPW,-2.488
+17,2016,AIPW,-1.817
+18,2017,Ingenuo,-2.323
+18,2017,Regresión ajustada,-0.201
+18,2017,IPW,-0.914
+18,2017,AIPW,-0.748
+19,2018,Ingenuo,-3.161
+19,2018,Regresión ajustada,-1.426
+19,2018,IPW,-0.262
+19,2018,AIPW,0.087
+20,2019,Ingenuo,-3.432
+20,2019,Regresión ajustada,-0.994
+20,2019,IPW,-2.416
+20,2019,AIPW,-1.093
+21,2020,Ingenuo,-2.555
+21,2020,Regresión ajustada,-0.441
+21,2020,IPW,-0.259
+21,2020,AIPW,0.805
+22,2021,Ingenuo,-2.39
+22,2021,Regresión ajustada,-0.775
+22,2021,IPW,0.89
+22,2021,AIPW,2.331
+23,2022,Ingenuo,-1.955
+23,2022,Regresión ajustada,-0.857
+23,2022,IPW,-0.157
+23,2022,AIPW,0.252
+24,2023,Ingenuo,-3.135
+24,2023,Regresión ajustada,-1.103
+24,2023,IPW,-1.571
+24,2023,AIPW,-0.659
+25,2024,Ingenuo,-4.039
+25,2024,Regresión ajustada,-1.248
+25,2024,IPW,-2.447
+25,2024,AIPW,-1.789
+26,2025,Ingenuo,-2.41
+26,2025,Regresión ajustada,-0.864
+26,2025,IPW,-0.797
+26,2025,AIPW,0.091
+27,2026,Ingenuo,-3.902
+27,2026,Regresión ajustada,-1.783
+27,2026,IPW,-1.658
+27,2026,AIPW,-1.208
+28,2027,Ingenuo,-4.176
+28,2027,Regresión ajustada,-2.634
+28,2027,IPW,-2.535
+28,2027,AIPW,-1.838
+29,2028,Ingenuo,-1.352
+29,2028,Regresión ajustada,0.467
+29,2028,IPW,0.246
+29,2028,AIPW,0.882
+30,2029,Ingenuo,-2.081
+30,2029,Regresión ajustada,-0.209
+30,2029,IPW,0.526
+30,2029,AIPW,1.553

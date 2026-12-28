@@ -1,0 +1,64 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "p2rotaciondotacion01",
+  "displayName": "2. Rotación y dotación",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F7F4EF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "displayArea": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "p2slc000000000000003",
+      "target": "p2g01waterfall000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2g02retencion000002",
+      "target": "p2g01waterfall000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2g03heatmap00000003",
+      "target": "p2g01waterfall000001",
+      "type": "NoFilter"
+    }
+  ]
+}

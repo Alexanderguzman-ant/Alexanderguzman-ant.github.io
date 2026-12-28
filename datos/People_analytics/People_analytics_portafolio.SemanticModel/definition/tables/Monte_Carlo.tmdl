@@ -1,0 +1,41 @@
+table Monte_Carlo
+	lineageTag: cf14b149-10c2-4c3d-9732-46c4d9bc343f
+
+	column replica
+		dataType: int64
+		formatString: 0
+		lineageTag: fce86888-1206-42d8-b310-295d7a13b8c6
+		summarizeBy: none
+		sourceColumn: replica
+
+	column semilla
+		dataType: int64
+		formatString: 0
+		lineageTag: bfb2bd8a-7fd7-4afe-ad9a-4758a6120b79
+		summarizeBy: none
+		sourceColumn: semilla
+
+	column metodo
+		dataType: string
+		lineageTag: 2c791442-19f9-44af-847f-7607c9c0ab8b
+		summarizeBy: none
+		sourceColumn: metodo
+
+	column efecto_pp
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 154fca92-b172-4916-9cbb-ef9f62471e15
+		summarizeBy: average
+		sourceColumn: efecto_pp
+
+	partition Monte_Carlo = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_modelos\Monte_Carlo.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Decimales en-US" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"efecto_pp", type number}}, "en-US"),
+				    #"Tipos" = Table.TransformColumnTypes(#"Decimales en-US", {{"replica", Int64.Type}, {"semilla", Int64.Type}, {"metodo", type text}})
+				in
+				    #"Tipos"
+

@@ -1,0 +1,167 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "p5crd05modelcard0005",
+  "position": {
+    "x": 1248,
+    "y": 104,
+    "z": 8000,
+    "height": 110,
+    "width": 648,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "● ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "9.5pt",
+                      "color": "#d96b27"
+                    }
+                  },
+                  {
+                    "value": "Ficha metodológica · Estándar de literatura (60 meses)",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "9.5pt",
+                      "color": "#1c2321"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Partición: ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "8pt",
+                      "color": "#1c2321"
+                    }
+                  },
+                  {
+                    "value": "Train 32m (50.231 filas, 598 renuncias únicas, 37 df rango completo, EPV = 16,2 ≥ 15) | CV expansiva 12m OOF | Embargo 5m | Prueba 12m (20.092 filas, 293 renuncias).",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#454d4a"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Calibración: ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "8pt",
+                      "color": "#1c2321"
+                    }
+                  },
+                  {
+                    "value": "LogReg en prueba: PR-AUC 0,118, ROC-AUC 0,669, Brier 0,0565 y sesgo calibración −2,3% (pred 6,01% vs obs 6,16%; GB −7,8%). Landmark mensual (12 cortes): ROC-AUC 0,668, PR-AUC 0,124.",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#454d4a"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Gobernanza: ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "8pt",
+                      "color": "#1c2321"
+                    }
+                  },
+                  {
+                    "value": "100% observables (auditoría AST sin _oculto/). Shapley agrupado (15 coaliciones acopladas, sin extrapolación off-manifold), Top 10% mensual unificado, agregados n ≥ 20 y cero emp_id.",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#454d4a"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FBF7F1'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5C8B2'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

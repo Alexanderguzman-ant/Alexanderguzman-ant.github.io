@@ -1,0 +1,54 @@
+model Model
+	culture: es-CL
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-CL
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Dim_cargo","Dim_curso","Dim_empleado","Dim_equipo","Fact_empleado_mes","Fact_formacion","Dim_Fecha","Efecto_Causal","Efecto_Verdadero","Monte_Carlo","Sensibilidad_U","Efecto_Productividad","ROI_Formacion","Sensibilidad_ROI","Efecto_Presencialidad","Pred_Riesgo_Agregado","Metricas_Modelo","Calibracion","Curva_Captura","Importancia_SHAP","Equidad","Validaciones","Supuestos","Diccionario_Datos","Glosario_Siglas","Bibliografia","pRutaDatos"]
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+ref table Dim_cargo
+ref table Dim_curso
+ref table Dim_empleado
+ref table Dim_equipo
+ref table Fact_empleado_mes
+ref table Fact_formacion
+ref table Dim_Fecha
+ref table Puente_Dotacion
+ref table Efecto_Causal
+ref table Efecto_Verdadero
+ref table Monte_Carlo
+ref table Sensibilidad_U
+ref table ROI_Formacion
+ref table Sensibilidad_ROI
+ref table Efecto_Presencialidad
+ref table Pred_Riesgo_Agregado
+ref table Metricas_Modelo
+ref table Calibracion
+ref table Curva_Captura
+ref table Importancia_SHAP
+ref table Equidad
+ref table Validaciones
+ref table Supuestos
+ref table Diccionario_Datos
+ref table Dim_Modelo
+ref table Dim_Particion
+ref table Dim_Segmento_Tipo
+ref table Puente_ROI
+ref table Dim_Banda_Antiguedad
+ref table Param_Multiplo_Reemplazo
+ref table Dim_Metodo
+ref table Dim_Escenario_ROI
+ref table Efecto_Productividad
+ref table Glosario_Siglas
+ref table Bibliografia
+ref table Dim_Categoria_Glosario
+
+ref cultureInfo es-CL
+

@@ -1,0 +1,148 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "p1guia04lectura00004",
+  "position": {
+    "x": 1440,
+    "y": 916,
+    "z": 17004,
+    "height": 152,
+    "width": 456,
+    "tabOrder": 17004
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "● ",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#D96B27",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "¿Qué mirar primero?",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Evolución general: ",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "La dotación crece de forma sostenida, pero las renuncias voluntarias explican casi toda la salida frente a los despidos.",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#454D4A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Focos prioritarios: ",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "La fuga se concentra en áreas puntuales y durante el primer año de antigüedad, marcando el punto de entrada para P2.",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#454D4A"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FBF7F1'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5C8B2'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

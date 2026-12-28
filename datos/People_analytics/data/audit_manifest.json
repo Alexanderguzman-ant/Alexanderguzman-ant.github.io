@@ -1,0 +1,137 @@
+{
+  "generated_at_utc": "2026-12-28T15:40:45.622796+00:00",
+  "python_version": "3.12.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.3",
+    "pandas": "2.2.3",
+    "scipy": "1.13.1",
+    "sklearn": "1.5.0",
+    "statsmodels": "0.14.2"
+  },
+  "seeds": {
+    "simulate.py": 42,
+    "analisis_causal_roi.py": 1,
+    "modelo_predictivo.py": 1
+  },
+  "step_durations_sec": {
+    "1_simulacion_base": 6.0,
+    "2_causal_y_roi": 836.0,
+    "3_modelo_predictivo": 20.0,
+    "4_calidad_y_metadatos": 1.5
+  },
+  "artifacts": {
+    "data/Tablas_people_analytics/Dim_Calendario_Mes.csv": {
+      "bytes": 1911,
+      "sha256": "258026328074db466fbbb4083789d437d41a6e4e4ce483a61d3ebcedb72ddeb2"
+    },
+    "data/Tablas_people_analytics/Dim_Cargo.csv": {
+      "bytes": 1336,
+      "sha256": "6f7b33e6b53f26f07ff2a302ab9fdac92edfc45cf5c8326f0baa13acfcf70cda"
+    },
+    "data/Tablas_people_analytics/Dim_Curso.csv": {
+      "bytes": 1097,
+      "sha256": "e3436bb5ba9416d253ee525bae79a160cdb81e6d9f3d841366be0a23b046da23"
+    },
+    "data/Tablas_people_analytics/Dim_Empleado.csv": {
+      "bytes": 139728,
+      "sha256": "d9565e90cc1dce4903b6fbb16892ecfd419765fc064ed4526baccd0c170f2ad9"
+    },
+    "data/Tablas_people_analytics/Dim_Equipo.csv": {
+      "bytes": 999,
+      "sha256": "f20d01310f15b69ce3c885c96369d1ca2941e0758f360c7a8fb6da6381dd1aa7"
+    },
+    "data/Tablas_people_analytics/Dim_Fecha.csv": {
+      "bytes": 101905,
+      "sha256": "48d7b56bdd01b0142e362b8db5b2f42b33cd15d33348812e72038360580bd7e8"
+    },
+    "data/Tablas_people_analytics/Fact_Empleado_Mes.csv": {
+      "bytes": 9045466,
+      "sha256": "7513695d87b09bc6d5e03338d3cee0a302594e6ede2b02e74d26427c76e0f569"
+    },
+    "data/Tablas_people_analytics/Fact_Formacion.csv": {
+      "bytes": 1007703,
+      "sha256": "82340327825864fadd891c103ac00afbe1b51f33e7b68b734e4d41984bc1fd49"
+    },
+    "data/Tablas_people_analytics/Param_Costos.csv": {
+      "bytes": 262,
+      "sha256": "21f018d13511ffa89608f6f4f4ab045e9aef0db0aebc875f30f45cc9d880567f"
+    },
+    "data/Tablas_modelos/Bibliografia.csv": {
+      "bytes": 6130,
+      "sha256": "091cdf471c2c3d34dbaf927c710348e31e8f7c07285bd6abdd64b693cb40da00"
+    },
+    "data/Tablas_modelos/Calibracion.csv": {
+      "bytes": 3268,
+      "sha256": "70af098b2ab802cb3bc4dc8b462e11874b2e47f63c833ab7d0f08d5e8d73785d"
+    },
+    "data/Tablas_modelos/Curva_Captura.csv": {
+      "bytes": 3225,
+      "sha256": "119a7efef6d6e85dc1d94fe32b1fded8107868ada102d7dc37236ee88d741f90"
+    },
+    "data/Tablas_modelos/Diccionario_Datos.csv": {
+      "bytes": 17928,
+      "sha256": "e3b5e1bd8d3eaf626ae8d2bd5bdf37ecb93dafc8060b5a79948a6f8fc100a1ad"
+    },
+    "data/Tablas_modelos/Efecto_Causal.csv": {
+      "bytes": 3496,
+      "sha256": "3e4eb78ce827c06b7018c4d6e732c20ff97e9d2d50c6f8f36aa722caf254347c"
+    },
+    "data/Tablas_modelos/Efecto_Presencialidad.csv": {
+      "bytes": 251,
+      "sha256": "10227b3de12c7af31284a3a108474daebb14edc87493c4385731672cea79507b"
+    },
+    "data/Tablas_modelos/Efecto_Productividad.csv": {
+      "bytes": 1071,
+      "sha256": "4d812ca1b94540775fe41c5ba4f72eb206a91874b9c99a35dfd25de7b03b353f"
+    },
+    "data/Tablas_modelos/Efecto_Verdadero.csv": {
+      "bytes": 582,
+      "sha256": "2bf90f8fe371157b44d25415894c4555f38ee17dcc794b1b6bb7ebbc3f44b994"
+    },
+    "data/Tablas_modelos/Equidad.csv": {
+      "bytes": 1469,
+      "sha256": "fc03148d483e9cd7b9c6e605d664f1ca3e441c2ecd82b92ca17e03ba49434609"
+    },
+    "data/Tablas_modelos/Glosario_Siglas.csv": {
+      "bytes": 9074,
+      "sha256": "a5b5f5f8539df9115ae869a1b13b2b11f8fcdb12e6993a87ac44891aa4f5491b"
+    },
+    "data/Tablas_modelos/Importancia_SHAP.csv": {
+      "bytes": 1652,
+      "sha256": "4b75822ee963339b258621583a84e8d262d41145898941332ca7e3ae77567284"
+    },
+    "data/Tablas_modelos/Metricas_Modelo.csv": {
+      "bytes": 718,
+      "sha256": "281874b4944ae043c37327e7e7dde485525ea27920a43449338d3e6c6c4d9610"
+    },
+    "data/Tablas_modelos/Monte_Carlo.csv": {
+      "bytes": 3000,
+      "sha256": "80792672824a4d3ac397481667617a9abb717f79b5b5fdd548757e04f68fd6e9"
+    },
+    "data/Tablas_modelos/Pred_Riesgo_Agregado.csv": {
+      "bytes": 731055,
+      "sha256": "85119fe8745d1114aee4d10aa958ec2096da0471165ac81707d89d23c8da6c36"
+    },
+    "data/Tablas_modelos/ROI_Formacion.csv": {
+      "bytes": 4280,
+      "sha256": "9dfdeadbfe392ffc95527305d58f9ce95f9ab387172c9f6d7f734219012d1112"
+    },
+    "data/Tablas_modelos/Sensibilidad_ROI.csv": {
+      "bytes": 1254,
+      "sha256": "0d5ca9abb7d1b1408383ab30148254384f1532c3d17f71c920d4c97278d569a4"
+    },
+    "data/Tablas_modelos/Sensibilidad_U.csv": {
+      "bytes": 571,
+      "sha256": "d5ace29d5425c3668b26ba6075852d6e349a871d1ec4b3d18a6d3eba002c1a25"
+    },
+    "data/Tablas_modelos/Supuestos.csv": {
+      "bytes": 5827,
+      "sha256": "cabe4d8c8f7bd18d78d4d8030e6002a0d9c0aa62433558d521d347ccd6f10499"
+    },
+    "data/Tablas_modelos/Validaciones.csv": {
+      "bytes": 1647,
+      "sha256": "a5761ecaf19b0bc469e7b19fa6a02389f117c32f64c2306d5f40c71bb8544048"
+    }
+  }
+}

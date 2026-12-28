@@ -1,0 +1,27 @@
+chequeo,resultado
+"Clave única (emp_id, mes) en Fact_Empleado_Mes",OK
+Dotación cuadra mes a mes (inicio - salidas + altas = fin),OK
+Nadie reaparece después de salir,OK
+Renuncia y despido mutuamente excluyentes,OK
+Sin inicio de formación electiva en el mismo mes de salida (0 casos),OK
+Presencial + teletrabajo + ausencias = días hábiles del mes,OK
+Ningún componente de días es negativo,OK
+Ley Karin: nadie la toma más de una vez,OK
+Ley Karin: sin cursos antes de agosto de 2024,OK
+Ley Karin: toda la dotación de sep-2024 la completó,OK
+Días hábiles del hecho coinciden con Dim_Fecha (esquema estrella),OK
+"Desempeño dentro de rango [1, 5]",OK
+"Engagement dentro de rango [0, 100]",OK
+Salarios mensuales estrictamente positivos,OK
+Antigüedad no negativa,OK
+fecha_salida >= fecha_ingreso en Dim_Empleado,OK
+Edad al ingreso >= 18 años (cumplimiento laboral Chile; mín 19.1 años),OK
+Coherencia de carrera: sin Analistas Jr con 5+ años de antigüedad (casos: 0),OK
+Renuncia anualizada plausible (12.8% en 8%–16%),OK
+Carpeta data/_oculto/ excluida del modelo Power BI,OK
+Embargo temporal >= 5 meses entre desarrollo (jun-22..ene-25) y prueba (jul-25..jun-26),OK
+Privacy by Design: Pred_Riesgo_Agregado sin emp_id ni puntajes individuales,OK
+Supresión ética/estadística: celdas con n < 20 sin puntajes,OK
+Auditoría AST: modelo_predictivo.py y funciones observacionales causales sin _oculto/ ni latentes,OK
+"Calibración out-of-time en prueba <= 15% (LogReg 2.3%, Gradient Boosting 7.8%)",OK
+"Proyecciones Locales FE desempeño: placebos pre-tendencia n.s. (p > 0,05) y ganancia +0.20 DE (p < 0,01)",OK

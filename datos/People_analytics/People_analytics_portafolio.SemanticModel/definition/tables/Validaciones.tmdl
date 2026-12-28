@@ -1,0 +1,29 @@
+table Validaciones
+	lineageTag: f2cf94f8-3554-4f89-8fb3-4980dc7bef56
+
+	measure 'Estado chequeo' = IF ( SELECTEDVALUE ( Validaciones[resultado] ) = "OK", "✓ OK", "✗ FALLA" )
+		displayFolder: 10 Calidad P6
+		lineageTag: 44be7777-65ea-471f-9853-d65ea4bf4599
+
+	column chequeo
+		dataType: string
+		lineageTag: b14039dc-fd1c-4e14-9f07-f6ca28bba568
+		summarizeBy: none
+		sourceColumn: chequeo
+
+	column resultado
+		dataType: string
+		lineageTag: 49a81a20-62c9-4fa1-b4f2-cc4f5bdf0b5f
+		summarizeBy: none
+		sourceColumn: resultado
+
+	partition Validaciones = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_modelos\Validaciones.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipos" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"chequeo", type text}, {"resultado", type text}})
+				in
+				    #"Tipos"
+

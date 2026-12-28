@@ -1,0 +1,29 @@
+table Dim_Modelo
+	lineageTag: 925c1936-1078-473e-b328-91122df29f4b
+
+	column modelo
+		dataType: string
+		lineageTag: 5f7882be-8ca0-4f3f-b594-89f682fe5e83
+		summarizeBy: none
+		sourceColumn: [modelo]
+		sortByColumn: orden
+
+	column orden
+		dataType: int64
+		isHidden
+		lineageTag: 3ca0346c-1ee6-4c76-83c4-b89f6a1041aa
+		summarizeBy: none
+		sourceColumn: [orden]
+
+	partition Dim_Modelo = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "modelo", STRING,
+				    "orden", INTEGER,
+				    {
+				        { "Regresión logística", 1 },
+				        { "Gradient Boosting", 2 }
+				    }
+				)
+

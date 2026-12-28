@@ -1,0 +1,33 @@
+table Param_Multiplo_Reemplazo
+	lineageTag: c418d9f0-22b4-4e8a-9f11-77a2b501c101
+
+	/// Múltiplo de costo de reemplazo seleccionado en el control What-if de P4 (base = 0,75× salario anual).
+	measure 'Múltiplo seleccionado' = SELECTEDVALUE ( Param_Multiplo_Reemplazo[multiplo], 0.75 )
+		formatString: 0.00"×"
+		displayFolder: 08 Causal y ROI
+		lineageTag: c418d9f0-22b4-4e8a-9f11-77a2b501c102
+
+	column multiplo
+		dataType: double
+		formatString: 0.00"×"
+		lineageTag: c418d9f0-22b4-4e8a-9f11-77a2b501c103
+		summarizeBy: none
+		sourceColumn: [multiplo]
+
+	partition Param_Multiplo_Reemplazo = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "multiplo", DOUBLE,
+				    {
+				        { 0.25 },
+				        { 0.50 },
+				        { 0.75 },
+				        { 1.00 },
+				        { 1.25 },
+				        { 1.50 },
+				        { 1.75 },
+				        { 2.00 }
+				    }
+				)
+

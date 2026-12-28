@@ -1,0 +1,335 @@
+table ROI_Formacion
+	lineageTag: 0d347f62-f327-481f-92ec-23fd4c76c7a4
+
+	/// ROI bruto ponderado (sin SENCE), reactivo al What-if de múltiplo de reemplazo y al escenario ROI activo.
+	measure 'ROI bruto (sin SENCE)' =
+			VAR Costo = [Costo total formación (CLP)]
+			VAR Ben = [Beneficio total formación (CLP)]
+			RETURN
+			    DIVIDE ( Ben - Costo, Costo )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 08 Causal y ROI
+		lineageTag: 476e5d68-0776-49a1-949f-ec6450526be1
+
+	/// ROI neto ponderado incorporando Franquicia Tributaria SENCE (Ley 19.518), reactivo al What-if y al escenario ROI activo.
+	measure 'ROI neto (con SENCE)' =
+			VAR CostoDir = [Costo directo formación (CLP)]
+			VAR CostoHrs = [Costo horas formación (CLP)]
+			VAR Sence = [Crédito SENCE estimado (CLP)]
+			VAR CostoNeto = MAX ( CostoDir - Sence, 0 ) + CostoHrs
+			VAR Ben = [Beneficio total formación (CLP)]
+			RETURN
+			    DIVIDE ( Ben - CostoNeto, CostoNeto )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 08 Causal y ROI
+		lineageTag: 25247d60-b01f-4463-96ae-f1c962df39a3
+
+	/// Costo total de formación (directo bruto + horas efectivas).
+	measure 'Costo total formación (CLP)' = [Costo directo formación (CLP)] + [Costo horas formación (CLP)]
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 08 Causal y ROI
+		lineageTag: 61203d43-dbbf-496a-82ef-aa28d71cc5c0
+
+	/// Beneficio anual estimado por retención (dinámico según What-if Param_Multiplo_Reemplazo y escenario causal; base 0,75×).
+	measure 'Beneficio retención (CLP)' =
+			VAR Factor = DIVIDE ( [Múltiplo seleccionado], 0.75 )
+			VAR Esc = SELECTEDVALUE ( Dim_Escenario_ROI[escenario], "ROI Integral (Retención + Productividad)" )
+			VAR Seg = SELECTEDVALUE ( Dim_Segmento_Tipo[segmento_tipo], "Total" )
+			VAR BaseBen =
+			    CALCULATE (
+			        SUM ( ROI_Formacion[beneficio_clp] ),
+			        Dim_Escenario_ROI[escenario] = Esc,
+			        Dim_Segmento_Tipo[segmento_tipo] = Seg
+			    )
+			RETURN
+			    BaseBen * Factor
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 08 Causal y ROI
+		lineageTag: 989e02cc-fcb7-415c-a218-4a345285e18f
+
+	/// Crédito tributario SENCE estimado (Ley 19.518 con tope 1% planilla anual imponible a nivel RUT).
+	measure 'Crédito SENCE estimado (CLP)' =
+			VAR Esc = SELECTEDVALUE ( Dim_Escenario_ROI[escenario], "ROI Integral (Retención + Productividad)" )
+			VAR Seg = SELECTEDVALUE ( Dim_Segmento_Tipo[segmento_tipo], "Total" )
+			RETURN
+			    CALCULATE (
+			        SUM ( ROI_Formacion[credito_sence_est_clp] ),
+			        Dim_Escenario_ROI[escenario] = Esc,
+			        Dim_Segmento_Tipo[segmento_tipo] = Seg
+			    )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 08 Causal y ROI
+		lineageTag: c53df371-314a-4bec-90ad-0ebb8fea4e5e
+
+	/// Renuncias evitadas estimadas en 12m según el escenario causal activo.
+	measure 'Renuncias evitadas (12m)' =
+			VAR Esc = SELECTEDVALUE ( Dim_Escenario_ROI[escenario], "ROI Integral (Retención + Productividad)" )
+			VAR Seg = SELECTEDVALUE ( Dim_Segmento_Tipo[segmento_tipo], "Total" )
+			RETURN
+			    CALCULATE (
+			        SUM ( ROI_Formacion[renuncias_evitadas] ),
+			        Dim_Escenario_ROI[escenario] = Esc,
+			        Dim_Segmento_Tipo[segmento_tipo] = Seg
+			    )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 08 Causal y ROI
+		lineageTag: dc84c200-0be0-46b9-9ef4-501c0a8d168e
+
+	/// Costo directo bruto de formación electiva en CLP; protegido contra doble conteo entre segmentaciones y escenarios.
+	measure 'Costo directo formación (CLP)' =
+			VAR Esc = SELECTEDVALUE ( Dim_Escenario_ROI[escenario], "ROI Integral (Retención + Productividad)" )
+			VAR Seg = SELECTEDVALUE ( Dim_Segmento_Tipo[segmento_tipo], "Total" )
+			RETURN
+			    CALCULATE (
+			        SUM ( ROI_Formacion[costo_directo_clp] ),
+			        Dim_Escenario_ROI[escenario] = Esc,
+			        Dim_Segmento_Tipo[segmento_tipo] = Seg
+			    )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 08 Causal y ROI
+		lineageTag: 71a41001-3b1e-4d11-9e10-1a2b3c4d5e01
+
+	/// Costo de oportunidad por horas efectivas de formación electiva en CLP; protegido contra doble conteo entre segmentaciones y escenarios.
+	measure 'Costo horas formación (CLP)' =
+			VAR Esc = SELECTEDVALUE ( Dim_Escenario_ROI[escenario], "ROI Integral (Retención + Productividad)" )
+			VAR Seg = SELECTEDVALUE ( Dim_Segmento_Tipo[segmento_tipo], "Total" )
+			RETURN
+			    CALCULATE (
+			        SUM ( ROI_Formacion[costo_horas_clp] ),
+			        Dim_Escenario_ROI[escenario] = Esc,
+			        Dim_Segmento_Tipo[segmento_tipo] = Seg
+			    )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 08 Causal y ROI
+		lineageTag: 71a41002-3b1e-4d11-9e10-1a2b3c4d5e02
+
+	/// Estado textual de identificación del escenario ROI activo (subtítulo dinámico P4).
+	measure 'Estado significancia 95%' =
+			VAR Esc = SELECTEDVALUE ( Dim_Escenario_ROI[escenario], "ROI Integral (Retención + Productividad)" )
+			VAR RenEv = ROUND ( [Renuncias evitadas (12m)], 0 )
+			RETURN
+			    IF (
+			        Esc = "ROI Integral (Retención + Productividad)",
+			        "Retención + productividad FE (≈ " & FORMAT ( RenEv, "0" ) & " pers./año)",
+			        "Solo retención sin productividad (≈ " & FORMAT ( RenEv, "0" ) & " pers./año)"
+			    )
+		displayFolder: 08 Causal y ROI
+		lineageTag: 71a41003-3b1e-4d11-9e10-1a2b3c4d5e03
+
+	/// Subtítulo dinámico para tarjeta ROI bruto en P4 comparando contra Solo Retención (sin productividad).
+	measure 'Texto escenario ROI' =
+			VAR Esc = SELECTEDVALUE ( Dim_Escenario_ROI[escenario], "ROI Integral (Retención + Productividad)" )
+			VAR Mult = [Múltiplo seleccionado]
+			VAR RoiSoloRet = [ROI solo retención (sin SENCE)]
+			RETURN
+			    IF (
+			        Esc = "ROI Integral (Retención + Productividad)",
+			        FORMAT ( Mult, "0.00" ) & "× · Sin prod. (solo ret.): " & FORMAT ( RoiSoloRet, "+0.0%;-0.0%;0.0%" ),
+			        FORMAT ( Mult, "0.00" ) & "× · " & Esc
+			    )
+		displayFolder: 08 Causal y ROI
+		lineageTag: 71a41004-3b1e-4d11-9e10-1a2b3c4d5e04
+
+	/// Beneficio anual estimado por ganancia causal de desempeño/productividad (Proyecciones Locales FE empleado × SD_y = 15 %; 0 en escenarios de solo retención).
+	measure 'Beneficio productividad (CLP)' =
+			VAR Esc = SELECTEDVALUE ( Dim_Escenario_ROI[escenario], "ROI Integral (Retención + Productividad)" )
+			VAR Seg = SELECTEDVALUE ( Dim_Segmento_Tipo[segmento_tipo], "Total" )
+			RETURN
+			    CALCULATE (
+			        SUM ( ROI_Formacion[beneficio_productividad_clp] ),
+			        Dim_Escenario_ROI[escenario] = Esc,
+			        Dim_Segmento_Tipo[segmento_tipo] = Seg
+			    )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 08 Causal y ROI
+		lineageTag: 989e02cc-fcb7-415c-a218-4a345285e190
+
+	/// Beneficio anual total de la formación (retención + productividad según escenario activo).
+	measure 'Beneficio total formación (CLP)' = [Beneficio retención (CLP)] + [Beneficio productividad (CLP)]
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 08 Causal y ROI
+		lineageTag: 989e02cc-fcb7-415c-a218-4a345285e191
+
+	/// ROI bruto de referencia considerando solo ahorro por retención (sin productividad), reactivo al What-if de múltiplo.
+	measure 'ROI solo retención (sin SENCE)' =
+			VAR Factor = DIVIDE ( [Múltiplo seleccionado], 0.75 )
+			VAR Seg = SELECTEDVALUE ( Dim_Segmento_Tipo[segmento_tipo], "Total" )
+			VAR Costo =
+			    CALCULATE (
+			        SUM ( ROI_Formacion[costo_directo_clp] ) + SUM ( ROI_Formacion[costo_horas_clp] ),
+			        REMOVEFILTERS ( Dim_Escenario_ROI ),
+			        Dim_Escenario_ROI[escenario] = "Solo Retención (sin productividad)",
+			        Dim_Segmento_Tipo[segmento_tipo] = Seg
+			    )
+			VAR BenRet =
+			    CALCULATE (
+			        SUM ( ROI_Formacion[beneficio_clp] ),
+			        REMOVEFILTERS ( Dim_Escenario_ROI ),
+			        Dim_Escenario_ROI[escenario] = "Solo Retención (sin productividad)",
+			        Dim_Segmento_Tipo[segmento_tipo] = Seg
+			    ) * Factor
+			RETURN
+			    DIVIDE ( BenRet - Costo, Costo )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 08 Causal y ROI
+		lineageTag: 71a41005-3b1e-4d11-9e10-1a2b3c4d5e05
+
+	/// ROI con SENCE de referencia considerando solo ahorro por retención (sin productividad), reactivo al What-if de múltiplo.
+	measure 'ROI solo retención (con SENCE)' =
+			VAR Factor = DIVIDE ( [Múltiplo seleccionado], 0.75 )
+			VAR Seg = SELECTEDVALUE ( Dim_Segmento_Tipo[segmento_tipo], "Total" )
+			VAR CostoDir =
+			    CALCULATE (
+			        SUM ( ROI_Formacion[costo_directo_clp] ),
+			        REMOVEFILTERS ( Dim_Escenario_ROI ),
+			        Dim_Escenario_ROI[escenario] = "Solo Retención (sin productividad)",
+			        Dim_Segmento_Tipo[segmento_tipo] = Seg
+			    )
+			VAR CostoHrs =
+			    CALCULATE (
+			        SUM ( ROI_Formacion[costo_horas_clp] ),
+			        REMOVEFILTERS ( Dim_Escenario_ROI ),
+			        Dim_Escenario_ROI[escenario] = "Solo Retención (sin productividad)",
+			        Dim_Segmento_Tipo[segmento_tipo] = Seg
+			    )
+			VAR Sence =
+			    CALCULATE (
+			        SUM ( ROI_Formacion[credito_sence_est_clp] ),
+			        REMOVEFILTERS ( Dim_Escenario_ROI ),
+			        Dim_Escenario_ROI[escenario] = "Solo Retención (sin productividad)",
+			        Dim_Segmento_Tipo[segmento_tipo] = Seg
+			    )
+			VAR CostoNeto = MAX ( CostoDir - Sence, 0 ) + CostoHrs
+			VAR BenRet =
+			    CALCULATE (
+			        SUM ( ROI_Formacion[beneficio_clp] ),
+			        REMOVEFILTERS ( Dim_Escenario_ROI ),
+			        Dim_Escenario_ROI[escenario] = "Solo Retención (sin productividad)",
+			        Dim_Segmento_Tipo[segmento_tipo] = Seg
+			    ) * Factor
+			RETURN
+			    DIVIDE ( BenRet - CostoNeto, CostoNeto )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 08 Causal y ROI
+		lineageTag: 71a41006-3b1e-4d11-9e10-1a2b3c4d5e06
+
+	/// Subtítulo dinámico para tarjeta ROI SENCE en P4 contrastando contra Solo Retención (sin productividad).
+	measure 'Texto comparación ROI SENCE' =
+			VAR Esc = SELECTEDVALUE ( Dim_Escenario_ROI[escenario], "ROI Integral (Retención + Productividad)" )
+			VAR RoiSoloSence = [ROI solo retención (con SENCE)]
+			VAR SenceM = DIVIDE ( [Crédito SENCE estimado (CLP)], 1000000 )
+			RETURN
+			    IF (
+			        Esc = "ROI Integral (Retención + Productividad)",
+			        "SENCE $" & FORMAT ( SenceM, "0.0" ) & "M · Sin prod. (solo ret.): " & FORMAT ( RoiSoloSence, "+0.0%;-0.0%;0.0%" ),
+			        "Ley 19.518 ($" & FORMAT ( SenceM, "0.0" ) & "M crédito) · " & Esc
+			    )
+		displayFolder: 08 Causal y ROI
+		lineageTag: 71a41007-3b1e-4d11-9e10-1a2b3c4d5e07
+
+	column segmento_tipo
+		dataType: string
+		lineageTag: 6c115476-2da7-4b52-b502-6e537ea13e0a
+		summarizeBy: none
+		sourceColumn: segmento_tipo
+
+	column segmento
+		dataType: string
+		lineageTag: 9d6a44b2-ca19-4dc7-98ec-7978a39ad937
+		summarizeBy: none
+		sourceColumn: segmento
+
+	column costo_directo_clp
+		dataType: decimal
+		formatString: \$#,0;-\$#,0;\$0
+		lineageTag: 79b498ec-bbc4-4a5a-8bd3-e33e219ed46e
+		summarizeBy: sum
+		sourceColumn: costo_directo_clp
+
+	column costo_horas_clp
+		dataType: decimal
+		formatString: \$#,0;-\$#,0;\$0
+		lineageTag: a9d25b04-38ec-4f04-98d7-cee84c23f069
+		summarizeBy: sum
+		sourceColumn: costo_horas_clp
+
+	column renuncias_evitadas
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8c8f5875-230b-4ebe-91b0-4f37fe332706
+		summarizeBy: sum
+		sourceColumn: renuncias_evitadas
+
+	column beneficio_clp
+		dataType: decimal
+		formatString: \$#,0;-\$#,0;\$0
+		lineageTag: be90c697-888b-4db5-a098-7686dd093f4b
+		summarizeBy: sum
+		sourceColumn: beneficio_clp
+
+	column roi
+		dataType: double
+		formatString: 0.0%
+		lineageTag: fe970a09-da7b-4347-b207-1a5abb1ac047
+		summarizeBy: average
+		sourceColumn: roi
+
+	column roi_ic_inf
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 52676b4e-22b7-4109-ac73-54916665ccdc
+		summarizeBy: average
+		sourceColumn: roi_ic_inf
+
+	column roi_ic_sup
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 8eb30b22-d4c8-4da2-9186-e793a344c87a
+		summarizeBy: average
+		sourceColumn: roi_ic_sup
+
+	column credito_sence_est_clp
+		dataType: decimal
+		formatString: \$#,0;-\$#,0;\$0
+		lineageTag: b69b17ef-d383-49cd-a366-16dcd9a47d2a
+		summarizeBy: sum
+		sourceColumn: credito_sence_est_clp
+
+	column roi_con_sence
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ee0ee78b-aa04-492a-a352-5437edc00c50
+		summarizeBy: average
+		sourceColumn: roi_con_sence
+
+	column significativo_95
+		dataType: int64
+		formatString: 0
+		lineageTag: ee0ee78b-aa04-492a-a352-5437edc00c51
+		summarizeBy: none
+		sourceColumn: significativo_95
+
+	column escenario
+		dataType: string
+		lineageTag: 6c115476-2da7-4b52-b502-6e537ea13e00
+		summarizeBy: none
+		sourceColumn: escenario
+
+	column beneficio_productividad_clp
+		dataType: decimal
+		formatString: \$#,0;-\$#,0;\$0
+		lineageTag: be90c697-888b-4db5-a098-7686dd093f4c
+		summarizeBy: sum
+		sourceColumn: beneficio_productividad_clp
+
+	partition ROI_Formacion = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_modelos\ROI_Formacion.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Decimales en-US" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"renuncias_evitadas", type number}, {"roi", type number}, {"roi_ic_inf", type number}, {"roi_ic_sup", type number}, {"roi_con_sence", type number}}, "en-US"),
+				    #"Tipos" = Table.TransformColumnTypes(#"Decimales en-US", {{"escenario", type text}, {"segmento_tipo", type text}, {"segmento", type text}, {"costo_directo_clp", Currency.Type}, {"costo_horas_clp", Currency.Type}, {"beneficio_clp", Currency.Type}, {"beneficio_productividad_clp", Currency.Type}, {"credito_sence_est_clp", Currency.Type}, {"significativo_95", Int64.Type}})
+				in
+				    #"Tipos"
+

@@ -1,0 +1,148 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "p1guia03metodologia3",
+  "position": {
+    "x": 968,
+    "y": 916,
+    "z": 17003,
+    "height": 152,
+    "width": 456,
+    "tabOrder": 17003
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "● ",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#D96B27",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Criterio metodológico",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Ventana anual móvil: ",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Suaviza variaciones mensuales y deja los primeros meses sin acumulado para no proyectar tendencias artificiales.",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#454D4A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Referencia comparativa: ",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Cada indicador de cabecera se contrasta contra el mismo mes del año anterior y el promedio general de la empresa.",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#454D4A"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FBF7F1'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5C8B2'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

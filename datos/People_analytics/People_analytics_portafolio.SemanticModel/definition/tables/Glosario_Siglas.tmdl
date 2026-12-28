@@ -1,0 +1,49 @@
+table Glosario_Siglas
+	lineageTag: 8d4e5f60-2b3c-4d4e-9f5a-0b1c2d3e4f01
+
+	column sigla
+		dataType: string
+		lineageTag: 8d4e5f60-2b3c-4d4e-9f5a-0b1c2d3e4f02
+		summarizeBy: none
+		sourceColumn: sigla
+
+	column nombre_completo
+		dataType: string
+		lineageTag: 8d4e5f60-2b3c-4d4e-9f5a-0b1c2d3e4f03
+		summarizeBy: none
+		sourceColumn: nombre_completo
+
+	column categoria
+		dataType: string
+		lineageTag: 8d4e5f60-2b3c-4d4e-9f5a-0b1c2d3e4f04
+		summarizeBy: none
+		sourceColumn: categoria
+
+	column explicacion_simple
+		dataType: string
+		lineageTag: 8d4e5f60-2b3c-4d4e-9f5a-0b1c2d3e4f05
+		summarizeBy: none
+		sourceColumn: explicacion_simple
+
+	column que_calcula
+		dataType: string
+		lineageTag: 8d4e5f60-2b3c-4d4e-9f5a-0b1c2d3e4f06
+		summarizeBy: none
+		sourceColumn: que_calcula
+
+	column cita_corta
+		dataType: string
+		lineageTag: 8d4e5f60-2b3c-4d4e-9f5a-0b1c2d3e4f07
+		summarizeBy: none
+		sourceColumn: cita_corta
+
+	partition Glosario_Siglas = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_modelos\Glosario_Siglas.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipos" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"sigla", type text}, {"nombre_completo", type text}, {"categoria", type text}, {"explicacion_simple", type text}, {"que_calcula", type text}, {"cita_corta", type text}})
+				in
+				    #"Tipos"
+

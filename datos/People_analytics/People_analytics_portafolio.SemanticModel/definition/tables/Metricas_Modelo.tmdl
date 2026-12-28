@@ -1,0 +1,159 @@
+table Metricas_Modelo
+	lineageTag: 82109b75-04f2-4ea5-be19-55f9834168b7
+
+	measure PR-AUC =
+			IF (
+			    HASONEVALUE ( Dim_Modelo[modelo] ) && HASONEVALUE ( Dim_Particion[particion] ),
+			    AVERAGE ( Metricas_Modelo[pr_auc] )
+			)
+		formatString: 0.000
+		displayFolder: 09 Predictivo
+		lineageTag: b667f311-6754-4546-a46b-721aedc5dace
+
+	measure ROC-AUC =
+			IF (
+			    HASONEVALUE ( Dim_Modelo[modelo] ) && HASONEVALUE ( Dim_Particion[particion] ),
+			    AVERAGE ( Metricas_Modelo[roc_auc] )
+			)
+		formatString: 0.000
+		displayFolder: 09 Predictivo
+		lineageTag: db5fabe9-bb0e-49a7-8cc5-ca05a3496ace
+
+	measure 'Recall Top 10%' =
+			IF (
+			    HASONEVALUE ( Dim_Modelo[modelo] ) && HASONEVALUE ( Dim_Particion[particion] ),
+			    AVERAGE ( Metricas_Modelo[recall_top10] )
+			)
+		formatString: 0.0%
+		displayFolder: 09 Predictivo
+		lineageTag: bf6eb7f6-dbeb-4b9b-91e8-73f99704469a
+
+	measure 'Brier Score' =
+			IF (
+			    HASONEVALUE ( Dim_Modelo[modelo] ) && HASONEVALUE ( Dim_Particion[particion] ),
+			    AVERAGE ( Metricas_Modelo[brier] )
+			)
+		formatString: 0.0000
+		displayFolder: 09 Predictivo
+		lineageTag: e99f90ed-8c51-4c33-94a6-7e0e61bfa690
+
+	measure 'Tasa base (6m)' =
+			IF (
+			    HASONEVALUE ( Dim_Modelo[modelo] ) && HASONEVALUE ( Dim_Particion[particion] ),
+			    AVERAGE ( Metricas_Modelo[tasa_base] )
+			)
+		formatString: 0.0%
+		displayFolder: 09 Predictivo
+		lineageTag: 7d3cd1d5-2af0-40c4-b896-44e8db460705
+
+	measure 'PR-AUC (persona)' =
+			IF (
+			    HASONEVALUE ( Dim_Modelo[modelo] ) && HASONEVALUE ( Dim_Particion[particion] ),
+			    AVERAGE ( Metricas_Modelo[pr_auc_persona] )
+			)
+		formatString: 0.000
+		displayFolder: 09 Predictivo
+		lineageTag: 8a1b2c01-4d5e-4f6a-9b01-1c2d3e4f5a01
+
+	measure 'ROC-AUC (persona)' =
+			IF (
+			    HASONEVALUE ( Dim_Modelo[modelo] ) && HASONEVALUE ( Dim_Particion[particion] ),
+			    AVERAGE ( Metricas_Modelo[roc_auc_persona] )
+			)
+		formatString: 0.000
+		displayFolder: 09 Predictivo
+		lineageTag: 8a1b2c02-4d5e-4f6a-9b01-1c2d3e4f5a02
+
+	column modelo
+		dataType: string
+		lineageTag: 09d232c5-ca00-4263-b6e2-39f6a50103a3
+		summarizeBy: none
+		sourceColumn: modelo
+
+	column particion
+		dataType: string
+		lineageTag: 873484d5-b9b3-4624-9e55-792589fe4f38
+		summarizeBy: none
+		sourceColumn: particion
+
+	column pr_auc
+		dataType: double
+		formatString: 0.000
+		lineageTag: d996abd7-9f4d-40b4-b0b1-91c14e59fee1
+		summarizeBy: average
+		sourceColumn: pr_auc
+
+	column roc_auc
+		dataType: double
+		formatString: 0.000
+		lineageTag: 69672019-db1d-4315-a197-ce8be81898f1
+		summarizeBy: average
+		sourceColumn: roc_auc
+
+	column recall_top10
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 537a0837-8583-4b16-b8b3-6f71deb76870
+		summarizeBy: average
+		sourceColumn: recall_top10
+
+	column precision_top10
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 67775377-f6ae-4d26-943b-91033d4c1321
+		summarizeBy: average
+		sourceColumn: precision_top10
+
+	column brier
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 3cabf4ce-8c24-4f51-bad5-a3e8ff661460
+		summarizeBy: average
+		sourceColumn: brier
+
+	column tasa_base
+		dataType: double
+		formatString: 0.0%
+		lineageTag: c90bfb85-7464-4aa8-84d8-a0a657af5f8c
+		summarizeBy: average
+		sourceColumn: tasa_base
+
+	column pr_auc_persona
+		dataType: double
+		formatString: 0.000
+		lineageTag: c90bfb85-7464-4aa8-84d8-a0a657af5f91
+		summarizeBy: average
+		sourceColumn: pr_auc_persona
+
+	column roc_auc_persona
+		dataType: double
+		formatString: 0.000
+		lineageTag: c90bfb85-7464-4aa8-84d8-a0a657af5f92
+		summarizeBy: average
+		sourceColumn: roc_auc_persona
+
+	column n_personas
+		dataType: int64
+		formatString: #,0
+		lineageTag: c90bfb85-7464-4aa8-84d8-a0a657af5f93
+		summarizeBy: none
+		sourceColumn: n_personas
+
+	column n_renuncias_unicas
+		dataType: int64
+		formatString: #,0
+		lineageTag: c90bfb85-7464-4aa8-84d8-a0a657af5f94
+		summarizeBy: none
+		sourceColumn: n_renuncias_unicas
+
+	partition Metricas_Modelo = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_modelos\Metricas_Modelo.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Decimales en-US" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"pr_auc", type number}, {"roc_auc", type number}, {"recall_top10", type number}, {"precision_top10", type number}, {"brier", type number}, {"tasa_base", type number}, {"pr_auc_persona", type number}, {"roc_auc_persona", type number}}, "en-US"),
+				    #"Tipos" = Table.TransformColumnTypes(#"Decimales en-US", {{"modelo", type text}, {"particion", type text}, {"n_personas", Int64.Type}, {"n_renuncias_unicas", Int64.Type}})
+				in
+				    #"Tipos"
+

@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "p3formacion000000001",
+  "displayName": "3. Formación",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F7F4EF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "displayArea": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "p3slc000000000000004",
+      "target": "p3crd000000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p3slc000000000000004",
+      "target": "p3crd000000000000002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p3slc000000000000004",
+      "target": "p3g01horastiempo0001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p3slc000000000000004",
+      "target": "p3g02partarea0000002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p3slc000000000000004",
+      "target": "p3g03matrizsel000003",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p3slc000000000000004",
+      "target": "p3g06asociacion00006",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p3g04treemapcat00004",
+      "target": "p3crd000000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p3g04treemapcat00004",
+      "target": "p3crd000000000000002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p3g04treemapcat00004",
+      "target": "p3g01horastiempo0001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p3g04treemapcat00004",
+      "target": "p3g02partarea0000002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p3g04treemapcat00004",
+      "target": "p3g03matrizsel000003",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p3g04treemapcat00004",
+      "target": "p3g06asociacion00006",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p3g05catalogo0000005",
+      "target": "p3crd000000000000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p3g05catalogo0000005",
+      "target": "p3crd000000000000002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p3g05catalogo0000005",
+      "target": "p3g01horastiempo0001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p3g05catalogo0000005",
+      "target": "p3g02partarea0000002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p3g05catalogo0000005",
+      "target": "p3g03matrizsel000003",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p3g05catalogo0000005",
+      "target": "p3g06asociacion00006",
+      "type": "NoFilter"
+    }
+  ]
+}

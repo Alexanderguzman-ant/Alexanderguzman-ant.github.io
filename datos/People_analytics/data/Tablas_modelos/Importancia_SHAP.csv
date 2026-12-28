@@ -1,0 +1,31 @@
+modelo,variable,importancia_media_abs
+Regresión logística,Engagement promedio del equipo,0.0173
+Regresión logística,Área de negocio,0.01699
+Regresión logística,Salario relativo a la banda,0.01557
+Regresión logística,Estacionalidad (mes),0.01186
+Regresión logística,Meses sin aumento,0.0105
+Regresión logística,Meses sin promoción,0.0098
+Regresión logística,Desempeño individual (actual y rezago),0.00724
+Regresión logística,Presencialidad y traslado,0.00705
+Regresión logística,Engagement individual (actual y rezagos),0.00674
+Regresión logística,Antigüedad en la empresa,0.00592
+Regresión logística,Edad,0.00579
+Regresión logística,Nivel del cargo,0.00245
+Regresión logística,Horas electivas acumuladas previas,0.002
+Regresión logística,Mes crítico del equipo,0.00031
+Regresión logística,Ausentismo promedio 3m previos,0.00029
+Gradient Boosting,Engagement promedio del equipo,0.01599
+Gradient Boosting,Salario relativo a la banda,0.01317
+Gradient Boosting,Área de negocio,0.00803
+Gradient Boosting,Presencialidad y traslado,0.00638
+Gradient Boosting,Desempeño individual (actual y rezago),0.00405
+Gradient Boosting,Antigüedad en la empresa,0.00325
+Gradient Boosting,Engagement individual (actual y rezagos),0.00283
+Gradient Boosting,Meses sin promoción,0.00227
+Gradient Boosting,Horas electivas acumuladas previas,0.00207
+Gradient Boosting,Edad,0.00152
+Gradient Boosting,Nivel del cargo,0.00104
+Gradient Boosting,Ausentismo promedio 3m previos,8e-05
+Gradient Boosting,Meses sin aumento,6e-05
+Gradient Boosting,Mes crítico del equipo,0.0
+Gradient Boosting,Estacionalidad (mes),0.0

@@ -1,0 +1,75 @@
+table Dim_curso
+	lineageTag: d8089a08-6bc1-4d71-9d83-bd9e7668b4ea
+
+	column curso_id
+		dataType: string
+		lineageTag: 1b69e35a-4bbe-41cc-a137-19216df0a1ea
+		summarizeBy: none
+		sourceColumn: curso_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre
+		dataType: string
+		lineageTag: 8e8e1cc0-a429-4925-a3d3-2f48d4db3070
+		summarizeBy: none
+		sourceColumn: nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: 013440b1-7dc0-4dd7-b239-40a8307828c3
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column modalidad
+		dataType: string
+		lineageTag: 6a63ee80-f62c-4162-8fef-6dada46b7a4e
+		summarizeBy: none
+		sourceColumn: modalidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column horas_base
+		dataType: int64
+		formatString: 0
+		lineageTag: ff36b301-389b-473e-b89a-d9c6e639a418
+		summarizeBy: none
+		sourceColumn: horas_base
+
+		annotation SummarizationSetBy = Automatic
+
+	column costo_base_clp
+		dataType: decimal
+		formatString: 0
+		lineageTag: b99df34b-f52c-4478-8ba3-92094c6f5426
+		summarizeBy: none
+		sourceColumn: costo_base_clp
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: 8def55a9-2b18-46b3-a8e0-cc688a67356a
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_curso = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_people_analytics\Dim_Curso.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"curso_id", type text}, {"nombre", type text}, {"categoria", type text}, {"modalidad", type text}, {"horas_base", Int64.Type}, {"costo_base_clp", Currency.Type}, {"tipo", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

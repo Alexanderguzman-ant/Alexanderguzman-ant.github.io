@@ -1,0 +1,92 @@
+table Efecto_Presencialidad
+	lineageTag: 01b3c549-548e-41e9-a22a-f136b73e7938
+
+	measure 'Efecto presencialidad (pp/año)' = AVERAGE ( Efecto_Presencialidad[efecto_anual_pp_por_dia_sem] )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: 08 Causal y ROI
+		lineageTag: 70ce74f1-67aa-4304-ab99-ea40d8abd3cd
+
+	/// Límite inferior IC 95% del efecto anual de presencialidad (+1 día/semana).
+	measure 'IC95 inf. presencialidad (pp)' = AVERAGE ( Efecto_Presencialidad[ic95_inf_pp] )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: 08 Causal y ROI
+		lineageTag: 70ce74f1-67aa-4304-ab99-ea40d8abd3ce
+
+	/// Límite superior IC 95% del efecto anual de presencialidad (+1 día/semana).
+	measure 'IC95 sup. presencialidad (pp)' = AVERAGE ( Efecto_Presencialidad[ic95_sup_pp] )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: 08 Causal y ROI
+		lineageTag: 70ce74f1-67aa-4304-ab99-ea40d8abd3cf
+
+	/// Valor p clusterizado por equipo del efecto de presencialidad TWFE.
+	measure 'Valor p presencialidad' = AVERAGE ( Efecto_Presencialidad[p_valor] )
+		formatString: 0.0000
+		displayFolder: 08 Causal y ROI
+		lineageTag: 70ce74f1-67aa-4304-ab99-ea40d8abd3d0
+
+	/// Intervalo de confianza al 95% formateado con estado de significancia para el tooltip de P4 G4.
+	measure 'IC 95% presencialidad (pp)' =
+			VAR Inf = [IC95 inf. presencialidad (pp)]
+			VAR Sup = [IC95 sup. presencialidad (pp)]
+			VAR Estado = IF ( Inf <= 0 && Sup >= 0, "n.s., cruza 0", "sig. 95%" )
+			RETURN
+			    IF (
+			        ISBLANK ( Inf ) || ISBLANK ( Sup ),
+			        BLANK (),
+			        "[" & FORMAT ( Inf, "+0.00;-0.00;0.00" ) & "; " & FORMAT ( Sup, "+0.00;-0.00;0.00" ) & "] pp" & UNICHAR ( 10 ) & "(" & Estado & ")"
+			    )
+		displayFolder: 08 Causal y ROI
+		lineageTag: 70ce74f1-67aa-4304-ab99-ea40d8abd3d1
+
+	column grupo_traslado
+		dataType: string
+		lineageTag: 400db326-9b25-47b0-933a-cbe2ec5bd7e2
+		summarizeBy: none
+		sourceColumn: grupo_traslado
+
+	column efecto_anual_pp_por_dia_sem
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 94437e06-eab9-408a-996d-aec36f51a09e
+		summarizeBy: average
+		sourceColumn: efecto_anual_pp_por_dia_sem
+
+	column ic95_inf_pp
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 002362e8-d851-433c-b26a-5c849f40ea4e
+		summarizeBy: average
+		sourceColumn: ic95_inf_pp
+
+	column ic95_sup_pp
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: dc785d1d-4ee2-4273-bcda-a56cac68af79
+		summarizeBy: average
+		sourceColumn: ic95_sup_pp
+
+	column p_valor
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 1bc92ef0-13be-4f38-bdec-2413fe1f5f55
+		summarizeBy: average
+		sourceColumn: p_valor
+
+	column n_obs
+		dataType: int64
+		formatString: #,0
+		lineageTag: edd9e787-99e6-42da-aaec-6efe6c55775f
+		summarizeBy: none
+		sourceColumn: n_obs
+
+	partition Efecto_Presencialidad = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_modelos\Efecto_Presencialidad.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Decimales en-US" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"efecto_anual_pp_por_dia_sem", type number}, {"ic95_inf_pp", type number}, {"ic95_sup_pp", type number}, {"p_valor", type number}}, "en-US"),
+				    #"Tipos" = Table.TransformColumnTypes(#"Decimales en-US", {{"grupo_traslado", type text}, {"n_obs", Int64.Type}})
+				in
+				    #"Tipos"
+

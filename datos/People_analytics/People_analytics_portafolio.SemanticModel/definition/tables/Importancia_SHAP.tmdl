@@ -1,0 +1,38 @@
+table Importancia_SHAP
+	lineageTag: 472c047a-8f05-4937-b1b4-c6097d353b61
+
+	measure 'Importancia SHAP media' = AVERAGE ( Importancia_SHAP[importancia_media_abs] )
+		formatString: 0.0000
+		displayFolder: 09 Predictivo
+		lineageTag: 4655f1da-c5fc-4b25-b9e2-ebdf3cdfb31f
+
+	column modelo
+		dataType: string
+		lineageTag: 168c31af-e949-44b2-871f-4c50b97acd51
+		summarizeBy: none
+		sourceColumn: modelo
+
+	column variable
+		dataType: string
+		lineageTag: 45b8763f-59ad-4581-b8ac-af72bfcad146
+		summarizeBy: none
+		sourceColumn: variable
+
+	column importancia_media_abs
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 88e11998-1f46-43a9-a3d4-60294599aa83
+		summarizeBy: average
+		sourceColumn: importancia_media_abs
+
+	partition Importancia_SHAP = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_modelos\Importancia_SHAP.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Decimales en-US" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"importancia_media_abs", type number}}, "en-US"),
+				    #"Tipos" = Table.TransformColumnTypes(#"Decimales en-US", {{"modelo", type text}, {"variable", type text}})
+				in
+				    #"Tipos"
+

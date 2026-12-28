@@ -1,0 +1,45 @@
+table Bibliografia
+	lineageTag: 9e5f6070-3c4d-4e5f-a06b-1c2d3e4f5001
+
+	column orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e5f6070-3c4d-4e5f-a06b-1c2d3e4f5002
+		summarizeBy: none
+		sourceColumn: orden
+
+	column categoria
+		dataType: string
+		lineageTag: 9e5f6070-3c4d-4e5f-a06b-1c2d3e4f5003
+		summarizeBy: none
+		sourceColumn: categoria
+
+	column cita_corta
+		dataType: string
+		lineageTag: 9e5f6070-3c4d-4e5f-a06b-1c2d3e4f5004
+		summarizeBy: none
+		sourceColumn: cita_corta
+		sortByColumn: orden
+
+	column referencia_apa
+		dataType: string
+		lineageTag: 9e5f6070-3c4d-4e5f-a06b-1c2d3e4f5005
+		summarizeBy: none
+		sourceColumn: referencia_apa
+
+	column uso_en_informe
+		dataType: string
+		lineageTag: 9e5f6070-3c4d-4e5f-a06b-1c2d3e4f5006
+		summarizeBy: none
+		sourceColumn: uso_en_informe
+
+	partition Bibliografia = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_modelos\Bibliografia.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipos" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"orden", Int64.Type}, {"categoria", type text}, {"cita_corta", type text}, {"referencia_apa", type text}, {"uso_en_informe", type text}})
+				in
+				    #"Tipos"
+

@@ -1,0 +1,124 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "p4causalroi000000001",
+  "displayName": "4. Efecto causal y ROI",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F7F4EF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "displayArea": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "p4slc000000000000001",
+      "target": "p4crd01verdad0000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4slc000000000000001",
+      "target": "p4crd02roibruto00002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4slc000000000000001",
+      "target": "p4crd03roisence00003",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4slc000000000000001",
+      "target": "p4crd04renevit000004",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4slc000000000000001",
+      "target": "p4crd05benef00000005",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4slc000000000000001",
+      "target": "p4g01metodos00000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4slc000000000000002",
+      "target": "p4g01metodos00000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4slc000000000000004",
+      "target": "p4crd01verdad0000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4slc000000000000004",
+      "target": "p4g01metodos00000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4slc000000000000004",
+      "target": "p4g02hetero000000002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4slc000000000000004",
+      "target": "p4g03sensu0000000003",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4slc000000000000004",
+      "target": "p4g04presencial00004",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4slc000000000000001",
+      "target": "p4g03sensu0000000003",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4slc000000000000001",
+      "target": "p4g05cascadaroi00005",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p4slc000000000000001",
+      "target": "p4g06sensroi00000006",
+      "type": "NoFilter"
+    }
+  ]
+}

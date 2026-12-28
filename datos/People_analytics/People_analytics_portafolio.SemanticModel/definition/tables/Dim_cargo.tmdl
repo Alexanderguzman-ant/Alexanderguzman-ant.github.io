@@ -1,0 +1,68 @@
+table Dim_cargo
+	lineageTag: e71574f3-36c7-4fa0-9604-e0c3e2903f97
+
+	column cargo_id
+		dataType: string
+		lineageTag: 3ed6737a-4b76-450d-b9aa-ff09056d7b7c
+		summarizeBy: none
+		sourceColumn: cargo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column area
+		dataType: string
+		lineageTag: 49f460ad-7f9d-4939-9024-4eab6f1f8a75
+		summarizeBy: none
+		sourceColumn: area
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel
+		dataType: int64
+		formatString: 0
+		lineageTag: e1e058f1-b309-4ffc-9c7a-cab6f73d7595
+		summarizeBy: none
+		sourceColumn: nivel
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_cargo
+		dataType: string
+		lineageTag: e992b155-958a-480b-937c-b31c8d2aaabb
+		summarizeBy: none
+		sourceColumn: nombre_cargo
+
+		annotation SummarizationSetBy = Automatic
+
+	column banda_media_clp
+		dataType: decimal
+		formatString: 0
+		lineageTag: 8c6773a8-50e1-4e9a-b5fb-440de3d54f9b
+		summarizeBy: none
+		sourceColumn: banda_media_clp
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_nivel =
+			
+			SWITCH ( Dim_Cargo[nivel], 1, "Analista Jr", 2, "Analista", 3, "Senior", 4, "Jefatura" )
+		lineageTag: 0c04fd93-4200-4ba1-a6ef-d120a2a23754
+		summarizeBy: none
+		sortByColumn: nivel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_cargo = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_people_analytics\Dim_Cargo.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"cargo_id", type text}, {"area", type text}, {"nivel", Int64.Type}, {"nombre_cargo", type text}, {"banda_media_clp", Currency.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

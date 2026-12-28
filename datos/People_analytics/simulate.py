@@ -4,7 +4,7 @@
 simulate.py - Generador de datos sinteticos de People Analytics
 ================================================================
 Simula una organizacion de ~1.500 personas en el primer mes, 6 areas y 40 equipos durante
-36 meses. Cada flecha del DAG (confusores -> formacion/presencialidad ->
+60 meses (5 años: dic-2021 a nov-2026). Cada flecha del DAG (confusores -> formacion/presencialidad ->
 engagement -> renuncia) es una ecuacion de este archivo.
 
 USO
@@ -43,8 +43,8 @@ except ImportError:                     # sin la libreria solo se descuentan fin
 # =============================================================================
 # 1. CONFIGURACION 
 # =============================================================================
-FECHA_INICIO = "2023-12-01"
-N_MESES = 36
+FECHA_INICIO = "2021-12-01"
+N_MESES = 60
 
 AREAS = {
     # cod, n_eq: equipos, dot: dotacion inicial, dias: dias presenciales base POR MES,
@@ -82,12 +82,72 @@ VAC_PESOS = np.array([0, .18, .16, .04, .04, .03, .04, .10, .04, .08, .04, .05, 
 NOMBRES_NIVEL = ["Analista Jr", "Analista", "Senior", "Jefatura"]
 MULT = np.array([1.00, 1.45, 2.10, 3.20])          # multiplicador salarial por nivel
 NIVEL_PROB_INI = [0.30, 0.35, 0.25, 0.10]
-NIVEL_PROB_ALTA = [0.45, 0.35, 0.17, 0.03]
-EDAD_MEDIA = np.array([27, 31, 36, 42])
-EDAD_SD = np.array([4, 5, 6, 6])
+NIVEL_PROB_ALTA = [0.62, 0.25, 0.10, 0.03]
+EDAD_MEDIA = np.array([25, 30, 35, 42])
+EDAD_SD = np.array([3.0, 4.5, 5.5, 6.0])
+EDAD_MIN_NIVEL = np.array([20, 22, 25, 28])
 
-SEASON = np.zeros(13)                               # estacionalidad de la renuncia (logit)
+# Antiguedad inicial (meses) condicional al nivel: (shape, scale, min_m, max_m)
+ANT_PARAMS_NIVEL = {
+    1: (1.8, 5.0, 0, 22),     # Analista Jr: media ~9m, tope 22m
+    2: (2.2, 10.5, 6, 66),    # Analista:    media ~23m, tope 5.5 años
+    3: (2.5, 18.5, 18, 132),  # Senior:      media ~46m, tope 11 años
+    4: (3.0, 22.0, 24, 192),  # Jefatura:    media ~66m, tope 16 años
+}
+
+# Feriados legales oficiales de Chile (dic-2021 a nov-2026) como respaldo sin libreria holidays
+FERIADOS_CL_FALLBACK = {
+    "2021-12-08": "La Inmaculada Concepción", "2021-12-25": "Navidad",
+    "2022-01-01": "Año Nuevo", "2022-04-15": "Viernes Santo", "2022-04-16": "Sábado Santo",
+    "2022-05-01": "Día Nacional del Trabajo", "2022-05-21": "Día de las Glorias Navales",
+    "2022-06-21": "Día Nacional de los Pueblos Indígenas", "2022-06-27": "San Pedro y San Pablo",
+    "2022-07-16": "Virgen del Carmen", "2022-08-15": "Asunción de la Virgen",
+    "2022-09-16": "Fiestas Patrias", "2022-09-18": "Día de la Independencia",
+    "2022-09-19": "Día de las Glorias del Ejército", "2022-10-10": "Día del Encuentro de dos Mundos",
+    "2022-10-31": "Día Nacional de las Iglesias Evangélicas y Protestantes",
+    "2022-11-01": "Día de Todos los Santos", "2022-12-08": "La Inmaculada Concepción",
+    "2022-12-25": "Navidad",
+    "2023-01-01": "Año Nuevo", "2023-01-02": "Feriado Año Nuevo",
+    "2023-04-07": "Viernes Santo", "2023-04-08": "Sábado Santo",
+    "2023-05-01": "Día Nacional del Trabajo", "2023-05-21": "Día de las Glorias Navales",
+    "2023-06-21": "Día Nacional de los Pueblos Indígenas", "2023-06-26": "San Pedro y San Pablo",
+    "2023-07-16": "Virgen del Carmen", "2023-08-15": "Asunción de la Virgen",
+    "2023-09-18": "Día de la Independencia", "2023-09-19": "Día de las Glorias del Ejército",
+    "2023-10-09": "Día del Encuentro de dos Mundos",
+    "2023-10-27": "Día Nacional de las Iglesias Evangélicas y Protestantes",
+    "2023-11-01": "Día de Todos los Santos", "2023-12-08": "La Inmaculada Concepción",
+    "2023-12-25": "Navidad",
+    "2024-01-01": "Año Nuevo", "2024-03-29": "Viernes Santo", "2024-03-30": "Sábado Santo",
+    "2024-05-01": "Día Nacional del Trabajo", "2024-05-21": "Día de las Glorias Navales",
+    "2024-06-20": "Día Nacional de los Pueblos Indígenas", "2024-06-29": "San Pedro y San Pablo",
+    "2024-07-16": "Virgen del Carmen", "2024-08-15": "Asunción de la Virgen",
+    "2024-09-18": "Día de la Independencia", "2024-09-19": "Día de las Glorias del Ejército",
+    "2024-09-20": "Fiestas Patrias", "2024-10-12": "Día del Encuentro de dos Mundos",
+    "2024-10-31": "Día Nacional de las Iglesias Evangélicas y Protestantes",
+    "2024-11-01": "Día de Todos los Santos", "2024-12-08": "La Inmaculada Concepción",
+    "2024-12-25": "Navidad",
+    "2025-01-01": "Año Nuevo", "2025-04-18": "Viernes Santo", "2025-04-19": "Sábado Santo",
+    "2025-05-01": "Día Nacional del Trabajo", "2025-05-21": "Día de las Glorias Navales",
+    "2025-06-20": "Día Nacional de los Pueblos Indígenas", "2025-06-29": "San Pedro y San Pablo",
+    "2025-07-16": "Virgen del Carmen", "2025-08-15": "Asunción de la Virgen",
+    "2025-09-18": "Día de la Independencia", "2025-09-19": "Día de las Glorias del Ejército",
+    "2025-10-12": "Día del Encuentro de dos Mundos",
+    "2025-10-31": "Día Nacional de las Iglesias Evangélicas y Protestantes",
+    "2025-11-01": "Día de Todos los Santos", "2025-12-08": "La Inmaculada Concepción",
+    "2025-12-25": "Navidad",
+    "2026-01-01": "Año Nuevo", "2026-04-03": "Viernes Santo", "2026-04-04": "Sábado Santo",
+    "2026-05-01": "Día Nacional del Trabajo", "2026-05-21": "Día de las Glorias Navales",
+    "2026-06-21": "Día Nacional de los Pueblos Indígenas", "2026-06-29": "San Pedro y San Pablo",
+    "2026-07-16": "Virgen del Carmen", "2026-08-15": "Asunción de la Virgen",
+    "2026-09-18": "Día de la Independencia", "2026-09-19": "Día de las Glorias del Ejército",
+    "2026-10-12": "Día del Encuentro de dos Mundos",
+    "2026-10-31": "Día Nacional de las Iglesias Evangélicas y Protestantes",
+    "2026-11-01": "Día de Todos los Santos",
+}
+
+SEASON = np.zeros(13)                               # estacionalidad centrada a media 0 (logit)
 SEASON[1], SEASON[3], SEASON[12] = 0.15, 0.25, -0.20
+SEASON[1:] -= SEASON[1:].mean()
 
 # (id, nombre, categoria, modalidad, horas_base, costo_base_clp, peso)
 CURSOS_ELECTIVOS = [
@@ -113,8 +173,8 @@ CURSOS_OBLIGATORIOS = [
 P = dict(
     # Calibracion global (tasas anuales objetivo)
     renuncia_anual=0.12, despido_anual=0.022, formacion_anual=0.26,
-    promocion_anual=0.07,
-    crec_mensual=0.003, p_cubrir_vacante=0.60, inflacion_salarial=0.045,
+    promocion_anual_n1=0.34, promocion_anual_n2=0.10, promocion_anual_n3=0.045,
+    crec_mensual=0.0025, p_cubrir_vacante=0.60, inflacion_salarial=0.045,
     # Riesgo mensual de renuncia (escala logit)
     b_novato=0.60, tau_novato=12.0,        # mayor riesgo el primer año
     b_oferta=0.35,                         # demanda externa del area
@@ -204,12 +264,11 @@ def construir_cursos():
 
 def obtener_feriados(fechas):
     """Feriados legales de Chile dentro del periodo simulado: {Timestamp: nombre}."""
-    if _holidays is None:
-        print("AVISO: falta la libreria 'holidays' (pip install holidays). "
-              "Por ahora solo se descuentan fines de semana, sin feriados.")
-        return {}
     ini = fechas[0]
     fin = fechas[-1] + pd.offsets.MonthEnd(0)
+    if _holidays is None:
+        return {pd.Timestamp(d): n for d, n in FERIADOS_CL_FALLBACK.items()
+                if ini <= pd.Timestamp(d) <= fin}
     h = _holidays.country_holidays("CL", years=range(ini.year, fin.year + 1), language="es")
     return {pd.Timestamp(d): n for d, n in h.items() if ini <= pd.Timestamp(d) <= fin}
 
@@ -252,7 +311,8 @@ def nuevos_empleados(r, eq_idx, equipos, hire, fecha, idx_sal):
     sal0 = np.array([a["sal"] for a in AREAS.values()], float)[area_i]
 
     nivel = r.choice([1, 2, 3, 4], size=n, p=NIVEL_PROB_ALTA if hire else NIVEL_PROB_INI)
-    edad = np.clip(r.normal(EDAD_MEDIA[nivel - 1], EDAD_SD[nivel - 1]), 20, 64)
+    edad_min = EDAD_MIN_NIVEL[nivel - 1]
+    edad = np.clip(r.normal(EDAD_MEDIA[nivel - 1], EDAD_SD[nivel - 1]), edad_min, 64)
     u = r.random(n)
     genero = np.where(u < 0.98 * pm, "F", np.where(u < 0.98, "M", "Otro")).astype(object)
     z = r.normal(size=n)
@@ -276,11 +336,19 @@ def nuevos_empleados(r, eq_idx, equipos, hire, fecha, idx_sal):
         mp = np.zeros(n, dtype=int)
         ma = np.zeros(n, dtype=int)
     else:
-        ant = np.clip(np.round(r.gamma(2.0, 20.0, n)), 0, 240).astype(int)
-        f_ing = f0 - (ant * 30.4).astype(int).astype("timedelta64[D]")
-        mp = np.floor(r.random(n) * np.minimum(ant, 60)).astype(int)
+        # Antiguedad inicial condicional al nivel + tope legal edad_ingreso >= 19 años
+        ant = np.zeros(n, dtype=int)
+        for nv, (shp, scl, lo_m, hi_m) in ANT_PARAMS_NIVEL.items():
+            mask_nv = (nivel == nv)
+            k_nv = int(mask_nv.sum())
+            if k_nv:
+                ant[mask_nv] = np.clip(np.round(r.gamma(shp, scl, k_nv)), lo_m, hi_m).astype(int)
+        max_ant_edad = np.maximum(0, np.floor((edad - 19.0) * 12).astype(int))
+        ant = np.minimum(ant, max_ant_edad)
+        f_ing = f0 - np.round(ant * 30.4375).astype(int).astype("timedelta64[D]")
+        mp = np.floor(r.random(n) * np.minimum(ant, 36)).astype(int)
         ma = np.minimum(ant, (fecha.month - 4) % 12)
-    f_nac = f0 - (edad * 365.25 + r.integers(0, 365, n)).astype(int).astype("timedelta64[D]")
+    f_nac = f0 - np.floor(edad * 365.25 + r.integers(0, 180, n)).astype(int).astype("timedelta64[D]")
 
     return dict(
         eq=eq_idx.astype(int), area_i=area_i, nivel=nivel, f_nac=f_nac,
@@ -296,10 +364,12 @@ def nuevos_empleados(r, eq_idx, equipos, hire, fecha, idx_sal):
 # =============================================================================
 # 3. SIMULACION
 # =============================================================================
-def simular(seed=42, formacion=True):
+def simular(seed=42, formacion=True, incluir_latentes=False):
     """
     formacion=False apaga la formacion electiva: sirve para calcular el
     efecto verdadero (mundo contrafactual) comparando ambas corridas.
+    incluir_latentes=True adjunta `_dgp_ctx` en memoria para evaluar el ATE
+    contrafactual exacto a 12 meses sobre la cohorte elegible sin ruido de medicion.
     """
     # Flujos de azar independientes: asi apagar la formacion no altera
     # los numeros aleatorios de las demas partes (comparacion mas limpia).
@@ -335,7 +405,8 @@ def simular(seed=42, formacion=True):
     S["emp_num"] = np.arange(1, len(eq_ini) + 1)
 
     eq_id = equipos["equipo_id"].to_numpy()
-    filas, form_rows, b0 = [], [], {}
+    filas, form_rows, lat_rows, b0 = [], [], [], {}
+    dd_eq_t = np.zeros((n_eq, len(fechas)), dtype=float)
 
     for t, fecha in enumerate(fechas):
         m = fecha.month
@@ -357,6 +428,7 @@ def simular(seed=42, formacion=True):
         # ---- (b) Estado al inicio del mes de las personas activas -----------
         ia = np.flatnonzero(S["activo"])
         n_a = len(ia)
+        emp_id_ia = np.char.add("E", np.char.zfill(S["emp_num"][ia].astype(str), 5))
         eq, area_i, nivel = S["eq"][ia], S["area_i"][ia], S["nivel"][ia]
         U, eng, perf, cap = S["U"][ia], S["eng"][ia], S["perf"][ia], S["cap"][ia]
         ant, mp, ma = S["ant"][ia], S["mp"][ia], S["ma"][ia]
@@ -375,7 +447,17 @@ def simular(seed=42, formacion=True):
         # Exposicion causal en "dias por semana equivalentes" (la escala de los coeficientes).
         # Se usa la POLITICA del equipo y no los dias efectivos, porque estos ultimos
         # dependen de ausencias, que a su vez dependen del engagement (contaminacion).
-        dd = 5.0 * pol / habiles - 3.0
+        dd_eq_t[:, t] = 5.0 * pol_eq / habiles - 3.0
+        dd = dd_eq_t[eq, t]
+
+        if incluir_latentes:
+            lat_rows.append(pd.DataFrame(dict(
+                emp_id=emp_id_ia,
+                mes=fecha, t=t, eq=eq, area_i=area_i, nivel_lat=nivel,
+                U_lat=U, eng_lat=eng, perf_lat=perf, cap_lat=cap,
+                ant_lat=ant, mp_lat=mp, sal_lat=salario, tz_lat=tz,
+                f_nac_lat=S["f_nac"][ia],
+            )))
 
         banda = sal_base[area_i] * MULT[nivel - 1] * idx_sal
         comp_z = np.log(salario / banda) / 0.12
@@ -411,18 +493,18 @@ def simular(seed=42, formacion=True):
             lin_f = (P["s_U"] * U + P["s_perf"] * perf + P["s_eng"] * eng
                      + P["s_apoyo"] * apoyo + P["s_nivel"] * (nivel - 2.5))
             if t == 0:
-                b0["for"] = calibrar(lin_f[elig], mensual(P["formacion_anual"]))
-            inicia = elig & (r_form.random(n_a) < sigmoid(b0["for"] + lin_f))
+                b0["for"] = calibrar(lin_f[elig & (~sale)], mensual(P["formacion_anual"]))
+            inicia = elig & (~sale) & (r_form.random(n_a) < sigmoid(b0["for"] + lin_f))
             completa = inicia & (r_form.random(n_a) < P["p_completar"])
             k = int(inicia.sum())
             if k:
                 cj = r_form.choice(len(EL_id), size=k, p=EL_peso)
                 horas = np.clip(np.round(r_form.normal(EL_horas[cj], 4)), 8, 60)
-                costo = np.round(EL_costo[cj] * np.exp(r_form.normal(0, 0.10, k)), -3)
+                costo = np.round(EL_costo[cj] * idx_sal * np.exp(r_form.normal(0, 0.10, k)), -3)
                 comp_k = completa[inicia]
                 horas_elec[inicia] = np.where(comp_k, horas, np.round(0.4 * horas))
                 form_rows.append(pd.DataFrame(dict(
-                    emp_id=np.char.add("E", np.char.zfill(S["emp_num"][ia[inicia]].astype(str), 5)),
+                    emp_id=emp_id_ia[inicia],
                     curso_id=EL_id[cj],
                     fecha_inicio=f0 + r_form.integers(0, 20, k).astype("timedelta64[D]"),
                     horas=horas, costo_directo=costo.astype(int),
@@ -434,7 +516,7 @@ def simular(seed=42, formacion=True):
         if m in (3, 9):
             horas_obl += 4
             form_rows.append(pd.DataFrame(dict(
-                emp_id=np.char.add("E", np.char.zfill(S["emp_num"][ia].astype(str), 5)),
+                emp_id=emp_id_ia,
                 curso_id="OBL01", fecha_inicio=f0 + np.timedelta64(14, "D"),
                 horas=4.0, costo_directo=12_000, completo=1, tipo="Obligatorio")))
         pendiente = ~S["karin"][ia]
@@ -451,17 +533,25 @@ def simular(seed=42, formacion=True):
             horas_obl[toma] += 8
             S["karin"][ia[toma]] = True
             form_rows.append(pd.DataFrame(dict(
-                emp_id=np.char.add("E", np.char.zfill(S["emp_num"][ia[toma]].astype(str), 5)),
+                emp_id=emp_id_ia[toma],
                 curso_id="OBL02",
                 fecha_inicio=np.where(ant[toma] == 0, S["f_ing"][ia[toma]], f0 + np.timedelta64(14, "D")),
                 horas=8.0, costo_directo=30_000, completo=1, tipo="Obligatorio")))
 
-        # ---- (f) Promociones ------------------------------------------------
-        elig_p = (nivel < 4) & (ant >= 12)
+        # ---- (f) Promociones (progresion realista por nivel de carrera) -----
         lin_p = P["p_perf"] * perf + 0.2 * U
-        if t == 0:
-            b0["pro"] = calibrar(lin_p[elig_p], mensual(P["promocion_anual"]))
-        prom = elig_p & (r_ev.random(n_a) < sigmoid(b0["pro"] + lin_p)) & ~sale
+        prom = np.zeros(n_a, dtype=bool)
+        tasas_pro = {1: P["promocion_anual_n1"], 2: P["promocion_anual_n2"], 3: P["promocion_anual_n3"]}
+        for nv, tasa_nv in tasas_pro.items():
+            elig_nv = (nivel == nv) & (ant >= 12) & (mp >= 12)
+            # Empuje adicional por permanencia en nivel Junior (evita estancamiento > 4-5 años)
+            emp_nv = 1.15 * np.clip((ant - 20) / 12.0, 0.0, 3.0) if nv == 1 else 0.0
+            lin_nv = lin_p + emp_nv
+            if t == 0:
+                b0[f"pro_{nv}"] = calibrar(lin_nv[elig_nv], mensual(tasa_nv))
+            prom |= elig_nv & (r_ev.random(n_a) < sigmoid(b0[f"pro_{nv}"] + lin_nv)) & ~sale
+        # Regla de techo de carrera Junior: al cumplir 54 meses activo en Nivel 1 se promueve a Nivel 2
+        prom |= (nivel == 1) & (ant >= 54) & ~sale
 
         # ---- (g) Registro de la fila (estado al inicio + eventos del mes) ---
         desemp = np.clip(3.0 + 0.8 * perf + r_din.normal(0, 0.2, n_a), 1, 5)
@@ -478,7 +568,7 @@ def simular(seed=42, formacion=True):
         pres = np.rint(pol * trabajables / habiles).astype(int)        # la ausencia resta presencial
         tele = trabajables - pres
         filas.append(pd.DataFrame(dict(
-            emp_id=np.char.add("E", np.char.zfill(S["emp_num"][ia].astype(str), 5)),
+            emp_id=emp_id_ia,
             mes=fecha, equipo_id=eq_id[eq],
             cargo_id=np.char.add(np.char.add(COD[area_i], "-N"), nivel.astype(str)),
             antiguedad_meses=ant, salario_mensual=salario.astype(int),
@@ -521,7 +611,11 @@ def simular(seed=42, formacion=True):
         if prom.any():
             ip = ia[prom]
             S["nivel"][ip] += 1
-            S["salario"][ip] = np.round(S["salario"][ip] * (1 + r_ev.uniform(0.08, 0.15, len(ip))), -3)
+            # Alinear salario al piso/cuartil inferior de la nueva banda (evita penalizacion artificial comp_z -2.2 DE)
+            nueva_banda = sal_base[S["area_i"][ip]] * MULT[S["nivel"][ip] - 1] * idx_sal
+            alza_prom = S["salario"][ip] * (1 + r_ev.uniform(0.10, 0.18, len(ip)))
+            piso_banda = nueva_banda * r_ev.uniform(0.88, 0.96, len(ip))
+            S["salario"][ip] = np.round(np.maximum(alza_prom, piso_banda), -3)
             S["mp"][ip] = 0
 
     # ---- Tablas finales ------------------------------------------------------
@@ -548,11 +642,204 @@ def simular(seed=42, formacion=True):
         columns={"apoyo": "apoyo_jefatura", "efecto_eq": "efecto_equipo_renuncia"})
 
     dim_fecha = construir_fechas(fechas, feriados)
-    return dict(Fact_Empleado_Mes=fact, Fact_Formacion=form, Dim_Empleado=dim_emp,
-                Dim_Equipo=dim_eq, Dim_Cargo=cargos, Dim_Curso=cursos,
-                Dim_Fecha=dim_fecha, Dim_Calendario_Mes=construir_calendario_mes(dim_fecha),
-                Param_Costos=param,
-                oculto_empleados=oculto_emp, oculto_equipos=oculto_eq)
+    out = dict(Fact_Empleado_Mes=fact, Fact_Formacion=form, Dim_Empleado=dim_emp,
+               Dim_Equipo=dim_eq, Dim_Cargo=cargos, Dim_Curso=cursos,
+               Dim_Fecha=dim_fecha, Dim_Calendario_Mes=construir_calendario_mes(dim_fecha),
+               Param_Costos=param,
+               oculto_empleados=oculto_emp, oculto_equipos=oculto_eq)
+    if incluir_latentes:
+        out["_dgp_ctx"] = dict(
+            latentes=pd.concat(lat_rows, ignore_index=True),
+            b0=b0.copy(),
+            equipos=equipos.copy(),
+            fechas=fechas,
+            dd_eq_t=dd_eq_t,
+            sal_base=sal_base,
+            oferta=oferta,
+        )
+    return out
+
+
+def evolucionar_contrafactual_12m(dgp_ctx, coh_keys, seed_crn=12345):
+    """
+    Calcula el ITE verdadero exacto a 12 meses (en pp) para cada fila (emp_id, mes) de `coh_keys`:
+    do(T_t = 1) vs do(T_t = 0), partiendo del estado latente verdadero al inicio del mes t
+    (condicional a supervivencia en t, salida_mes == 0) y evolucionando fielmente el DGP
+    durante h = 1..12 con numeros aleatorios comunes (CRN), incluyendo:
+      - reversion a la media rho_eng y rho_perf + choques gaussianos,
+      - regimen natural de electivas futuras T_{t+1..t+11} con b0['for'] calibrado en t=0,
+      - riesgo competitivo de despido con b0['des'],
+      - promociones por nivel (incluido empuje y techo de 54m en Nivel 1) y ajuste salarial,
+      - reajuste salarial anual de abril y calendario exacto de dias habiles/mes_critico.
+    """
+    lat = coh_keys[["emp_id", "mes"]].merge(dgp_ctx["latentes"], on=["emp_id", "mes"], how="left")
+    rng = np.random.default_rng(seed_crn)
+    N = len(lat)
+
+    b0 = dgp_ctx["b0"]
+    equipos = dgp_ctx["equipos"]
+    fechas = dgp_ctx["fechas"]
+    dd_eq_t = dgp_ctx["dd_eq_t"]
+    sal_base = dgp_ctx["sal_base"]
+    oferta = dgp_ctx["oferta"]
+
+    m_arr = fechas.month.to_numpy()
+    f0_arr = fechas.to_numpy().astype("datetime64[D]")
+    idx_sal_arr = (1.0 + P["inflacion_salarial"]) ** (np.arange(len(fechas)) / 12.0)
+
+    t0 = lat["t"].to_numpy(dtype=int)
+    eq = lat["eq"].to_numpy(dtype=int)
+    area_i = lat["area_i"].to_numpy(dtype=int)
+    nivel0 = lat["nivel_lat"].to_numpy(dtype=int)
+    U = lat["U_lat"].to_numpy(dtype=float)
+    eng0 = lat["eng_lat"].to_numpy(dtype=float)
+    perf0 = lat["perf_lat"].to_numpy(dtype=float)
+    cap0 = lat["cap_lat"].to_numpy(dtype=float)
+    ant0 = lat["ant_lat"].to_numpy(dtype=int)
+    mp0 = lat["mp_lat"].to_numpy(dtype=int)
+    sal0 = lat["sal_lat"].to_numpy(dtype=float)
+    tz = lat["tz_lat"].to_numpy(dtype=float)
+    f_nac = lat["f_nac_lat"].to_numpy().astype("datetime64[D]")
+
+    apoyo = equipos["apoyo"].to_numpy(dtype=float)[eq]
+    efeq = equipos["efecto_eq"].to_numpy(dtype=float)[eq]
+
+    def _avanzar_estado(niv, sal, eng, perf, cap, ant_cur, mp, tau_idx, comp_bool,
+                        u_pro, u_alza, u_piso, eps_eng, eps_perf, eps_sal):
+        m_cur = m_arr[tau_idx]
+        idx_s = idx_sal_arr[tau_idx]
+        dd_cur = dd_eq_t[eq, tau_idx]
+
+        # (f) Promociones durante el mes tau_idx (sobre estado al inicio del mes)
+        lin_p = P["p_perf"] * perf + 0.2 * U
+        prom = np.zeros(N, dtype=bool)
+        for nv in (1, 2, 3):
+            elig_nv = (niv == nv) & (ant_cur >= 12) & (mp >= 12)
+            emp_nv = 1.15 * np.clip((ant_cur - 20) / 12.0, 0.0, 3.0) if nv == 1 else 0.0
+            prom |= elig_nv & (u_pro < sigmoid(b0[f"pro_{nv}"] + lin_p + emp_nv))
+        prom |= (niv == 1) & (ant_cur >= 54)
+
+        # (h) Transicion al inicio de tau_idx + 1
+        comp_f = comp_bool.astype(float)
+        cap_n = P["decay_form"] * cap + comp_f
+        eng_n = (P["rho_eng"] * eng
+                 + (1.0 - P["rho_eng"]) * (0.3 * U + 0.3 * apoyo)
+                 + P["eng_por_curso"] * comp_f
+                 + P["eng_pres_traslado"] * dd_cur * tz
+                 + eps_eng)
+        perf_n = (P["rho_perf"] * perf
+                  + (1.0 - P["rho_perf"]) * (0.4 * U + 0.25 * eng)
+                  + P["perf_por_curso"] * comp_f
+                  + eps_perf)
+        mp_n = mp + 1
+        sal_n = sal.copy()
+        apr = (m_cur == 4)
+        if apr.any():
+            alza = 1.0 + eps_sal[apr] + 0.01 * perf[apr]
+            sal_n[apr] = np.round(sal_n[apr] * alza, -3)
+        niv_n = niv.copy()
+        if prom.any():
+            niv_n[prom] += 1
+            nueva_banda = sal_base[area_i[prom]] * MULT[niv_n[prom] - 1] * idx_s[prom]
+            alza_prom = sal_n[prom] * (1.0 + u_alza[prom])
+            piso_banda = nueva_banda * u_piso[prom]
+            sal_n[prom] = np.round(np.maximum(alza_prom, piso_banda), -3)
+            mp_n[prom] = 0
+        return niv_n, sal_n, eng_n, perf_n, cap_n, mp_n
+
+    # Transicion del mes t0 bajo completa_t0 = False (rama 0) vs completa_t0 = True (rama 1)
+    u_pro0 = rng.random(N)
+    u_alza0 = rng.uniform(0.10, 0.18, N)
+    u_piso0 = rng.uniform(0.88, 0.96, N)
+    eps_eng0 = rng.normal(0.0, 0.30, N)
+    eps_perf0 = rng.normal(0.0, 0.15, N)
+    eps_sal0 = rng.normal(P["inflacion_salarial"], 0.015, N)
+
+    niv_0, sal_0, eng_0, perf_0, cap_0, mp_0 = _avanzar_estado(
+        nivel0, sal0, eng0, perf0, cap0, ant0, mp0, t0, np.zeros(N, dtype=bool),
+        u_pro0, u_alza0, u_piso0, eps_eng0, eps_perf0, eps_sal0
+    )
+    niv_1, sal_1, eng_1, perf_1, cap_1, mp_1 = _avanzar_estado(
+        nivel0, sal0, eng0, perf0, cap0, ant0, mp0, t0, np.ones(N, dtype=bool),
+        u_pro0, u_alza0, u_piso0, eps_eng0, eps_perf0, eps_sal0
+    )
+    ant_h = ant0 + 1
+
+    surv_0 = np.ones(N, dtype=float)
+    surv_1 = np.ones(N, dtype=float)
+    ren_0 = np.zeros(N, dtype=float)
+    ren_1 = np.zeros(N, dtype=float)
+
+    for h in range(1, 13):
+        tau = t0 + h
+        m_h = m_arr[tau]
+        idx_s = idx_sal_arr[tau]
+        dd_h = dd_eq_t[eq, tau]
+        edad_h = (f0_arr[tau] - f_nac).astype(int) / 365.25
+
+        common_h = (
+            P["b_novato"] * np.exp(-ant_h / P["tau_novato"])
+            + P["b_oferta"] * oferta[area_i]
+            + P["b_U"] * U
+            + P["b_apoyo"] * apoyo + efeq
+            + P["b_edad"] * (edad_h - 35.0)
+            + P["b_pres"] * dd_h + P["b_pres_traslado"] * dd_h * tz
+            + SEASON[m_h]
+        )
+
+        # Rama 0: do(T_t0 = 0)
+        banda_0 = sal_base[area_i] * MULT[niv_0 - 1] * idx_s
+        comp_z_0 = np.log(sal_0 / banda_0) / 0.12
+        bf_0 = P["b_form"] * np.where(niv_0 <= 2, P["f_form_junior"], P["f_form_senior"])
+        lin_ren_0 = (common_h + P["b_eng"] * eng_0 + P["b_comp"] * comp_z_0
+                     + P["b_promo"] * np.clip(mp_0 / 36.0, 0.0, 2.0) + bf_0 * cap_0)
+        p_ren_0 = sigmoid(b0["ren"] + lin_ren_0)
+        p_des_0 = sigmoid(b0["des"] + P["b_des_perf"] * perf_0)
+        ren_0 += surv_0 * p_ren_0
+        surv_0 *= (1.0 - p_ren_0) * (1.0 - p_des_0)
+
+        # Rama 1: do(T_t0 = 1, completa_t0 = 1)
+        banda_1 = sal_base[area_i] * MULT[niv_1 - 1] * idx_s
+        comp_z_1 = np.log(sal_1 / banda_1) / 0.12
+        bf_1 = P["b_form"] * np.where(niv_1 <= 2, P["f_form_junior"], P["f_form_senior"])
+        lin_ren_1 = (common_h + P["b_eng"] * eng_1 + P["b_comp"] * comp_z_1
+                     + P["b_promo"] * np.clip(mp_1 / 36.0, 0.0, 2.0) + bf_1 * cap_1)
+        p_ren_1 = sigmoid(b0["ren"] + lin_ren_1)
+        p_des_1 = sigmoid(b0["des"] + P["b_des_perf"] * perf_1)
+        ren_1 += surv_1 * p_ren_1
+        surv_1 *= (1.0 - p_ren_1) * (1.0 - p_des_1)
+
+        if h < 12:
+            # Crossover natural de electivas futuras T_{t+h} (ant_h >= 4 >= 3) + transicion CRN
+            u_for = rng.random(N)
+            u_comp = rng.random(N)
+            u_pro = rng.random(N)
+            u_alza = rng.uniform(0.10, 0.18, N)
+            u_piso = rng.uniform(0.88, 0.96, N)
+            eps_eng = rng.normal(0.0, 0.30, N)
+            eps_perf = rng.normal(0.0, 0.15, N)
+            eps_sal = rng.normal(P["inflacion_salarial"], 0.015, N)
+
+            lin_f_0 = (P["s_U"] * U + P["s_perf"] * perf_0 + P["s_eng"] * eng_0
+                       + P["s_apoyo"] * apoyo + P["s_nivel"] * (niv_0 - 2.5))
+            comp_h0 = (u_for < sigmoid(b0["for"] + lin_f_0)) & (u_comp < P["p_completar"])
+
+            lin_f_1 = (P["s_U"] * U + P["s_perf"] * perf_1 + P["s_eng"] * eng_1
+                       + P["s_apoyo"] * apoyo + P["s_nivel"] * (niv_1 - 2.5))
+            comp_h1 = (u_for < sigmoid(b0["for"] + lin_f_1)) & (u_comp < P["p_completar"])
+
+            niv_0, sal_0, eng_0, perf_0, cap_0, mp_0 = _avanzar_estado(
+                niv_0, sal_0, eng_0, perf_0, cap_0, ant_h, mp_0, tau, comp_h0,
+                u_pro, u_alza, u_piso, eps_eng, eps_perf, eps_sal
+            )
+            niv_1, sal_1, eng_1, perf_1, cap_1, mp_1 = _avanzar_estado(
+                niv_1, sal_1, eng_1, perf_1, cap_1, ant_h, mp_1, tau, comp_h1,
+                u_pro, u_alza, u_piso, eps_eng, eps_perf, eps_sal
+            )
+            ant_h = ant_h + 1
+
+    # Si completa_t0 == 0 (prob 1 - p_completar), la transicion en t0 es identica a do(T_t0 = 0)
+    return P["p_completar"] * (ren_1 - ren_0) * 100.0
 
 
 # =============================================================================
@@ -574,6 +861,8 @@ def validar(t):
     sal = f[f.salida_mes == 1].set_index("emp_id")["mes"]
     chk.append(("Nadie aparece después de salir", bool((ultimo.loc[sal.index] == sal).all())))
     chk.append(("Renuncia y despido excluyentes", not ((f.renuncia_mes + f.despido_mes) > 1).any()))
+    chk.append(("Sin inicio de formación electiva en mes de salida",
+                not ((f.salida_mes == 1) & (f.inicio_formacion_elec == 1)).any()))
     dias_cols = ["dias_presenciales", "dias_teletrabajo", "dias_licencia", "dias_vacaciones", "dias_permiso"]
     chk.append(("Presencial + teletrabajo + ausencias = días hábiles del mes",
                 bool((f[dias_cols].sum(axis=1) == f.dias_habiles_mes).all())))
@@ -594,6 +883,10 @@ def validar(t):
     chk.append(("Antigüedad no negativa", (f.antiguedad_meses >= 0).all()))
     con_salida = e.dropna(subset=["fecha_salida"])
     chk.append(("fecha_salida >= fecha_ingreso", bool((con_salida.fecha_salida >= con_salida.fecha_ingreso).all())))
+    edad_ing = (pd.to_datetime(e.fecha_ingreso) - pd.to_datetime(e.fecha_nacimiento)).dt.days / 365.25
+    chk.append((f"Edad al ingreso >= 18 años (mín {edad_ing.min():.1f} años)", bool((edad_ing >= 18.0).all())))
+    jr_5p = f[(f.cargo_id.str.endswith("-N1")) & (f.antiguedad_meses >= 60)]
+    chk.append((f"Sin Analistas Jr con 5+ años de antigüedad (casos: {len(jr_5p)})", len(jr_5p) == 0))
     tasa = f.renuncia_mes.sum() / len(f) * 12
     chk.append((f"Renuncia anualizada plausible ({tasa:.1%} en 8%-16%)", 0.08 <= tasa <= 0.16))
 
@@ -645,14 +938,16 @@ def efecto_verdadero(n_rep=8, seed0=1000):
 # =============================================================================
 def guardar(t, salida, seed):
     salida = Path(salida)
+    base_dir = salida / "Tablas_people_analytics"
+    base_dir.mkdir(parents=True, exist_ok=True)
     (salida / "_oculto").mkdir(parents=True, exist_ok=True)
     for nombre, df in t.items():
         ruta = salida / "_oculto" / f"{nombre}.csv" if nombre.startswith("oculto") \
-            else salida / f"{nombre}.csv"
+            else base_dir / f"{nombre}.csv"
         df.to_csv(ruta, index=False, encoding="utf-8-sig")
     with open(salida / "_oculto" / "parametros_verdaderos.json", "w", encoding="utf-8") as fh:
         json.dump(dict(seed=seed, parametros=P), fh, indent=2, ensure_ascii=False)
-    print(f"\nArchivos guardados en: {salida.resolve()}")
+    print(f"\nArchivos guardados en: {base_dir.resolve()} y {(salida / '_oculto').resolve()}")
 
 
 def main():

@@ -1,0 +1,115 @@
+table Dim_Metodo
+	lineageTag: 4e8b7a10-2c3d-4f5a-9b1e-8d7c6b5a4f01
+
+	/// Nombre completo del estimador causal seleccionado en tooltips de P4.
+	measure 'Título método tooltip' = SELECTEDVALUE ( Dim_Metodo[nombre_completo], "Comparación de estimadores causales" )
+		displayFolder: 08 Causal y ROI
+		lineageTag: 4e8b7a10-2c3d-4f5a-9b1e-8d7c6b5a4f11
+
+	/// Descripción del método causal para audiencia general (tooltip P4).
+	measure 'Explicación método tooltip' =
+			SELECTEDVALUE (
+			    Dim_Metodo[explicacion_simple],
+			    "Pasa el cursor sobre una barra o línea (Ingenuo, Regresión ajustada, IPW o AIPW) para ver su descripción y qué estima."
+			)
+		displayFolder: 08 Causal y ROI
+		lineageTag: 4e8b7a10-2c3d-4f5a-9b1e-8d7c6b5a4f12
+
+	/// Resumen técnico breve de qué calcula el método causal (tooltip P4).
+	measure 'Qué calcula método tooltip' =
+			SELECTEDVALUE (
+			    Dim_Metodo[que_calcula],
+			    "Estima el cambio en puntos porcentuales (pp) en la probabilidad de renunciar a 12 meses tras iniciar un curso electivo."
+			)
+		displayFolder: 08 Causal y ROI
+		lineageTag: 4e8b7a10-2c3d-4f5a-9b1e-8d7c6b5a4f13
+
+	/// Cita bibliográfica breve del método causal (ver Bibliografía completa en P7).
+	measure 'Cita método tooltip' = "Ref.: " & SELECTEDVALUE ( Dim_Metodo[cita_corta], "Hernán & Robins (2020) · Ver P7 Bibliografía" )
+		displayFolder: 08 Causal y ROI
+		lineageTag: 4e8b7a10-2c3d-4f5a-9b1e-8d7c6b5a4f14
+
+	column metodo
+		dataType: string
+		lineageTag: 4e8b7a10-2c3d-4f5a-9b1e-8d7c6b5a4f02
+		summarizeBy: none
+		sourceColumn: [metodo]
+		sortByColumn: orden
+
+	column orden
+		dataType: int64
+		isHidden
+		lineageTag: 4e8b7a10-2c3d-4f5a-9b1e-8d7c6b5a4f03
+		summarizeBy: none
+		sourceColumn: [orden]
+
+	column nombre_completo
+		dataType: string
+		lineageTag: 4e8b7a10-2c3d-4f5a-9b1e-8d7c6b5a4f04
+		summarizeBy: none
+		sourceColumn: [nombre_completo]
+
+	column explicacion_simple
+		dataType: string
+		lineageTag: 4e8b7a10-2c3d-4f5a-9b1e-8d7c6b5a4f05
+		summarizeBy: none
+		sourceColumn: [explicacion_simple]
+
+	column que_calcula
+		dataType: string
+		lineageTag: 4e8b7a10-2c3d-4f5a-9b1e-8d7c6b5a4f06
+		summarizeBy: none
+		sourceColumn: [que_calcula]
+
+	column cita_corta
+		dataType: string
+		lineageTag: 4e8b7a10-2c3d-4f5a-9b1e-8d7c6b5a4f07
+		summarizeBy: none
+		sourceColumn: [cita_corta]
+
+	partition Dim_Metodo = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "metodo", STRING,
+				    "orden", INTEGER,
+				    "nombre_completo", STRING,
+				    "explicacion_simple", STRING,
+				    "que_calcula", STRING,
+				    "cita_corta", STRING,
+				    {
+				        {
+				            "Ingenuo",
+				            1,
+				            "Ingenuo — Diferencia simple sin ajuste",
+				            "Compara directamente cuánto renuncian quienes tomaron cursos frente a quienes no, sin corregir diferencias previas entre grupos.",
+				            "Tasa renuncia(tratados) − Tasa renuncia(controles). Mezcla efecto real con sesgo de selección.",
+				            "Angrist & Pischke (2009)"
+				        },
+				        {
+				            "Regresión ajustada",
+				            2,
+				            "Regresión ajustada — Control por variables observables",
+				            "Compara personas con antigüedad, salario, equipo, desempeño y clima similares para aislar el efecto de la formación.",
+				            "Modelo logístico con covariables previas y efectos fijos de equipo; promedia la diferencia predicha (tratado vs control).",
+				            "Hernán & Robins (2020)"
+				        },
+				        {
+				            "IPW",
+				            3,
+				            "IPW — Ponderación por Probabilidad Inversa",
+				            "Equilibra tratados y controles dando mayor peso a personas comparables menos frecuentes, imitando un experimento aleatorio.",
+				            "Estima la probabilidad de tomar curso e(X) (propensity score) y pondera tratados por 1/e(X) y controles por 1/(1−e(X)).",
+				            "Rosenbaum & Rubin (1983); Hernán & Robins (2020)"
+				        },
+				        {
+				            "AIPW",
+				            4,
+				            "AIPW — Estimador Doblemente Robusto (DML Hájek)",
+				            "Combina IPW con predicción de renuncia: basta que uno de los dos modelos sea correcto para eliminar sesgo observable (aún sensible a U oculta).",
+				            "Promedio ajustado con cross-fitting por empleado y corrección ponderada de residuos. Estándar moderno en inferencia causal.",
+				            "Chernozhukov et al. (2018); Kennedy (2023)"
+				        }
+				    }
+				)
+

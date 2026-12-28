@@ -1,0 +1,31 @@
+table Supuestos
+	lineageTag: 2b042fdd-57eb-40d1-a7de-18d627d705d3
+
+	column parametro
+		dataType: string
+		lineageTag: fd36636e-c19e-437f-a52f-743adca44748
+		summarizeBy: none
+		sourceColumn: parametro
+
+	column valor
+		dataType: string
+		lineageTag: 82bcfaf4-ffce-41a1-bf2f-945d507a6871
+		summarizeBy: none
+		sourceColumn: valor
+
+	column justificacion
+		dataType: string
+		lineageTag: 79e0db0d-58a4-4fc0-a676-91d6d9b6cb6c
+		summarizeBy: none
+		sourceColumn: justificacion
+
+	partition Supuestos = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_modelos\Supuestos.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipos" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"parametro", type text}, {"valor", type text}, {"justificacion", type text}})
+				in
+				    #"Tipos"
+

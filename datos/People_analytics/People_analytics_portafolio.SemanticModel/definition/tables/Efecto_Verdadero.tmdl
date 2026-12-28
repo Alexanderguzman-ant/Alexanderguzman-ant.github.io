@@ -1,0 +1,57 @@
+table Efecto_Verdadero
+	lineageTag: 5fa3b59b-51df-4660-a1aa-5d5eacd019d4
+
+	measure 'Efecto verdadero (pp)' = AVERAGE ( Efecto_Verdadero[efecto_verdadero_pp] )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: 08 Causal y ROI
+		lineageTag: 3b5a907d-7aa1-4d0a-9bed-f68c25b89981
+
+	measure 'Efecto verdadero Total (pp)' = CALCULATE ( AVERAGE ( Efecto_Verdadero[efecto_verdadero_pp] ), REMOVEFILTERS ( Efecto_Verdadero ), Dim_Segmento_Tipo[segmento_tipo] = "Total" )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: 08 Causal y ROI
+		lineageTag: 84b5935f-8d3f-4d48-aa78-4f441ad196fb
+
+	column segmento_tipo
+		dataType: string
+		lineageTag: 2405f998-dbf6-42ca-8e9a-8abbb2c3b6eb
+		summarizeBy: none
+		sourceColumn: segmento_tipo
+
+	column segmento
+		dataType: string
+		lineageTag: aa6122df-73d4-4f80-a5d5-45d28beafccd
+		summarizeBy: none
+		sourceColumn: segmento
+
+	column efecto_verdadero_pp
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 95f3b845-3291-4b00-9ea3-076096de13a7
+		summarizeBy: average
+		sourceColumn: efecto_verdadero_pp
+
+	column ee_pp
+		dataType: double
+		formatString: 0.000
+		lineageTag: 7e7b4f61-0640-46e4-9312-c4ea78f336e3
+		summarizeBy: average
+		sourceColumn: ee_pp
+
+	column n_replicas
+		dataType: int64
+		formatString: 0
+		lineageTag: b7be614a-c687-4a76-9e51-c4e9d5cdb371
+		summarizeBy: none
+		sourceColumn: n_replicas
+
+	partition Efecto_Verdadero = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_modelos\Efecto_Verdadero.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Decimales en-US" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"efecto_verdadero_pp", type number}, {"ee_pp", type number}}, "en-US"),
+				    #"Tipos" = Table.TransformColumnTypes(#"Decimales en-US", {{"segmento_tipo", type text}, {"segmento", type text}, {"n_replicas", Int64.Type}})
+				in
+				    #"Tipos"
+

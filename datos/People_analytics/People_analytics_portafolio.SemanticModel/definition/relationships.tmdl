@@ -1,0 +1,132 @@
+relationship b57f8591-65a2-d724-d28a-7dae087aa580
+	fromColumn: Fact_empleado_mes.mes
+	toColumn: Dim_Fecha.fecha
+
+relationship a8a5cc21-670d-5572-e194-42a9c4d5c6e3
+	fromColumn: Fact_formacion.fecha_inicio
+	toColumn: Dim_Fecha.fecha
+
+relationship d9f49b1e-55bc-bfff-8cde-a9bd5f61d057
+	fromColumn: Fact_empleado_mes.emp_id
+	toColumn: Dim_empleado.emp_id
+
+relationship ea52d79c-ed21-769b-6aa7-af614913380e
+	fromColumn: Fact_formacion.emp_id
+	toColumn: Dim_empleado.emp_id
+
+relationship a188cb89-0c27-4ec0-71df-fae1d4458126
+	fromColumn: Fact_empleado_mes.equipo_id
+	toColumn: Dim_equipo.equipo_id
+
+relationship b234b2a7-42f0-5154-a028-612f36b318bb
+	fromColumn: Fact_formacion.equipo_id
+	toColumn: Dim_equipo.equipo_id
+
+relationship 93501caf-785f-86f1-4c77-4089ff31c4ef
+	fromColumn: Fact_empleado_mes.cargo_id
+	toColumn: Dim_cargo.cargo_id
+
+relationship 84c238cd-011b-c7d3-0d72-b3706d320f9c
+	fromColumn: Fact_formacion.cargo_id
+	toColumn: Dim_cargo.cargo_id
+
+relationship a473f1e2-195a-2c45-26b3-be17adc9e84f
+	fromColumn: Fact_formacion.curso_id
+	toColumn: Dim_curso.curso_id
+
+relationship Metricas_Modelo_modelo_Dim_Modelo_modelo
+	fromColumn: Metricas_Modelo.modelo
+	toColumn: Dim_Modelo.modelo
+
+relationship Calibracion_modelo_Dim_Modelo_modelo
+	fromColumn: Calibracion.modelo
+	toColumn: Dim_Modelo.modelo
+
+relationship Curva_Captura_modelo_Dim_Modelo_modelo
+	fromColumn: Curva_Captura.modelo
+	toColumn: Dim_Modelo.modelo
+
+relationship Importancia_SHAP_modelo_Dim_Modelo_modelo
+	fromColumn: Importancia_SHAP.modelo
+	toColumn: Dim_Modelo.modelo
+
+relationship Equidad_modelo_Dim_Modelo_modelo
+	fromColumn: Equidad.modelo
+	toColumn: Dim_Modelo.modelo
+
+relationship Pred_Riesgo_Agregado_modelo_Dim_Modelo_modelo
+	fromColumn: Pred_Riesgo_Agregado.modelo
+	toColumn: Dim_Modelo.modelo
+
+relationship Metricas_Modelo_particion_Dim_Particion_particion
+	fromColumn: Metricas_Modelo.particion
+	toColumn: Dim_Particion.particion
+
+relationship Calibracion_particion_Dim_Particion_particion
+	fromColumn: Calibracion.particion
+	toColumn: Dim_Particion.particion
+
+relationship Curva_Captura_particion_Dim_Particion_particion
+	fromColumn: Curva_Captura.particion
+	toColumn: Dim_Particion.particion
+
+relationship Equidad_particion_Dim_Particion_particion
+	fromColumn: Equidad.particion
+	toColumn: Dim_Particion.particion
+
+relationship Pred_Riesgo_Agregado_particion_Dim_Particion_particion
+	fromColumn: Pred_Riesgo_Agregado.particion
+	toColumn: Dim_Particion.particion
+
+relationship Pred_Riesgo_Agregado_mes_Dim_Fecha_fecha
+	fromColumn: Pred_Riesgo_Agregado.mes
+	toColumn: Dim_Fecha.fecha
+
+relationship Efecto_Causal_segmento_tipo_Dim_Segmento_Tipo_segmento_tipo
+	fromColumn: Efecto_Causal.segmento_tipo
+	toColumn: Dim_Segmento_Tipo.segmento_tipo
+
+relationship Efecto_Verdadero_segmento_tipo_Dim_Segmento_Tipo_segmento_tipo
+	fromColumn: Efecto_Verdadero.segmento_tipo
+	toColumn: Dim_Segmento_Tipo.segmento_tipo
+
+relationship ROI_Formacion_segmento_tipo_Dim_Segmento_Tipo_segmento_tipo
+	fromColumn: ROI_Formacion.segmento_tipo
+	toColumn: Dim_Segmento_Tipo.segmento_tipo
+
+relationship Fact_empleado_mes_banda_Dim_Banda_Antiguedad_banda
+	fromColumn: Fact_empleado_mes.banda_antiguedad
+	toColumn: Dim_Banda_Antiguedad.banda
+
+relationship Fact_formacion_banda_Dim_Banda_Antiguedad_banda
+	fromColumn: Fact_formacion.banda_antiguedad
+	toColumn: Dim_Banda_Antiguedad.banda
+
+relationship Efecto_Causal_metodo_Dim_Metodo_metodo
+	fromColumn: Efecto_Causal.metodo
+	toColumn: Dim_Metodo.metodo
+
+relationship Sensibilidad_U_metodo_Dim_Metodo_metodo
+	fromColumn: Sensibilidad_U.metodo
+	toColumn: Dim_Metodo.metodo
+
+relationship Monte_Carlo_metodo_Dim_Metodo_metodo
+	fromColumn: Monte_Carlo.metodo
+	toColumn: Dim_Metodo.metodo
+
+relationship ROI_Formacion_escenario_Dim_Escenario_ROI_escenario
+	fromColumn: ROI_Formacion.escenario
+	toColumn: Dim_Escenario_ROI.escenario
+
+relationship Sensibilidad_ROI_escenario_Dim_Escenario_ROI_escenario
+	fromColumn: Sensibilidad_ROI.escenario
+	toColumn: Dim_Escenario_ROI.escenario
+
+relationship Glosario_Siglas_categoria_Dim_Categoria_Glosario_categoria
+	fromColumn: Glosario_Siglas.categoria
+	toColumn: Dim_Categoria_Glosario.categoria
+
+relationship Bibliografia_categoria_Dim_Categoria_Glosario_categoria
+	fromColumn: Bibliografia.categoria
+	toColumn: Dim_Categoria_Glosario.categoria
+

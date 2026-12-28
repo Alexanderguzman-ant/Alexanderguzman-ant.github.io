@@ -1,0 +1,37 @@
+table Diccionario_Datos
+	lineageTag: 8bc6a4db-75e1-4ae5-8cc0-e3c0c8bc0591
+
+	column tabla
+		dataType: string
+		lineageTag: 5a740c3c-fd7c-424d-aef0-849bad5cb1c2
+		summarizeBy: none
+		sourceColumn: tabla
+
+	column columna
+		dataType: string
+		lineageTag: b8ef0531-7ee7-42d6-a3a4-ad5b472f0dbe
+		summarizeBy: none
+		sourceColumn: columna
+
+	column tipo
+		dataType: string
+		lineageTag: bc9747c8-8abb-4f36-a6d6-f90f7cf7da6e
+		summarizeBy: none
+		sourceColumn: tipo
+
+	column descripcion
+		dataType: string
+		lineageTag: 521c840c-1a61-49b9-93dd-5215eff1ae30
+		summarizeBy: none
+		sourceColumn: descripcion
+
+	partition Diccionario_Datos = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_modelos\Diccionario_Datos.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipos" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"tabla", type text}, {"columna", type text}, {"tipo", type text}, {"descripcion", type text}})
+				in
+				    #"Tipos"
+

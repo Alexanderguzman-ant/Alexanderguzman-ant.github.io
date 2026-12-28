@@ -1,0 +1,166 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "tt5txt00000000000001",
+  "position": {
+    "x": 8,
+    "y": 8,
+    "z": 1000,
+    "height": 174,
+    "width": 444,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "● ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#D96B27",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "SHAP — Valores de Shapley por coaliciones",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1D5B6E",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Descripción: ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Mide cuánto empuja cada bloque de variables (clima de equipo, área, salario) la probabilidad predicha de renuncia. No prueba causalidad.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1C2321"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Qué calcula: ",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Impacto medio absoluto |φ| en 15 coaliciones acopladas (32 perm. antitéticas, eficiencia < 1e-6), evitando combinaciones imposibles.",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#5A625E"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Ref.: ",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#5A625E",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Lundberg & Lee (2017) · Aas, Jullum & Løland (2021) · Ver P7.",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#5A625E"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2DCD2'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+metodo,segmento_tipo,segmento,efecto_pp,ic95_inf_pp,ic95_sup_pp,n_tratados,n_controles
+Ingenuo,Total,Total,-0.318,-2.3,1.664,1859,69793
+Regresión ajustada,Total,Total,1.121,-0.683,2.924,1859,69793
+IPW,Total,Total,1.378,-0.826,3.581,1859,69793
+AIPW,Total,Total,1.644,-0.598,3.885,1859,69793
+Ingenuo,Área,Atención al cliente,2.119,-4.977,9.215,166,7902
+Regresión ajustada,Área,Atención al cliente,2.278,-4.591,9.146,166,7902
+IPW,Área,Atención al cliente,3.706,-3.838,11.249,166,7902
+AIPW,Área,Atención al cliente,3.762,-3.962,11.486,166,7902
+Ingenuo,Área,Comercial,-3.346,-7.254,0.561,386,11954
+Regresión ajustada,Área,Comercial,-2.581,-6.207,1.046,386,11954
+IPW,Área,Comercial,-0.185,-5.618,5.248,386,11954
+AIPW,Área,Comercial,0.33,-5.098,5.758,386,11954
+Ingenuo,Área,Finanzas,4.777,-1.851,11.405,277,8481
+Regresión ajustada,Área,Finanzas,6.984,0.587,13.382,277,8481
+IPW,Área,Finanzas,3.06,-1.762,7.883,277,8481
+AIPW,Área,Finanzas,3.144,-1.662,7.95,277,8481
+Ingenuo,Área,Operaciones,-1.726,-4.09,0.637,656,24388
+Regresión ajustada,Área,Operaciones,-0.032,-2.822,2.759,656,24388
+IPW,Área,Operaciones,-0.177,-3.095,2.741,656,24388
+AIPW,Área,Operaciones,0.706,-2.173,3.586,656,24388
+Ingenuo,Área,Personas,-1.158,-13.474,11.158,83,4188
+Regresión ajustada,Área,Personas,-2.64,-18.105,12.825,83,4188
+IPW,Área,Personas,13.636,-3.548,30.82,83,4188
+AIPW,Área,Personas,12.089,-8.912,33.089,83,4188
+Ingenuo,Área,Tecnología,2.683,-3.157,8.523,291,12880
+Regresión ajustada,Área,Tecnología,3.39,-0.86,7.64,291,12880
+IPW,Área,Tecnología,0.846,-4.492,6.184,291,12880
+AIPW,Área,Tecnología,-0.402,-5.501,4.697,291,12880
+Ingenuo,Nivel,Analista,-0.402,-3.61,2.807,725,29510
+Regresión ajustada,Nivel,Analista,1.051,-2.054,4.157,725,29510
+IPW,Nivel,Analista,1.314,-2.204,4.832,725,29510
+AIPW,Nivel,Analista,1.795,-1.81,5.401,725,29510
+Ingenuo,Nivel,Analista Jr,0.152,-3.976,4.279,260,17451
+Regresión ajustada,Nivel,Analista Jr,1.978,-2.53,6.486,260,17451
+IPW,Nivel,Analista Jr,0.235,-4.227,4.697,260,17451
+AIPW,Nivel,Analista Jr,0.672,-3.732,5.076,260,17451
+Ingenuo,Nivel,Jefatura,1.593,-4.365,7.552,258,6486
+Regresión ajustada,Nivel,Jefatura,0.787,-4.717,6.291,258,6486
+IPW,Nivel,Jefatura,2.57,-3.897,9.037,258,6486
+AIPW,Nivel,Jefatura,2.3,-4.66,9.261,258,6486
+Ingenuo,Nivel,Senior,-0.902,-3.955,2.151,616,16346
+Regresión ajustada,Nivel,Senior,0.481,-2.336,3.298,616,16346
+IPW,Nivel,Senior,2.059,-2.138,6.255,616,16346
+AIPW,Nivel,Senior,1.94,-2.189,6.069,616,16346
+Ingenuo,Antigüedad,0-1 año,0.348,-5.333,6.028,174,9471
+Regresión ajustada,Antigüedad,0-1 año,2.347,-4.429,9.123,174,9471
+IPW,Antigüedad,0-1 año,-1.796,-7.298,3.706,174,9471
+AIPW,Antigüedad,0-1 año,-0.134,-5.646,5.378,174,9471
+Ingenuo,Antigüedad,1-3 años,0.608,-3.281,4.497,574,25785
+Regresión ajustada,Antigüedad,1-3 años,1.472,-1.57,4.515,574,25785
+IPW,Antigüedad,1-3 años,1.068,-2.552,4.688,574,25785
+AIPW,Antigüedad,1-3 años,0.727,-2.91,4.363,574,25785
+Ingenuo,Antigüedad,3-5 años,-1.119,-4.188,1.95,613,19541
+Regresión ajustada,Antigüedad,3-5 años,0.302,-2.513,3.116,613,19541
+IPW,Antigüedad,3-5 años,1.604,-2.26,5.467,613,19541
+AIPW,Antigüedad,3-5 años,2.021,-1.982,6.025,613,19541
+Ingenuo,Antigüedad,5+ años,0.031,-3.3,3.362,498,14996
+Regresión ajustada,Antigüedad,5+ años,0.824,-2.363,4.011,498,14996
+IPW,Antigüedad,5+ años,3.437,-1.484,8.358,498,14996
+AIPW,Antigüedad,5+ años,3.424,-1.418,8.266,498,14996

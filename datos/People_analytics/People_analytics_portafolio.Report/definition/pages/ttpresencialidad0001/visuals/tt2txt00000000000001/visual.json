@@ -1,0 +1,166 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "tt2txt00000000000001",
+  "position": {
+    "x": 8,
+    "y": 8,
+    "z": 1000,
+    "height": 178,
+    "width": 484,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "● ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#D96B27",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "TWFE — Efectos Fijos Bidireccionales",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1D5B6E",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Descripción: ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Compara a cada equipo consigo mismo cuando suben los días presenciales en meses críticos, sin mezclar equipos distintos.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1C2321"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Qué calcula: ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Cambio anualizado en renuncia (pp/año) por +1 día presencial/semana absorbiendo equipo × tramo y mes × tramo (96.058 obs., SE cluster equipo).",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#5A625E"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Ref.: ",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#5A625E",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Angrist & Pischke (2009) · Ver detalle en P7 Glosario y bibliografía.",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#5A625E"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2DCD2'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "p6guia03metodologia3",
+  "position": {
+    "x": 968,
+    "y": 916,
+    "z": 8003,
+    "height": 152,
+    "width": 456,
+    "tabOrder": 8003
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "● ",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#D96B27",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Criterio metodológico",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Reproducibilidad: ",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Todo el flujo desde la generación de datos hasta las tablas de Power BI se ejecuta de forma automática y auditable.",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#454D4A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Respaldo técnico: ",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Cada supuesto enlaza a su referencia académica o norma legal chilena; el glosario completo y la bibliografía están en P7.",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#454D4A"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FBF7F1'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5C8B2'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,77 @@
+table Puente_Dotacion
+	lineageTag: 2bfc30a6-7d58-46dc-943d-bed54d68c85c
+
+	measure 'Dotación base del período' =
+			CALCULATE (
+			    VAR PrimerMes = MIN ( Fact_empleado_mes[mes] )
+			    RETURN
+			        CALCULATE (
+			            COUNTROWS ( Fact_empleado_mes ) - [Ingresos (Flag)],
+			            Fact_empleado_mes[mes] = PrimerMes
+			        ),
+			    REMOVEFILTERS ( Dim_cargo ),
+			    REMOVEFILTERS ( Dim_Banda_Antiguedad ),
+			    REMOVEFILTERS (
+			        Fact_empleado_mes[banda_antiguedad],
+			        Fact_empleado_mes[orden_banda],
+			        Fact_empleado_mes[antiguedad_meses]
+			    )
+			)
+		formatString: 0
+		lineageTag: f13b1a49-4169-490f-91f3-08e139ab979b
+
+	measure 'Valor puente' =
+			CALCULATE (
+			    SWITCH (
+			        SELECTEDVALUE ( Puente_Dotacion[Concepto] ),
+			        "Dotación base", [Dotación base del período],
+			        "Ingresos", [Ingresos (Flag)],
+			        "Renuncias", -[Renuncias],
+			        "Despidos", -[Despidos]
+			    ),
+			    REMOVEFILTERS ( Dim_cargo ),
+			    REMOVEFILTERS ( Dim_Banda_Antiguedad ),
+			    REMOVEFILTERS (
+			        Fact_empleado_mes[banda_antiguedad],
+			        Fact_empleado_mes[orden_banda],
+			        Fact_empleado_mes[antiguedad_meses]
+			    )
+			)
+		formatString: 0
+		lineageTag: 8fceabf3-5574-4e2c-8b6b-eb33738d840a
+
+	column Concepto
+		lineageTag: cd710585-d5d4-4e04-90af-6d18b70f28c6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Concepto]
+		sortByColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orden
+		formatString: 0
+		lineageTag: 43b341aa-6fd2-43e6-9c12-f5304cf60043
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Orden]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Puente_Dotacion = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Concepto", STRING,
+				    "Orden", INTEGER,
+				    {
+				        { "Dotación base", 1 },
+				        { "Ingresos", 2 },
+				        { "Renuncias", 3 },
+				        { "Despidos", 4 }
+				    }
+				)
+
+	annotation PBI_Id = c544c52cbbf14e99b92b209cc4ed07c5
+

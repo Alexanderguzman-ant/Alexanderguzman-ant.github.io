@@ -1,0 +1,112 @@
+{
+  "name": "People Analytics · Marca Naranjo",
+  "dataColors": [
+    "#D96B27",
+    "#1D5B6E",
+    "#1D7A74",
+    "#C99227",
+    "#9A4626",
+    "#4E8FA3",
+    "#5A625E",
+    "#E59A5C"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1C2321",
+  "tableAccent": "#D96B27",
+  "good": "#1D7A74",
+  "neutral": "#C99227",
+  "bad": "#B84A27",
+  "maximum": "#B84A27",
+  "center": "#F5B98A",
+  "minimum": "#FFF6EE",
+  "textClasses": {
+    "callout": {
+      "fontSize": 26,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1C2321"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1C2321"
+    },
+    "header": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1C2321"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#5A625E"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E2DCD2"
+              }
+            },
+            "radius": 8
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": true,
+            "foreground": {
+              "solid": {
+                "color": "#5A625E"
+              }
+            }
+          }
+        ],
+        "visualHeaderTooltip": [
+          {
+            "themedBackground": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "titleFontColor": {
+              "solid": {
+                "color": "#1C2321"
+              }
+            },
+            "fontFamily": "Segoe UI",
+            "fontSize": 10,
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F7F4EF"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

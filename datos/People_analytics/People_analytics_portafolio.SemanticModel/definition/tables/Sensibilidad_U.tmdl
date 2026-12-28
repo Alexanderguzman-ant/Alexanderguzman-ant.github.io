@@ -1,0 +1,46 @@
+table Sensibilidad_U
+	lineageTag: 975daf89-e799-449b-8777-055a82994c94
+
+	measure 'Efecto Sensibilidad U (pp)' = AVERAGE ( Sensibilidad_U[efecto_pp] )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 08 Causal y ROI
+		lineageTag: 76124f1a-e641-4e12-98fa-7851d2d6fedf
+
+	column fuerza_U
+		dataType: double
+		formatString: 0.0
+		lineageTag: 4c665a83-1666-42b8-90c9-b6b38bcf40ce
+		summarizeBy: none
+		sourceColumn: fuerza_U
+
+	column metodo
+		dataType: string
+		lineageTag: fb491f9c-6761-4ac7-b002-20755429a63d
+		summarizeBy: none
+		sourceColumn: metodo
+
+	column efecto_pp
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 386285e3-1fb0-4bee-8eed-d13e7d7ee9d3
+		summarizeBy: average
+		sourceColumn: efecto_pp
+
+	column ee_mc_pp
+		dataType: double
+		formatString: 0.00
+		lineageTag: 386285e3-1fb0-4bee-8eed-d13e7d7ee9d4
+		summarizeBy: average
+		sourceColumn: ee_mc_pp
+
+	partition Sensibilidad_U = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_modelos\Sensibilidad_U.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Decimales en-US" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"fuerza_U", type number}, {"efecto_pp", type number}, {"ee_mc_pp", type number}}, "en-US"),
+				    #"Tipos" = Table.TransformColumnTypes(#"Decimales en-US", {{"metodo", type text}})
+				in
+				    #"Tipos"
+

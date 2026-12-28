@@ -1,0 +1,31 @@
+table Dim_Segmento_Tipo
+	lineageTag: 1a34acb7-7837-43f5-89bf-755f763fd32e
+
+	column segmento_tipo
+		dataType: string
+		lineageTag: dc318176-48f6-49b7-9c13-75e8fe059d62
+		summarizeBy: none
+		sourceColumn: [segmento_tipo]
+		sortByColumn: orden
+
+	column orden
+		dataType: int64
+		isHidden
+		lineageTag: a379fac0-d51d-4e10-b65f-40f17163aa9f
+		summarizeBy: none
+		sourceColumn: [orden]
+
+	partition Dim_Segmento_Tipo = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "segmento_tipo", STRING,
+				    "orden", INTEGER,
+				    {
+				        { "Total", 1 },
+				        { "Nivel", 2 },
+				        { "Área", 3 },
+				        { "Antigüedad", 4 }
+				    }
+				)
+

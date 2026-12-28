@@ -1,0 +1,64 @@
+table Calibracion
+	lineageTag: 418ea150-97a8-4287-834e-69110acc6fac
+
+	measure 'Prob. media predicha' = AVERAGE ( Calibracion[prob_media_pred] )
+		formatString: 0.0%
+		displayFolder: 09 Predictivo
+		lineageTag: d11eff8f-a94a-4c8a-95bf-080c82075fd9
+
+	measure 'Tasa observada (6m)' = AVERAGE ( Calibracion[tasa_observada] )
+		formatString: 0.0%
+		displayFolder: 09 Predictivo
+		lineageTag: 4da78662-a2a0-4b1f-9098-8dc578164f58
+
+	column modelo
+		dataType: string
+		lineageTag: 57fd83b7-1e0a-4402-93b7-08318fcd7b2d
+		summarizeBy: none
+		sourceColumn: modelo
+
+	column particion
+		dataType: string
+		lineageTag: ffc242eb-89fb-420f-a8c0-0292b1aee0b9
+		summarizeBy: none
+		sourceColumn: particion
+
+	column tramo
+		dataType: int64
+		formatString: 0
+		lineageTag: af940a23-19a6-45f2-91e8-dc39dd10e02d
+		summarizeBy: none
+		sourceColumn: tramo
+
+	column prob_media_pred
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 66bdbee3-f04d-446b-a296-0557578fd713
+		summarizeBy: average
+		sourceColumn: prob_media_pred
+
+	column tasa_observada
+		dataType: double
+		formatString: 0.0%
+		lineageTag: e021e656-5b5e-4616-b4ca-ae848465d39a
+		summarizeBy: average
+		sourceColumn: tasa_observada
+
+	column n
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8175d2b9-bae6-40d1-afc8-c8875fc4f5c0
+		summarizeBy: sum
+		sourceColumn: n
+
+	partition Calibracion = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_modelos\Calibracion.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Decimales en-US" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"prob_media_pred", type number}, {"tasa_observada", type number}}, "en-US"),
+				    #"Tipos" = Table.TransformColumnTypes(#"Decimales en-US", {{"modelo", type text}, {"particion", type text}, {"tramo", Int64.Type}, {"n", Int64.Type}})
+				in
+				    #"Tipos"
+

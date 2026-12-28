@@ -1,0 +1,80 @@
+table Equidad
+	lineageTag: f1c2f26e-26fb-496d-b9cf-957f2b3aa53f
+
+	column modelo
+		dataType: string
+		lineageTag: 1a73f5e1-eef0-478e-87bc-c8ac8f8ce338
+		summarizeBy: none
+		sourceColumn: modelo
+
+	column particion
+		dataType: string
+		lineageTag: d31715de-e5e6-40fe-8bbb-7bd186265e53
+		summarizeBy: none
+		sourceColumn: particion
+
+	column variable_grupo
+		dataType: string
+		lineageTag: 9b01b041-b672-4f95-8716-b537f0c012da
+		summarizeBy: none
+		sourceColumn: variable_grupo
+
+	column grupo
+		dataType: string
+		lineageTag: c5f29391-a6fc-4247-a09c-dcbdc07c3cea
+		summarizeBy: none
+		sourceColumn: grupo
+
+	column tasa_seleccion
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 65b62de1-3f41-47f6-9a53-73f8bd70feb6
+		summarizeBy: average
+		sourceColumn: tasa_seleccion
+
+	column recall
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 66fcabe4-505d-440b-8b45-18b859e51431
+		summarizeBy: average
+		sourceColumn: recall
+
+	column precision
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ac648135-889d-4ffa-a9b2-ba27772a9d6f
+		summarizeBy: average
+		sourceColumn: precision
+
+	column n
+		dataType: int64
+		formatString: #,0
+		lineageTag: 04301050-cd18-41dd-bed7-bf3844c27826
+		summarizeBy: none
+		sourceColumn: n
+
+	column n_personas
+		dataType: int64
+		formatString: #,0
+		lineageTag: 04301050-cd18-41dd-bed7-bf3844c27827
+		summarizeBy: none
+		sourceColumn: n_personas
+
+	column n_renuncias_unicas
+		dataType: int64
+		formatString: #,0
+		lineageTag: 04301050-cd18-41dd-bed7-bf3844c27828
+		summarizeBy: none
+		sourceColumn: n_renuncias_unicas
+
+	partition Equidad = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_modelos\Equidad.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Decimales en-US" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"tasa_seleccion", type number}, {"recall", type number}, {"precision", type number}}, "en-US"),
+				    #"Tipos" = Table.TransformColumnTypes(#"Decimales en-US", {{"modelo", type text}, {"particion", type text}, {"variable_grupo", type text}, {"grupo", type text}, {"n", Int64.Type}, {"n_personas", Int64.Type}, {"n_renuncias_unicas", Int64.Type}})
+				in
+				    #"Tipos"
+

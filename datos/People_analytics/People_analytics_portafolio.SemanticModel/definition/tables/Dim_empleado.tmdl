@@ -1,0 +1,84 @@
+table Dim_empleado
+	lineageTag: 2dc06963-35b4-4545-a9e4-ec9464d7c5ea
+
+	column emp_id
+		dataType: string
+		lineageTag: 82dc5a42-541e-4b54-bd96-22527386e3b2
+		summarizeBy: none
+		sourceColumn: emp_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column genero
+		dataType: string
+		lineageTag: e8e04279-b99a-4cf9-b9f6-72a98eba2fb1
+		summarizeBy: none
+		sourceColumn: genero
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha_nacimiento
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 875eecdc-413b-4f25-ab80-7c2bc3145742
+		summarizeBy: none
+		sourceColumn: fecha_nacimiento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fecha_ingreso
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 703595d8-996e-4785-8da9-31d40270a677
+		summarizeBy: none
+		sourceColumn: fecha_ingreso
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fecha_salida
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f82f559e-3ea5-4eb6-a27b-22e35cf2b5c4
+		summarizeBy: none
+		sourceColumn: fecha_salida
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column tipo_salida
+		dataType: string
+		lineageTag: 7879610d-e106-4e15-9111-79b5fbc25d80
+		summarizeBy: none
+		sourceColumn: tipo_salida
+
+		annotation SummarizationSetBy = Automatic
+
+	column traslado_min
+		dataType: int64
+		formatString: 0
+		lineageTag: 314f4105-1fb6-4d18-906e-60a29e282d86
+		summarizeBy: none
+		sourceColumn: traslado_min
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_empleado = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_people_analytics\Dim_Empleado.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"emp_id", type text}, {"genero", type text}, {"fecha_nacimiento", type date}, {"fecha_ingreso", type date}, {"fecha_salida", type date}, {"tipo_salida", type text}, {"equipo_id", type text}, {"traslado_min", Int64.Type}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado", {"equipo_id"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

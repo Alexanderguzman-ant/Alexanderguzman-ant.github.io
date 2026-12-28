@@ -1,0 +1,189 @@
+tabla,columna,tipo,descripcion
+Dim_Cargo,cargo_id,object,Campo 'cargo_id' de la tabla Dim_Cargo.
+Dim_Cargo,area,object,Campo 'area' de la tabla Dim_Cargo.
+Dim_Cargo,nivel,int64,Campo 'nivel' de la tabla Dim_Cargo.
+Dim_Cargo,nombre_cargo,object,Campo 'nombre_cargo' de la tabla Dim_Cargo.
+Dim_Cargo,banda_media_clp,int64,Campo 'banda_media_clp' de la tabla Dim_Cargo.
+Dim_Curso,curso_id,object,Campo 'curso_id' de la tabla Dim_Curso.
+Dim_Curso,nombre,object,Campo 'nombre' de la tabla Dim_Curso.
+Dim_Curso,categoria,object,Campo 'categoria' de la tabla Dim_Curso.
+Dim_Curso,modalidad,object,Campo 'modalidad' de la tabla Dim_Curso.
+Dim_Curso,horas_base,int64,Campo 'horas_base' de la tabla Dim_Curso.
+Dim_Curso,costo_base_clp,int64,Campo 'costo_base_clp' de la tabla Dim_Curso.
+Dim_Curso,tipo,object,Campo 'tipo' de la tabla Dim_Curso.
+Dim_Empleado,emp_id,object,Campo 'emp_id' de la tabla Dim_Empleado.
+Dim_Empleado,genero,object,Campo 'genero' de la tabla Dim_Empleado.
+Dim_Empleado,fecha_nacimiento,object,Campo 'fecha_nacimiento' de la tabla Dim_Empleado.
+Dim_Empleado,fecha_ingreso,object,Campo 'fecha_ingreso' de la tabla Dim_Empleado.
+Dim_Empleado,fecha_salida,object,Campo 'fecha_salida' de la tabla Dim_Empleado.
+Dim_Empleado,tipo_salida,object,Campo 'tipo_salida' de la tabla Dim_Empleado.
+Dim_Empleado,equipo_id,object,Equipo de referencia inicial en el CSV base (excluido al importar en Power Query para usar la asignación mensual vigente en Fact_Empleado_Mes).
+Dim_Empleado,traslado_min,int64,Campo 'traslado_min' de la tabla Dim_Empleado.
+Dim_Equipo,equipo_id,object,Campo 'equipo_id' de la tabla Dim_Equipo.
+Dim_Equipo,area,object,Campo 'area' de la tabla Dim_Equipo.
+Dim_Equipo,jefatura_id,object,Campo 'jefatura_id' de la tabla Dim_Equipo.
+Dim_Equipo,politica_presencial_base_mes,int64,Campo 'politica_presencial_base_mes' de la tabla Dim_Equipo.
+Dim_Fecha,fecha,object,Campo 'fecha' de la tabla Dim_Fecha.
+Dim_Fecha,anio,int64,Campo 'anio' de la tabla Dim_Fecha.
+Dim_Fecha,mes,int64,Campo 'mes' de la tabla Dim_Fecha.
+Dim_Fecha,nombre_mes,object,Campo 'nombre_mes' de la tabla Dim_Fecha.
+Dim_Fecha,trimestre,int64,Campo 'trimestre' de la tabla Dim_Fecha.
+Dim_Fecha,anio_mes,object,Campo 'anio_mes' de la tabla Dim_Fecha.
+Dim_Fecha,inicio_mes,object,Campo 'inicio_mes' de la tabla Dim_Fecha.
+Dim_Fecha,es_fin_de_semana,int64,Campo 'es_fin_de_semana' de la tabla Dim_Fecha.
+Dim_Fecha,es_feriado,int64,Campo 'es_feriado' de la tabla Dim_Fecha.
+Dim_Fecha,nombre_feriado,object,Campo 'nombre_feriado' de la tabla Dim_Fecha.
+Dim_Fecha,es_habil,int64,Campo 'es_habil' de la tabla Dim_Fecha.
+Fact_Empleado_Mes,emp_id,object,Identificador anónimo de la persona (PK parcial).
+Fact_Empleado_Mes,mes,object,Primer día del mes observado (PK parcial; relaciona con Dim_Fecha).
+Fact_Empleado_Mes,equipo_id,object,Equipo vigente en el mes (FK a Dim_Equipo).
+Fact_Empleado_Mes,cargo_id,object,Cargo vigente en el mes; cambia con promociones (FK a Dim_Cargo).
+Fact_Empleado_Mes,antiguedad_meses,int64,Meses cumplidos desde el ingreso al inicio del mes.
+Fact_Empleado_Mes,salario_mensual,int64,Remuneración mensual bruta en CLP al inicio del mes.
+Fact_Empleado_Mes,desempeno,float64,Evaluación de desempeño escala 1–5 medida al inicio del mes.
+Fact_Empleado_Mes,engagement,float64,Índice de compromiso escala 0–100 al inicio del mes.
+Fact_Empleado_Mes,dias_habiles_mes,int64,Días hábiles del mes en Chile (lun–vie sin feriados legales).
+Fact_Empleado_Mes,dias_politica_presencial,int64,Días presenciales fijados por política del equipo ese mes.
+Fact_Empleado_Mes,dias_presenciales,int64,Días efectivamente trabajados en modalidad presencial.
+Fact_Empleado_Mes,dias_teletrabajo,int64,Días trabajables realizados en modalidad remota.
+Fact_Empleado_Mes,dias_licencia,int64,Campo 'dias_licencia' de la tabla Fact_Empleado_Mes.
+Fact_Empleado_Mes,dias_vacaciones,int64,Campo 'dias_vacaciones' de la tabla Fact_Empleado_Mes.
+Fact_Empleado_Mes,dias_permiso,int64,Campo 'dias_permiso' de la tabla Fact_Empleado_Mes.
+Fact_Empleado_Mes,ausentismo_dias,int64,Licencia médica + permisos (excluye vacaciones planificadas).
+Fact_Empleado_Mes,mes_critico,int64,Campo 'mes_critico' de la tabla Fact_Empleado_Mes.
+Fact_Empleado_Mes,horas_formacion_obl,float64,Campo 'horas_formacion_obl' de la tabla Fact_Empleado_Mes.
+Fact_Empleado_Mes,horas_formacion_elec,float64,Campo 'horas_formacion_elec' de la tabla Fact_Empleado_Mes.
+Fact_Empleado_Mes,inicio_formacion_elec,int64,Indicador 0/1: inicia formación electiva durante el mes (0 si salida_mes = 1).
+Fact_Empleado_Mes,promocion_mes,int64,Campo 'promocion_mes' de la tabla Fact_Empleado_Mes.
+Fact_Empleado_Mes,meses_desde_ult_promocion,int64,Campo 'meses_desde_ult_promocion' de la tabla Fact_Empleado_Mes.
+Fact_Empleado_Mes,meses_desde_ult_aumento,int64,Campo 'meses_desde_ult_aumento' de la tabla Fact_Empleado_Mes.
+Fact_Empleado_Mes,renuncia_mes,int64,Indicador 0/1: renuncia voluntaria durante el mes (resultado).
+Fact_Empleado_Mes,despido_mes,int64,Indicador 0/1: desvinculación involuntaria (evento competidor).
+Fact_Empleado_Mes,salida_mes,int64,Indicador 0/1: renuncia_mes + despido_mes.
+Fact_Formacion,emp_id,object,Campo 'emp_id' de la tabla Fact_Formacion.
+Fact_Formacion,curso_id,object,Campo 'curso_id' de la tabla Fact_Formacion.
+Fact_Formacion,fecha_inicio,object,Campo 'fecha_inicio' de la tabla Fact_Formacion.
+Fact_Formacion,horas,float64,Campo 'horas' de la tabla Fact_Formacion.
+Fact_Formacion,costo_directo,int64,Costo directo bruto del curso en CLP (precio mercado sin SENCE).
+Fact_Formacion,completo,int64,Indicador 0/1: la persona completó el curso.
+Fact_Formacion,tipo,object,Campo 'tipo' de la tabla Fact_Formacion.
+Bibliografia,orden,int64,Campo 'orden' de la tabla Bibliografia.
+Bibliografia,categoria,object,Campo 'categoria' de la tabla Bibliografia.
+Bibliografia,cita_corta,object,Campo 'cita_corta' de la tabla Bibliografia.
+Bibliografia,referencia_apa,object,Referencia académica o normativa completa en formato APA.
+Bibliografia,uso_en_informe,object,Campo 'uso_en_informe' de la tabla Bibliografia.
+Calibracion,modelo,object,Campo 'modelo' de la tabla Calibracion.
+Calibracion,particion,object,Campo 'particion' de la tabla Calibracion.
+Calibracion,tramo,int64,Campo 'tramo' de la tabla Calibracion.
+Calibracion,prob_media_pred,float64,Campo 'prob_media_pred' de la tabla Calibracion.
+Calibracion,tasa_observada,float64,Campo 'tasa_observada' de la tabla Calibracion.
+Calibracion,n,int64,Campo 'n' de la tabla Calibracion.
+Curva_Captura,modelo,object,Campo 'modelo' de la tabla Curva_Captura.
+Curva_Captura,particion,object,Campo 'particion' de la tabla Curva_Captura.
+Curva_Captura,pct_poblacion,float64,Campo 'pct_poblacion' de la tabla Curva_Captura.
+Curva_Captura,pct_renuncias_capturadas,float64,Proporción acumulada de renuncias 6m capturadas ordenando por cuantiles operativos intra-mes (coincide exacto al 10 % con recall_top10).
+Diccionario_Datos,tabla,object,Nombre de la tabla física CSV documentada.
+Diccionario_Datos,columna,object,Nombre del campo o columna dentro de la tabla.
+Diccionario_Datos,tipo,object,Tipo de dato inferido en pandas al cargar la tabla.
+Diccionario_Datos,descripcion,object,"Definición funcional, metodológica y reglas de negocio del campo."
+Efecto_Causal,metodo,object,Campo 'metodo' de la tabla Efecto_Causal.
+Efecto_Causal,segmento_tipo,object,Campo 'segmento_tipo' de la tabla Efecto_Causal.
+Efecto_Causal,segmento,object,Campo 'segmento' de la tabla Efecto_Causal.
+Efecto_Causal,efecto_pp,float64,Efecto causal estimado sobre renuncia 12m por oportunidad elegible de iniciación electiva en pp (negativo = reduce renuncia).
+Efecto_Causal,ic95_inf_pp,float64,Campo 'ic95_inf_pp' de la tabla Efecto_Causal.
+Efecto_Causal,ic95_sup_pp,float64,Campo 'ic95_sup_pp' de la tabla Efecto_Causal.
+Efecto_Causal,n_tratados,int64,Campo 'n_tratados' de la tabla Efecto_Causal.
+Efecto_Causal,n_controles,int64,Campo 'n_controles' de la tabla Efecto_Causal.
+Efecto_Presencialidad,grupo_traslado,object,Campo 'grupo_traslado' de la tabla Efecto_Presencialidad.
+Efecto_Presencialidad,efecto_anual_pp_por_dia_sem,float64,Efecto anualizado en pp por +1 día presencial/semana estimado vía TWFE intra-equipo (equipo × tramo y mes × tramo).
+Efecto_Presencialidad,ic95_inf_pp,float64,Campo 'ic95_inf_pp' de la tabla Efecto_Presencialidad.
+Efecto_Presencialidad,ic95_sup_pp,float64,Campo 'ic95_sup_pp' de la tabla Efecto_Presencialidad.
+Efecto_Presencialidad,p_valor,float64,Campo 'p_valor' de la tabla Efecto_Presencialidad.
+Efecto_Presencialidad,n_obs,int64,Campo 'n_obs' de la tabla Efecto_Presencialidad.
+Efecto_Productividad,horizonte_mes,int64,"Mes relativo al curso electivo completado (h = −2, −1 placebos pre-tendencia; h = +1..+12 post-curso)."
+Efecto_Productividad,tipo_periodo,object,Campo 'tipo_periodo' de la tabla Efecto_Productividad.
+Efecto_Productividad,efecto_desempeno_pts,float64,Efecto causal estimado sobre desempeño (escala 1–5) vía Proyecciones Locales TWFE con FE emp_id + mes (elimina U).
+Efecto_Productividad,efecto_desempeno_de,float64,Efecto causal sobre desempeño expresado en desviaciones estándar (DE) de la distribución de desempeño.
+Efecto_Productividad,ic95_inf_pts,float64,Campo 'ic95_inf_pts' de la tabla Efecto_Productividad.
+Efecto_Productividad,ic95_sup_pts,float64,Campo 'ic95_sup_pts' de la tabla Efecto_Productividad.
+Efecto_Productividad,p_valor,float64,Campo 'p_valor' de la tabla Efecto_Productividad.
+Efecto_Productividad,n_obs,int64,Campo 'n_obs' de la tabla Efecto_Productividad.
+Efecto_Verdadero,segmento_tipo,object,Campo 'segmento_tipo' de la tabla Efecto_Verdadero.
+Efecto_Verdadero,segmento,object,Campo 'segmento' de la tabla Efecto_Verdadero.
+Efecto_Verdadero,efecto_verdadero_pp,float64,"ATE contrafactual verdadero exacto del DGP a 12m (en pp) sobre la cohorte landmark elegible, incluyendo crossover y despido competitivo."
+Efecto_Verdadero,ee_pp,float64,Campo 'ee_pp' de la tabla Efecto_Verdadero.
+Efecto_Verdadero,n_replicas,int64,Campo 'n_replicas' de la tabla Efecto_Verdadero.
+Equidad,modelo,object,Campo 'modelo' de la tabla Equidad.
+Equidad,particion,object,Campo 'particion' de la tabla Equidad.
+Equidad,variable_grupo,object,Campo 'variable_grupo' de la tabla Equidad.
+Equidad,grupo,object,Campo 'grupo' de la tabla Equidad.
+Equidad,tasa_seleccion,float64,Proporción del grupo demográfico seleccionada en el Top 10 % operativo mensual unificado.
+Equidad,recall,float64,Campo 'recall' de la tabla Equidad.
+Equidad,precision,float64,Campo 'precision' de la tabla Equidad.
+Equidad,n,int64,Campo 'n' de la tabla Equidad.
+Equidad,n_personas,int64,Cantidad de personas distintas en el grupo demográfico dentro de la partición.
+Equidad,n_renuncias_unicas,int64,Cantidad de personas distintas que renunciaron en el horizonte 6m dentro del grupo.
+Glosario_Siglas,sigla,object,Sigla o término técnico usado en el informe.
+Glosario_Siglas,nombre_completo,object,Campo 'nombre_completo' de la tabla Glosario_Siglas.
+Glosario_Siglas,categoria,object,Campo 'categoria' de la tabla Glosario_Siglas.
+Glosario_Siglas,explicacion_simple,object,Definición en lenguaje simple orientada a audiencias no especializadas.
+Glosario_Siglas,que_calcula,object,Campo 'que_calcula' de la tabla Glosario_Siglas.
+Glosario_Siglas,cita_corta,object,Campo 'cita_corta' de la tabla Glosario_Siglas.
+Importancia_SHAP,modelo,object,Modelo predictivo explicado ('Regresión logística' o 'Gradient Boosting').
+Importancia_SHAP,variable,object,"Coalición conceptual coherente de variables observables (15 bloques que agrupan familias acopladas como presencialidad × traslado, antigüedad, engagement, desempeño, área y mes)."
+Importancia_SHAP,importancia_media_abs,float64,"Importancia media |phi_g| en escala de probabilidad mediante valores de Shapley intervencionales sobre 15 coaliciones coherentes (32 permutaciones antitéticas Monte Carlo, axioma de eficiencia < 1e-6)."
+Metricas_Modelo,modelo,object,Campo 'modelo' de la tabla Metricas_Modelo.
+Metricas_Modelo,particion,object,Campo 'particion' de la tabla Metricas_Modelo.
+Metricas_Modelo,pr_auc,float64,Campo 'pr_auc' de la tabla Metricas_Modelo.
+Metricas_Modelo,roc_auc,float64,Campo 'roc_auc' de la tabla Metricas_Modelo.
+Metricas_Modelo,recall_top10,float64,Proporción de renuncias 6m capturadas por la selección operativa Top 10 % calculada estrictamente dentro de cada mes.
+Metricas_Modelo,precision_top10,float64,Precisión positiva dentro del Top 10 % operativo seleccionado estrictamente intra-mes.
+Metricas_Modelo,brier,float64,Campo 'brier' de la tabla Metricas_Modelo.
+Metricas_Modelo,tasa_base,float64,Campo 'tasa_base' de la tabla Metricas_Modelo.
+Metricas_Modelo,pr_auc_persona,float64,"PR-AUC promedio sobre todos los cortes Landmark transversales mensuales de la partición (1 fila pre-evento por emp_id en cada mes, horizonte fijo 6m, sin truncamiento ni sesgo estacional)."
+Metricas_Modelo,roc_auc_persona,float64,"ROC-AUC promedio sobre todos los cortes Landmark transversales mensuales de la partición (1 fila pre-evento por emp_id en cada mes, horizonte fijo 6m, sin truncamiento ni sesgo estacional)."
+Metricas_Modelo,n_personas,int64,Personas únicas evaluadas en la partición.
+Metricas_Modelo,n_renuncias_unicas,int64,Personas únicas que registran renuncia voluntaria en la partición (base de cálculo EPV = n_renuncias_unicas / 37).
+Monte_Carlo,replica,int64,Campo 'replica' de la tabla Monte_Carlo.
+Monte_Carlo,semilla,int64,Campo 'semilla' de la tabla Monte_Carlo.
+Monte_Carlo,metodo,object,Campo 'metodo' de la tabla Monte_Carlo.
+Monte_Carlo,efecto_pp,float64,Campo 'efecto_pp' de la tabla Monte_Carlo.
+Pred_Riesgo_Agregado,mes,object,Campo 'mes' de la tabla Pred_Riesgo_Agregado.
+Pred_Riesgo_Agregado,modelo,object,Campo 'modelo' de la tabla Pred_Riesgo_Agregado.
+Pred_Riesgo_Agregado,particion,object,Campo 'particion' de la tabla Pred_Riesgo_Agregado.
+Pred_Riesgo_Agregado,nivel_agregacion,object,"Nivel de agregación ética ('Área', 'Área × Nivel', 'Equipo'); evita doble conteo y elimina emp_id."
+Pred_Riesgo_Agregado,area,object,Campo 'area' de la tabla Pred_Riesgo_Agregado.
+Pred_Riesgo_Agregado,nivel,object,Campo 'nivel' de la tabla Pred_Riesgo_Agregado.
+Pred_Riesgo_Agregado,equipo_id,object,Campo 'equipo_id' de la tabla Pred_Riesgo_Agregado.
+Pred_Riesgo_Agregado,n,int64,Campo 'n' de la tabla Pred_Riesgo_Agregado.
+Pred_Riesgo_Agregado,prob_media_6m,float64,Probabilidad promedio predicha de renuncia en t..t+5 (en blanco si n < 20).
+Pred_Riesgo_Agregado,pct_riesgo_alto,float64,Proporción de dotación en riesgo alto según umbral operativo Top 10 % intra-mes unificado (en blanco si n < 20).
+ROI_Formacion,escenario,object,Escenario usado para valorizar el ROI ('ROI Integral (Retención + Productividad)' o 'Solo Retención (sin productividad)').
+ROI_Formacion,segmento_tipo,object,Campo 'segmento_tipo' de la tabla ROI_Formacion.
+ROI_Formacion,segmento,object,Campo 'segmento' de la tabla ROI_Formacion.
+ROI_Formacion,costo_directo_clp,int64,Campo 'costo_directo_clp' de la tabla ROI_Formacion.
+ROI_Formacion,costo_horas_clp,int64,Campo 'costo_horas_clp' de la tabla ROI_Formacion.
+ROI_Formacion,renuncias_evitadas,float64,Campo 'renuncias_evitadas' de la tabla ROI_Formacion.
+ROI_Formacion,beneficio_clp,int64,"Beneficio anual estimado solo por ahorro de retención (renuncias evitadas × salario anual tratados × 0,75×)."
+ROI_Formacion,beneficio_productividad_clp,int64,Beneficio anual estimado por ganancia causal de desempeño (+DE vía Proyecciones Locales FE empleado × SD_y = 15 % × salario anual de cursos completados).
+ROI_Formacion,roi,float64,Retorno neto (beneficio total − costo total) / costo total con costo directo bruto y horas efectivas por iniciación electiva.
+ROI_Formacion,roi_ic_inf,float64,Campo 'roi_ic_inf' de la tabla ROI_Formacion.
+ROI_Formacion,roi_ic_sup,float64,Campo 'roi_ic_sup' de la tabla ROI_Formacion.
+ROI_Formacion,credito_sence_est_clp,int64,Crédito tributario SENCE estimado (Art. 37 sobre sueldo bruto en UTM y tope Art. 36 del 1 % planilla imponible RUT prorrateado aditivamente).
+ROI_Formacion,roi_con_sence,float64,Retorno neto incorporando Franquicia Tributaria SENCE (Ley N° 19.518 con tramos UTM brutos y tope legal 1 % planilla imponible a nivel RUT).
+ROI_Formacion,significativo_95,int64,Indicador 0/1: 1 si el IC 95 % del escenario excluye cero; 0 si no es estadísticamente significativo.
+Sensibilidad_ROI,escenario,object,Escenario usado en la curva de sensibilidad ('ROI Integral (Retención + Productividad)' o 'Solo Retención (sin productividad)').
+Sensibilidad_ROI,multiplo_costo_reemplazo,float64,Campo 'multiplo_costo_reemplazo' de la tabla Sensibilidad_ROI.
+Sensibilidad_ROI,roi,float64,Campo 'roi' de la tabla Sensibilidad_ROI.
+Sensibilidad_ROI,roi_ic_inf,float64,Campo 'roi_ic_inf' de la tabla Sensibilidad_ROI.
+Sensibilidad_ROI,roi_ic_sup,float64,Campo 'roi_ic_sup' de la tabla Sensibilidad_ROI.
+Sensibilidad_ROI,roi_con_sence,float64,Campo 'roi_con_sence' de la tabla Sensibilidad_ROI.
+Sensibilidad_U,fuerza_U,float64,Campo 'fuerza_U' de la tabla Sensibilidad_U.
+Sensibilidad_U,metodo,object,Campo 'metodo' de la tabla Sensibilidad_U.
+Sensibilidad_U,efecto_pp,float64,Campo 'efecto_pp' de la tabla Sensibilidad_U.
+Sensibilidad_U,ee_mc_pp,float64,Error estándar Monte Carlo (pp) sobre 20 réplicas con números aleatorios comunes (CRN).
+Supuestos,parametro,object,Campo 'parametro' de la tabla Supuestos.
+Supuestos,valor,object,Campo 'valor' de la tabla Supuestos.
+Supuestos,justificacion,object,Campo 'justificacion' de la tabla Supuestos.
+Validaciones,chequeo,object,Campo 'chequeo' de la tabla Validaciones.
+Validaciones,resultado,object,Campo 'resultado' de la tabla Validaciones.

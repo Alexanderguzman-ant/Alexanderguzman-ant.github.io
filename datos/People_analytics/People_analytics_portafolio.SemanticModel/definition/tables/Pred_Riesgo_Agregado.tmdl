@@ -1,0 +1,144 @@
+table Pred_Riesgo_Agregado
+	lineageTag: f1bbb2e8-7d1b-467b-87c8-88abbfa18229
+
+	/// Proporción ponderada por n de dotación en riesgo alto (decil 10 = Top 10%; suprime celdas n < 20).
+	measure '% Dotación riesgo alto' =
+			VAR FilasValidas = FILTER ( Pred_Riesgo_Agregado, NOT ISBLANK ( Pred_Riesgo_Agregado[pct_riesgo_alto] ) )
+			RETURN
+			    DIVIDE (
+			        SUMX ( FilasValidas, Pred_Riesgo_Agregado[n] * Pred_Riesgo_Agregado[pct_riesgo_alto] ),
+			        SUMX ( FilasValidas, Pred_Riesgo_Agregado[n] )
+			    )
+		formatString: 0.0%
+		displayFolder: 09 Predictivo
+		lineageTag: 6df219b3-92a5-45bb-9a93-efb812437250
+
+	/// Probabilidad media predicha de renuncia a 6m ponderada por n (suprime celdas n < 20).
+	measure 'Prob. media renuncia 6m' =
+			VAR FilasValidas = FILTER ( Pred_Riesgo_Agregado, NOT ISBLANK ( Pred_Riesgo_Agregado[prob_media_6m] ) )
+			RETURN
+			    DIVIDE (
+			        SUMX ( FilasValidas, Pred_Riesgo_Agregado[n] * Pred_Riesgo_Agregado[prob_media_6m] ),
+			        SUMX ( FilasValidas, Pred_Riesgo_Agregado[n] )
+			    )
+		formatString: 0.0%
+		displayFolder: 09 Predictivo
+		lineageTag: b3af1fd3-da5c-4b5e-a7af-ca8ab22691e4
+
+	measure 'Color fondo heatmap riesgo' =
+			VAR v = [% Dotación riesgo alto]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( v ), BLANK (),
+			        v < 0.05, "#FFF6EE",
+			        v < 0.10, "#FDE2CC",
+			        v < 0.16, "#F5B98A",
+			        v < 0.24, "#E5854B",
+			        "#B84A27"
+			    )
+		displayFolder: 09 Predictivo
+		lineageTag: d47c2362-e99d-4e09-86d7-029d05074278
+
+	measure 'Color texto heatmap riesgo' =
+			VAR v = [% Dotación riesgo alto]
+			RETURN
+			    IF ( ISBLANK ( v ), BLANK (), IF ( v >= 0.24, "#FFFFFF", "#1C2321" ) )
+		displayFolder: 09 Predictivo
+		lineageTag: e7ab8683-e99d-4e09-86d0-05073070dc0d
+
+	/// Total de observaciones evaluadas (persona-mes) en los grupos visibles.
+	measure 'Obs. evaluadas (n)' = SUM ( Pred_Riesgo_Agregado[n] )
+		formatString: #,0
+		displayFolder: 09 Predictivo
+		lineageTag: dcbf206a-fbf2-4e35-99f2-d835271da2cf
+
+	column mes
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1308e6f1-90cc-40ae-a4a4-485029e50223
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column modelo
+		dataType: string
+		lineageTag: 9104ceb2-ad82-477e-81c0-235acf4dbeee
+		summarizeBy: none
+		sourceColumn: modelo
+
+	column particion
+		dataType: string
+		lineageTag: 074d5605-8418-4987-b4b7-5c8dfeb362a8
+		summarizeBy: none
+		sourceColumn: particion
+
+	column nivel_agregacion
+		dataType: string
+		lineageTag: b237ca40-15f7-487a-8186-6841f44a6b31
+		summarizeBy: none
+		sourceColumn: nivel_agregacion
+
+	column area
+		dataType: string
+		lineageTag: e6bbb061-ccb3-4f4e-99f5-74ff34163241
+		summarizeBy: none
+		sourceColumn: area
+
+	column nivel
+		dataType: string
+		lineageTag: af09255a-5213-4757-8a16-11b9da5dadc1
+		summarizeBy: none
+		sourceColumn: nivel
+		sortByColumn: orden_nivel
+
+		changedProperty = SortByColumn
+
+	column equipo_id
+		dataType: string
+		lineageTag: 019d69a2-030f-4f7b-b7ef-3d90e8726668
+		summarizeBy: none
+		sourceColumn: equipo_id
+
+	column n
+		dataType: int64
+		formatString: #,0
+		lineageTag: dcbf206a-fbf2-4e35-99f2-d835271da2ce
+		summarizeBy: sum
+		sourceColumn: n
+
+	column prob_media_6m
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 93a689cd-9514-4a5b-99f0-1a9d8a3bbac0
+		summarizeBy: average
+		sourceColumn: prob_media_6m
+
+	column pct_riesgo_alto
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 8d59325f-ec28-43e4-948a-0569f53d875f
+		summarizeBy: average
+		sourceColumn: pct_riesgo_alto
+
+	column orden_nivel
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: af09255a-5213-4757-8a16-11b9da5dadc2
+		summarizeBy: none
+		sourceColumn: orden_nivel
+
+	partition Pred_Riesgo_Agregado = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_modelos\Pred_Riesgo_Agregado.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Decimales en-US" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"prob_media_6m", type number}, {"pct_riesgo_alto", type number}}, "en-US"),
+				    #"Tipos" = Table.TransformColumnTypes(#"Decimales en-US", {{"mes", type date}, {"modelo", type text}, {"particion", type text}, {"nivel_agregacion", type text}, {"area", type text}, {"nivel", type text}, {"equipo_id", type text}, {"n", Int64.Type}}),
+				    #"Orden nivel agregado" = Table.AddColumn(#"Tipos", "orden_nivel", each if [nivel] = "Analista Jr" then 1 else if [nivel] = "Analista" then 2 else if [nivel] = "Senior" then 3 else if [nivel] = "Jefatura" then 4 else 5, Int64.Type)
+				in
+				    #"Orden nivel agregado"
+

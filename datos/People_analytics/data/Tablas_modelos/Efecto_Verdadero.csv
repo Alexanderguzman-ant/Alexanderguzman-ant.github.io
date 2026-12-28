@@ -1,0 +1,16 @@
+segmento_tipo,segmento,efecto_verdadero_pp,ee_pp,n_replicas
+Antigüedad,0-1 año,-2.106,0.013,10
+Antigüedad,1-3 años,-1.693,0.012,10
+Antigüedad,3-5 años,-1.405,0.014,10
+Antigüedad,5+ años,-1.12,0.015,10
+Nivel,Analista,-1.688,0.013,10
+Nivel,Analista Jr,-1.94,0.013,10
+Nivel,Jefatura,-0.986,0.016,10
+Nivel,Senior,-1.097,0.012,10
+Total,Total,-1.531,0.012,10
+Área,Atención al cliente,-1.338,0.104,10
+Área,Comercial,-1.672,0.095,10
+Área,Finanzas,-1.611,0.093,10
+Área,Operaciones,-1.364,0.065,10
+Área,Personas,-1.373,0.102,10
+Área,Tecnología,-1.847,0.077,10

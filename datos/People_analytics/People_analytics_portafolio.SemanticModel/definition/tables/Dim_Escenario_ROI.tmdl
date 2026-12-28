@@ -1,0 +1,29 @@
+table Dim_Escenario_ROI
+	lineageTag: 9f2e1c40-5b8a-4d3e-8f1a-2c4b6d8e0f01
+
+	column escenario
+		dataType: string
+		lineageTag: 9f2e1c40-5b8a-4d3e-8f1a-2c4b6d8e0f02
+		summarizeBy: none
+		sourceColumn: [escenario]
+		sortByColumn: orden
+
+	column orden
+		dataType: int64
+		isHidden
+		lineageTag: 9f2e1c40-5b8a-4d3e-8f1a-2c4b6d8e0f03
+		summarizeBy: none
+		sourceColumn: [orden]
+
+	partition Dim_Escenario_ROI = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "escenario", STRING,
+				    "orden", INTEGER,
+				    {
+				        { "ROI Integral (Retención + Productividad)", 1 },
+				        { "Solo Retención (sin productividad)", 2 }
+				    }
+				)
+

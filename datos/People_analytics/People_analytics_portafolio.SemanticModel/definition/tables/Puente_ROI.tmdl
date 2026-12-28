@@ -1,0 +1,110 @@
+table Puente_ROI
+	lineageTag: ee1424cb-e323-44e0-9783-b5fb7146fc15
+
+	/// Cascada financiera dinámica de formación electiva (12m), reactiva al What-if de múltiplo y al escenario ROI activo.
+	measure 'Valor puente ROI' =
+			VAR CostoDir = CALCULATE ( [Costo directo formación (CLP)], Dim_Segmento_Tipo[segmento_tipo] = "Total" )
+			VAR CostoHrs = CALCULATE ( [Costo horas formación (CLP)], Dim_Segmento_Tipo[segmento_tipo] = "Total" )
+			VAR Sence = CALCULATE ( [Crédito SENCE estimado (CLP)], Dim_Segmento_Tipo[segmento_tipo] = "Total" )
+			VAR BenRet = CALCULATE ( [Beneficio retención (CLP)], Dim_Segmento_Tipo[segmento_tipo] = "Total" )
+			VAR BenProd = CALCULATE ( [Beneficio productividad (CLP)], Dim_Segmento_Tipo[segmento_tipo] = "Total" )
+			RETURN
+			    SWITCH (
+			        SELECTEDVALUE ( Puente_ROI[Concepto] ),
+			        "Costo directo", -CostoDir,
+			        "Costo horas", -CostoHrs,
+			        "Crédito SENCE (est.)", Sence,
+			        "Beneficio retención", BenRet,
+			        "Beneficio productividad", BenProd
+			    )
+		formatString: \$#,0;-\$#,0;\$0
+		displayFolder: 08 Causal y ROI
+		lineageTag: e7df056b-5e52-46ad-b1c5-8ff4e9a14643
+
+	/// Título dinámico del concepto financiero en el tooltip de P4 G5/G6.
+	measure 'Título componente ROI' = SELECTEDVALUE ( Puente_ROI[Concepto], "Evaluación económica · ROI y SENCE" )
+		displayFolder: 08 Causal y ROI
+		lineageTag: e7df056b-5e52-46ad-b1c5-8ff4e9a14644
+
+	/// Descripción del componente financiero (tooltip P4 G5).
+	measure 'Explicación componente ROI' =
+			SELECTEDVALUE (
+			    Puente_ROI[explicacion_simple],
+			    "Compara costo total ($406,6M) vs. SENCE ($58,5M) y beneficios: solo retención ($162,0M) recupera apenas 39,8 % del costo (ROI −53,5 % c/SENCE); al sumar productividad FE (+$371,0M) logra +53,1 %."
+			)
+		displayFolder: 08 Causal y ROI
+		lineageTag: e7df056b-5e52-46ad-b1c5-8ff4e9a14645
+
+	/// Cita legal o bibliográfica del componente financiero (tooltip P4 G5/G6).
+	measure 'Cita componente ROI' = "Ref.: " & SELECTEDVALUE ( Puente_ROI[cita_corta], "Ley N° 19.518 (SENCE) · Cascio & Boudreau (2011)" )
+		displayFolder: 08 Causal y ROI
+		lineageTag: e7df056b-5e52-46ad-b1c5-8ff4e9a14646
+
+	column Concepto
+		dataType: string
+		lineageTag: 31745e15-f4a7-486a-a59b-e18dd961c6fc
+		summarizeBy: none
+		sourceColumn: [Concepto]
+		sortByColumn: Orden
+
+	column Orden
+		dataType: int64
+		isHidden
+		lineageTag: 36ba6d6d-09b7-4821-8e26-6cfb2507cc21
+		summarizeBy: none
+		sourceColumn: [Orden]
+
+	column explicacion_simple
+		dataType: string
+		lineageTag: 36ba6d6d-09b7-4821-8e26-6cfb2507cc22
+		summarizeBy: none
+		sourceColumn: [explicacion_simple]
+
+	column cita_corta
+		dataType: string
+		lineageTag: 36ba6d6d-09b7-4821-8e26-6cfb2507cc23
+		summarizeBy: none
+		sourceColumn: [cita_corta]
+
+	partition Puente_ROI = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Concepto", STRING,
+				    "Orden", INTEGER,
+				    "explicacion_simple", STRING,
+				    "cita_corta", STRING,
+				    {
+				        {
+				            "Costo directo",
+				            1,
+				            "Pago directo de mercado a proveedores por los 527 cursos electivos iniciados en los últimos 12 meses (sin descontar SENCE).",
+				            "Cascio & Boudreau (2011)"
+				        },
+				        {
+				            "Costo horas",
+				            2,
+				            "Costo de oportunidad del tiempo laboral dedicado a cursar (100 % horas en aprobados, 40 % en incompletos, a 176 h/mes).",
+				            "Cascio & Boudreau (2011)"
+				        },
+				        {
+				            "Crédito SENCE (est.)",
+				            3,
+				            "Rebaja tributaria estimada bajo Franquicia SENCE Chile: tramos Art. 37 sobre sueldo bruto en UTM y tope Art. 36 del 1 % de planilla imponible.",
+				            "Ley N° 19.518 (Chile)"
+				        },
+				        {
+				            "Beneficio retención",
+				            4,
+				            "Ahorro en costos de reemplazo por renuncias evitadas en 12 meses (renuncias evitadas × salario anual tratados × múltiplo What-if).",
+				            "Hernán & Robins (2020); Cascio & Boudreau (2011)"
+				        },
+				        {
+				            "Beneficio productividad",
+				            5,
+				            "Valor económico de la ganancia causal de desempeño (+DE identificada vía Proyecciones Locales con FE de empleado, eliminando U) valorizada con SD_y = 15 %.",
+				            "Jordà (2005); Schmidt & Hunter (1998)"
+				        }
+				    }
+				)
+

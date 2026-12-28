@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "People_analytics_portafolio"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0fdc2805-0ac1-4224-95d2-e46156334803"
+  }
+}

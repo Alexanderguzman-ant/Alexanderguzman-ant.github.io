@@ -1,0 +1,79 @@
+table Efecto_Productividad
+	lineageTag: 5b1a8c20-3e4f-4a1b-9c2d-7e8f9a0b1c01
+
+	/// Ganancia media de desempeño en desviaciones estándar (DE) durante los 12 meses post-curso (Proyecciones Locales FE empleado, elimina U).
+	measure 'Ganancia desempeño 12m (DE)' =
+			CALCULATE (
+			    AVERAGE ( Efecto_Productividad[efecto_desempeno_de] ),
+			    Efecto_Productividad[horizonte_mes] >= 1
+			)
+		formatString: +0.00" DE";-0.00" DE";0.00" DE"
+		displayFolder: 08 Causal y ROI
+		lineageTag: 5b1a8c20-3e4f-4a1b-9c2d-7e8f9a0b1c03
+
+	column horizonte_mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b1a8c20-3e4f-4a1b-9c2d-7e8f9a0b1c04
+		summarizeBy: none
+		sourceColumn: horizonte_mes
+
+	column tipo_periodo
+		dataType: string
+		lineageTag: 5b1a8c20-3e4f-4a1b-9c2d-7e8f9a0b1c05
+		summarizeBy: none
+		sourceColumn: tipo_periodo
+
+	column efecto_desempeno_pts
+		dataType: double
+		formatString: +0.000;-0.000;0.000
+		lineageTag: 5b1a8c20-3e4f-4a1b-9c2d-7e8f9a0b1c06
+		summarizeBy: average
+		sourceColumn: efecto_desempeno_pts
+
+	column efecto_desempeno_de
+		dataType: double
+		formatString: +0.000;-0.000;0.000
+		lineageTag: 5b1a8c20-3e4f-4a1b-9c2d-7e8f9a0b1c07
+		summarizeBy: average
+		sourceColumn: efecto_desempeno_de
+
+	column ic95_inf_pts
+		dataType: double
+		formatString: +0.000;-0.000;0.000
+		lineageTag: 5b1a8c20-3e4f-4a1b-9c2d-7e8f9a0b1c08
+		summarizeBy: average
+		sourceColumn: ic95_inf_pts
+
+	column ic95_sup_pts
+		dataType: double
+		formatString: +0.000;-0.000;0.000
+		lineageTag: 5b1a8c20-3e4f-4a1b-9c2d-7e8f9a0b1c09
+		summarizeBy: average
+		sourceColumn: ic95_sup_pts
+
+	column p_valor
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 5b1a8c20-3e4f-4a1b-9c2d-7e8f9a0b1c10
+		summarizeBy: average
+		sourceColumn: p_valor
+
+	column n_obs
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5b1a8c20-3e4f-4a1b-9c2d-7e8f9a0b1c11
+		summarizeBy: none
+		sourceColumn: n_obs
+
+	partition Efecto_Productividad = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_modelos\Efecto_Productividad.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Decimales en-US" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"efecto_desempeno_pts", type number}, {"efecto_desempeno_de", type number}, {"ic95_inf_pts", type number}, {"ic95_sup_pts", type number}, {"p_valor", type number}}, "en-US"),
+				    #"Tipos" = Table.TransformColumnTypes(#"Decimales en-US", {{"horizonte_mes", Int64.Type}, {"tipo_periodo", type text}, {"n_obs", Int64.Type}})
+				in
+				    #"Tipos"
+

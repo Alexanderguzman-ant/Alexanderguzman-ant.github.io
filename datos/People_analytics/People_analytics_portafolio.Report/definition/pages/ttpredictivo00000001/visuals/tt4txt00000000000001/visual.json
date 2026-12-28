@@ -1,0 +1,204 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "tt4txt00000000000001",
+  "position": {
+    "x": 8,
+    "y": 8,
+    "z": 1000,
+    "height": 286,
+    "width": 504,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "● ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#D96B27",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "¿Qué mide cada indicador del modelo predictivo?",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1D5B6E",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "PR-AUC (qué mide): ",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Evalúa qué tan bien detecta el modelo a quienes renuncian cuando renunciar es poco frecuente (~6 de cada 100 personas en 6 meses). Va de 0 a 1: elegir personas al azar daría un valor igual a la tasa real (~0,06); mientras más arriba de esa base, mejor concentra renuncias reales.",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#1C2321"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "ROC-AUC (qué mide): ",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Mide si el modelo ordena bien de mayor a menor riesgo. Si tomas al azar a 1 persona que sí renuncia y a 1 que se queda, es la probabilidad de que asigne mayor riesgo a quien renuncia (50 % = lanzar una moneda; 100 % = perfecto).",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#1C2321"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Brier Score (qué mide): ",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Mide si los porcentajes de riesgo son realistas (error promedio entre la probabilidad predicha y lo que ocurrió de verdad). Va de 0 (perfecto) a 1 (pésimo): mientras más cerca de 0, más confiables son sus probabilidades.",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#1C2321"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Recall Top 10 %: ",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Indica qué porcentaje de todas las renuncias futuras queda cubierto si RR. HH. enfoca acciones preventivas únicamente en el 10 % de mayor riesgo (frente a solo 10 % si eligiera al azar).",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#1C2321"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Ref.: ",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#5A625E",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Riley et al. (2020/2021) · Collins et al. (2016) · van Houwelingen & Putter (2012) · Valores abajo según modelo y partición activos.",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#5A625E"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2DCD2'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

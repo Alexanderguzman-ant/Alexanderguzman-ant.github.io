@@ -1,0 +1,10 @@
+# Dependencias reproducibles del laboratorio People Analytics (Python >= 3.11)
+# Nota: Para evitar avisos de compatibilidad con SciPy 1.13.x usar NumPy < 2.3 (o SciPy >= 1.15 con NumPy >= 2.3)
+numpy>=1.26.4,<3.0.0
+pandas>=2.2.0,<3.0.0
+scipy>=1.13.1,<1.17.0
+scikit-learn>=1.5.0,<1.8.0
+statsmodels>=0.14.2,<0.16.0
+pytest>=8.0.0
+# Opcional: feriados legales Chile ya incluidos de forma determinista en simulate.py (2021-2026)
+# holidays>=0.58

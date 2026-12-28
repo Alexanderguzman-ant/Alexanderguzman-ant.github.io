@@ -1,0 +1,145 @@
+table Efecto_Causal
+	lineageTag: 8cbd53c5-e96f-4c8d-90a4-8e0c26dbc5fc
+
+	measure 'Efecto estimado (pp)' =
+			IF (
+			    HASONEVALUE ( Dim_Metodo[metodo] ),
+			    AVERAGE ( Efecto_Causal[efecto_pp] ),
+			    CALCULATE (
+			        AVERAGE ( Efecto_Causal[efecto_pp] ),
+			        REMOVEFILTERS ( Efecto_Causal ),
+			        Dim_Metodo[metodo] = "AIPW",
+			        Dim_Segmento_Tipo[segmento_tipo] = "Total"
+			    )
+			)
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: 08 Causal y ROI
+		lineageTag: e16637e0-1616-410d-b151-79bc5b176b6a
+
+	measure 'IC95 inferior (pp)' =
+			IF (
+			    HASONEVALUE ( Dim_Metodo[metodo] ),
+			    AVERAGE ( Efecto_Causal[ic95_inf_pp] ),
+			    CALCULATE (
+			        AVERAGE ( Efecto_Causal[ic95_inf_pp] ),
+			        REMOVEFILTERS ( Efecto_Causal ),
+			        Dim_Metodo[metodo] = "AIPW",
+			        Dim_Segmento_Tipo[segmento_tipo] = "Total"
+			    )
+			)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 08 Causal y ROI
+		lineageTag: 27c1c994-5f40-489a-bd21-d1d4b77b50f3
+
+	measure 'IC95 superior (pp)' =
+			IF (
+			    HASONEVALUE ( Dim_Metodo[metodo] ),
+			    AVERAGE ( Efecto_Causal[ic95_sup_pp] ),
+			    CALCULATE (
+			        AVERAGE ( Efecto_Causal[ic95_sup_pp] ),
+			        REMOVEFILTERS ( Efecto_Causal ),
+			        Dim_Metodo[metodo] = "AIPW",
+			        Dim_Segmento_Tipo[segmento_tipo] = "Total"
+			    )
+			)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 08 Causal y ROI
+		lineageTag: 1fe3e482-43a7-426e-8e45-3a83e68a0638
+
+	/// Efecto causal estimado por AIPW (doblemente robusto) en puntos porcentuales.
+	measure 'Efecto AIPW (pp)' = CALCULATE ( [Efecto estimado (pp)], Dim_Metodo[metodo] = "AIPW" )
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: 08 Causal y ROI
+		lineageTag: 5a9c1201-7e3b-4c44-9a11-2b3c4d5e6f01
+
+	/// Subtítulo dinámico en P4 Card 1 contrastando el ATE real del DGP contra el estimador observacional AIPW.
+	measure 'Texto comparación AIPW' =
+			VAR AipwVal =
+			    CALCULATE (
+			        [Efecto AIPW (pp)],
+			        REMOVEFILTERS ( Efecto_Causal ),
+			        Dim_Segmento_Tipo[segmento_tipo] = "Total"
+			    )
+			RETURN
+			    "ATE DGP · AIPW obs. (con U): " & FORMAT ( AipwVal, "+0.00;-0.00;0.00" ) & " pp"
+		displayFolder: 08 Causal y ROI
+		lineageTag: 5a9c1202-7e3b-4c44-9a11-2b3c4d5e6f02
+
+	/// Intervalo de confianza al 95% formateado con estado de significancia para el tooltip de P4 G1.
+	measure 'IC 95% método (pp)' =
+			VAR Inf = [IC95 inferior (pp)]
+			VAR Sup = [IC95 superior (pp)]
+			VAR Estado = IF ( Inf <= 0 && Sup >= 0, "n.s., cruza 0", "sig. 95%" )
+			RETURN
+			    IF (
+			        ISBLANK ( Inf ) || ISBLANK ( Sup ),
+			        BLANK (),
+			        "[" & FORMAT ( Inf, "+0.00;-0.00;0.00" ) & "; " & FORMAT ( Sup, "+0.00;-0.00;0.00" ) & "] pp" & UNICHAR ( 10 ) & "(" & Estado & ")"
+			    )
+		displayFolder: 08 Causal y ROI
+		lineageTag: 5a9c1203-7e3b-4c44-9a11-2b3c4d5e6f03
+
+	column metodo
+		dataType: string
+		lineageTag: c6cc4596-6bc6-436d-858a-6b38b6264c9e
+		summarizeBy: none
+		sourceColumn: metodo
+
+	column segmento_tipo
+		dataType: string
+		lineageTag: c1010a25-1562-400e-98b1-fc5ad5f1756b
+		summarizeBy: none
+		sourceColumn: segmento_tipo
+
+	column segmento
+		dataType: string
+		lineageTag: 1de99a92-2c3b-402d-a2a4-45c60c6e60d8
+		summarizeBy: none
+		sourceColumn: segmento
+
+	column efecto_pp
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: b37124e1-57d1-40c2-8282-6ec5ad06ea18
+		summarizeBy: average
+		sourceColumn: efecto_pp
+
+	column ic95_inf_pp
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 8c3c8a6c-cba9-4340-9d14-a5e0a938a238
+		summarizeBy: average
+		sourceColumn: ic95_inf_pp
+
+	column ic95_sup_pp
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: cfde41d0-28a9-42fb-8490-cba9b833667f
+		summarizeBy: average
+		sourceColumn: ic95_sup_pp
+
+	column n_tratados
+		dataType: int64
+		formatString: #,0
+		lineageTag: a6b69d65-3b4c-4c70-ab9f-804a562cf9b0
+		summarizeBy: none
+		sourceColumn: n_tratados
+
+	column n_controles
+		dataType: int64
+		formatString: #,0
+		lineageTag: cbc5bfba-173e-4c81-9c55-c62eeefff2b6
+		summarizeBy: none
+		sourceColumn: n_controles
+
+	partition Efecto_Causal = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_modelos\Efecto_Causal.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Decimales en-US" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"efecto_pp", type number}, {"ic95_inf_pp", type number}, {"ic95_sup_pp", type number}}, "en-US"),
+				    #"Tipos" = Table.TransformColumnTypes(#"Decimales en-US", {{"metodo", type text}, {"segmento_tipo", type text}, {"segmento", type text}, {"n_tratados", Int64.Type}, {"n_controles", Int64.Type}})
+				in
+				    #"Tipos"
+

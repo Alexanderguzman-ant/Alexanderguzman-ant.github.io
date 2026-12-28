@@ -1,0 +1,50 @@
+table Curva_Captura
+	lineageTag: af4e4408-6cdc-49fc-b9af-7c3d49e42374
+
+	measure '% Renuncias capturadas' = AVERAGE ( Curva_Captura[pct_renuncias_capturadas] )
+		formatString: 0.0%
+		displayFolder: 09 Predictivo
+		lineageTag: b159c32d-2659-40d6-8d64-19f30116a550
+
+	measure 'Diagonal azar captura' = AVERAGE ( Curva_Captura[pct_poblacion] ) / 100
+		formatString: 0.0%
+		displayFolder: 09 Predictivo
+		lineageTag: bb12ae01-075d-48ca-9282-17c56e90d023
+
+	column modelo
+		dataType: string
+		lineageTag: 51bdbd1f-c23f-4353-aea5-38b43e8b3725
+		summarizeBy: none
+		sourceColumn: modelo
+
+	column particion
+		dataType: string
+		lineageTag: 41da856b-49d5-4ccf-860a-8fc2f8fc3508
+		summarizeBy: none
+		sourceColumn: particion
+
+	column pct_poblacion
+		dataType: double
+		formatString: 0
+		lineageTag: c5095a61-31ad-45bd-baf2-4828dadf0aca
+		summarizeBy: none
+		sourceColumn: pct_poblacion
+
+	column pct_renuncias_capturadas
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 3062beab-2cc3-40cf-ab35-d77df9d91a30
+		summarizeBy: average
+		sourceColumn: pct_renuncias_capturadas
+
+	partition Curva_Captura = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_modelos\Curva_Captura.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Decimales en-US" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"pct_poblacion", type number}, {"pct_renuncias_capturadas", type number}}, "en-US"),
+				    #"Tipos" = Table.TransformColumnTypes(#"Decimales en-US", {{"modelo", type text}, {"particion", type text}})
+				in
+				    #"Tipos"
+

@@ -1,0 +1,224 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p6g04limitaciones004",
+  "position": {
+    "x": 1260,
+    "y": 570,
+    "z": 8000,
+    "height": 336,
+    "width": 636,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "● ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#D96B27",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Alcance y límites metodológicos",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Datos sintéticos: ",
+                    "textStyle": {
+                      "fontSize": "8.75pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Base diseñada para validar métodos causales y predictivos sobre cinco años simulados; no representa a una empresa real.",
+                    "textStyle": {
+                      "fontSize": "8.75pt",
+                      "color": "#454D4A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Coherencia laboral: ",
+                    "textStyle": {
+                      "fontSize": "8.75pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Cumple reglas laborales de Chile (mayoría de edad al ingreso, feriados legales, Ley Karin y progresión realista de cargos y bandas salariales).",
+                    "textStyle": {
+                      "fontSize": "8.75pt",
+                      "color": "#454D4A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Causalidad y sesgo oculto: ",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "La motivación no observada distorsiona las estimaciones simples de renuncia; seguir a cada persona consigo misma sí aísla la mejora en desempeño.",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#454D4A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Incertidumbre (IC 95 %): ",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "En P4, ningún estimador de renuncia ni tramo presencial es significativo al 95 % porque sus intervalos cruzan el 0 (potencia finita y sesgo de U en dirección contraria); en cambio, la mejora en desempeño sí es significativa.",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#454D4A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Predicción responsable: ",
+                    "textStyle": {
+                      "fontSize": "8.75pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Evaluado sobre meses futuros sin filtración de datos, excluyendo género de los predictores, sin puntajes individuales y ocultando grupos pequeños por privacidad.",
+                    "textStyle": {
+                      "fontSize": "8.75pt",
+                      "color": "#454D4A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Trazabilidad: ",
+                    "textStyle": {
+                      "fontSize": "8.75pt",
+                      "color": "#1C2321",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Todo el proceso es reproducible de punta a punta, auditado con controles automáticos y documentado con definiciones y bibliografía en P7.",
+                    "textStyle": {
+                      "fontSize": "8.75pt",
+                      "color": "#454D4A"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2DCD2'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

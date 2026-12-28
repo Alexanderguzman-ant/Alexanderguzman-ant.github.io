@@ -1,0 +1,82 @@
+table Sensibilidad_ROI
+	lineageTag: 2a428dd8-da6d-4df2-941e-fac6bc2e131e
+
+	measure 'ROI sensibilidad bruto' =
+			VAR Esc = SELECTEDVALUE ( Dim_Escenario_ROI[escenario], "ROI Integral (Retención + Productividad)" )
+			RETURN
+			    CALCULATE ( AVERAGE ( Sensibilidad_ROI[roi] ), Dim_Escenario_ROI[escenario] = Esc )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 08 Causal y ROI
+		lineageTag: 06098fc4-d277-45f5-845f-e71f5183e734
+
+	measure 'ROI sensibilidad SENCE' =
+			VAR Esc = SELECTEDVALUE ( Dim_Escenario_ROI[escenario], "ROI Integral (Retención + Productividad)" )
+			RETURN
+			    CALCULATE ( AVERAGE ( Sensibilidad_ROI[roi_con_sence] ), Dim_Escenario_ROI[escenario] = Esc )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 08 Causal y ROI
+		lineageTag: c8431424-1161-4fef-9306-82e3e93f033a
+
+	/// Curva de referencia fija en P4 G6: ROI con SENCE considerando únicamente ahorro por retención (sin productividad).
+	measure 'ROI solo retención (ref. SENCE)' =
+			CALCULATE (
+			    AVERAGE ( Sensibilidad_ROI[roi_con_sence] ),
+			    REMOVEFILTERS ( Dim_Escenario_ROI ),
+			    Dim_Escenario_ROI[escenario] = "Solo Retención (sin productividad)"
+			)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 08 Causal y ROI
+		lineageTag: c8431424-1161-4fef-9306-82e3e93f033b
+
+	column multiplo_costo_reemplazo
+		dataType: double
+		formatString: 0.00
+		lineageTag: d35d7211-cae5-4701-92b2-83ae5fccbc7e
+		summarizeBy: none
+		sourceColumn: multiplo_costo_reemplazo
+
+	column roi
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 7eda8769-653d-45aa-8349-cda028cde93b
+		summarizeBy: average
+		sourceColumn: roi
+
+	column roi_ic_inf
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 60afa3ee-36ab-4862-bc4a-adcd407ea32c
+		summarizeBy: average
+		sourceColumn: roi_ic_inf
+
+	column roi_ic_sup
+		dataType: double
+		formatString: 0.0%
+		lineageTag: b2b402ef-fac4-498c-ba57-231b76699cd4
+		summarizeBy: average
+		sourceColumn: roi_ic_sup
+
+	column roi_con_sence
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 97e776ab-1149-4636-ab17-fa166acfece6
+		summarizeBy: average
+		sourceColumn: roi_con_sence
+
+	column escenario
+		dataType: string
+		lineageTag: d35d7211-cae5-4701-92b2-83ae5fccbc70
+		summarizeBy: none
+		sourceColumn: escenario
+
+	partition Sensibilidad_ROI = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_modelos\Sensibilidad_ROI.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Decimales en-US" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"multiplo_costo_reemplazo", type number}, {"roi", type number}, {"roi_ic_inf", type number}, {"roi_ic_sup", type number}, {"roi_con_sence", type number}}, "en-US"),
+				    #"Tipos" = Table.TransformColumnTypes(#"Decimales en-US", {{"escenario", type text}})
+				in
+				    #"Tipos"
+

@@ -1,0 +1,50 @@
+table Dim_equipo
+	lineageTag: 80b2bcb0-f1b3-42f3-b021-974f9585b8a7
+
+	column equipo_id
+		dataType: string
+		lineageTag: f2db2b1a-dcc8-4399-ba3d-cda75f85a5fb
+		summarizeBy: none
+		sourceColumn: equipo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column area
+		dataType: string
+		lineageTag: 8f6ae361-54d8-463f-a89b-ea6a4804995b
+		summarizeBy: none
+		sourceColumn: area
+
+		annotation SummarizationSetBy = Automatic
+
+	column jefatura_id
+		dataType: string
+		lineageTag: c8f3d06d-f64e-4630-ac3d-dd4923544b22
+		summarizeBy: none
+		sourceColumn: jefatura_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column politica_presencial_base_mes
+		dataType: int64
+		formatString: 0
+		lineageTag: ff55f234-7765-4db6-9751-341acb60a70a
+		summarizeBy: none
+		sourceColumn: politica_presencial_base_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_equipo = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_people_analytics\Dim_Equipo.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos", {{"equipo_id", type text}, {"area", type text}, {"jefatura_id", type text}, {"politica_presencial_base_mes", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,30 @@
+table Dim_Particion
+	lineageTag: 337edd6d-7f24-4979-a737-1a7f3ca48981
+
+	column particion
+		dataType: string
+		lineageTag: 0acf895a-8347-41d1-93fd-5db7e47185f5
+		summarizeBy: none
+		sourceColumn: [particion]
+		sortByColumn: orden
+
+	column orden
+		dataType: int64
+		isHidden
+		lineageTag: 89758772-238d-4374-a68b-06008cf91e2d
+		summarizeBy: none
+		sourceColumn: [orden]
+
+	partition Dim_Particion = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "particion", STRING,
+				    "orden", INTEGER,
+				    {
+				        { "prueba", 1 },
+				        { "validacion_cv", 2 },
+				        { "entrenamiento", 3 }
+				    }
+				)
+

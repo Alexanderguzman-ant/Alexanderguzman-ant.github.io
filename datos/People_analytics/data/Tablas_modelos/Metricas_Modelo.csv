@@ -1,0 +1,7 @@
+modelo,particion,pr_auc,roc_auc,recall_top10,precision_top10,brier,tasa_base,pr_auc_persona,roc_auc_persona,n_personas,n_renuncias_unicas
+Regresión logística,entrenamiento,0.1232,0.6688,0.2344,0.1367,0.0536,0.0584,0.1329,0.6675,2207,598
+Regresión logística,validacion_cv,0.1133,0.6392,0.2043,0.1289,0.0583,0.0632,0.1201,0.639,1858,300
+Regresión logística,prueba,0.118,0.6688,0.2142,0.1317,0.0565,0.0616,0.1243,0.668,1930,293
+Gradient Boosting,entrenamiento,0.169,0.7267,0.2947,0.1718,0.0527,0.0584,0.1783,0.727,2207,598
+Gradient Boosting,validacion_cv,0.0995,0.6256,0.1829,0.1155,0.0586,0.0632,0.1053,0.6256,1858,300
+Gradient Boosting,prueba,0.1192,0.66,0.2126,0.1307,0.0565,0.0616,0.1268,0.6614,1930,293

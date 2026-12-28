@@ -1,0 +1,169 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "p5predictivo00000001",
+  "displayName": "5. Riesgo predictivo",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F7F4EF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "displayArea": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "p5slc000000000000003",
+      "target": "p5crd01prauc00000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5slc000000000000003",
+      "target": "p5crd02recall0000002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5slc000000000000003",
+      "target": "p5crd03brier00000003",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5slc000000000000003",
+      "target": "p5crd04tasa000000004",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5slc000000000000003",
+      "target": "p5g01captura00000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5slc000000000000003",
+      "target": "p5g02calibracion0002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5slc000000000000003",
+      "target": "p5g03shap00000000003",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5slc000000000000003",
+      "target": "p5g06equidad00000006",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5g04riesgoarea00004",
+      "target": "p5crd01prauc00000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5g04riesgoarea00004",
+      "target": "p5crd02recall0000002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5g04riesgoarea00004",
+      "target": "p5crd03brier00000003",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5g04riesgoarea00004",
+      "target": "p5crd04tasa000000004",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5g04riesgoarea00004",
+      "target": "p5g01captura00000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5g04riesgoarea00004",
+      "target": "p5g02calibracion0002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5g04riesgoarea00004",
+      "target": "p5g03shap00000000003",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5g04riesgoarea00004",
+      "target": "p5g06equidad00000006",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5g05matrizriesgo005",
+      "target": "p5crd01prauc00000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5g05matrizriesgo005",
+      "target": "p5crd02recall0000002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5g05matrizriesgo005",
+      "target": "p5crd03brier00000003",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5g05matrizriesgo005",
+      "target": "p5crd04tasa000000004",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5g05matrizriesgo005",
+      "target": "p5g01captura00000001",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5g05matrizriesgo005",
+      "target": "p5g02calibracion0002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5g05matrizriesgo005",
+      "target": "p5g03shap00000000003",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p5g05matrizriesgo005",
+      "target": "p5g06equidad00000006",
+      "type": "NoFilter"
+    }
+  ]
+}

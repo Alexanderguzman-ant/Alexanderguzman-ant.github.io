@@ -1,0 +1,129 @@
+table Dim_Fecha
+	lineageTag: 044a5056-422d-4af3-8251-d77826885e23
+	dataCategory: Time
+
+	column fecha
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 6c638d3d-34d7-4946-b5fa-b65c5c47806f
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 2dd0a9a4-f5c2-45b7-a679-a09a17e9f6d1
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 1bc2537a-805f-45d2-aadf-80161b85dad8
+		summarizeBy: none
+		sourceColumn: mes_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_mes
+		dataType: string
+		lineageTag: 49d2023e-35e0-4173-be8d-3d95ffc3e020
+		summarizeBy: none
+		sourceColumn: nombre_mes
+		sortByColumn: mes_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fba4b7d-14e4-412f-8889-bc9050ac50b1
+		summarizeBy: none
+		sourceColumn: trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column anio_mes
+		dataType: dateTime
+		formatString: mmmm "de" yyyy
+		lineageTag: 998baec4-22c4-44a6-a8aa-b784736533af
+		summarizeBy: none
+		sourceColumn: anio_mes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column inicio_mes
+		dataType: dateTime
+		formatString: mmmm "de" yyyy
+		lineageTag: 4a8707c4-651f-4919-8dd1-a6dbe12c9204
+		summarizeBy: none
+		sourceColumn: inicio_mes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column es_fin_de_semana
+		dataType: int64
+		formatString: 0
+		lineageTag: 1bad0101-f015-474a-97a1-b63d2d8c34f5
+		summarizeBy: none
+		sourceColumn: es_fin_de_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_feriado
+		dataType: int64
+		formatString: 0
+		lineageTag: 65c91bae-43af-498c-ac01-1c3d4e1d5171
+		summarizeBy: none
+		sourceColumn: es_feriado
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_feriado
+		dataType: string
+		lineageTag: 64e20f56-d9f6-4cb3-a41b-8e8ebfd78420
+		summarizeBy: none
+		sourceColumn: nombre_feriado
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_habil
+		dataType: int64
+		formatString: 0
+		lineageTag: 215ced68-4889-4638-a1b1-e3f6b976b725
+		summarizeBy: none
+		sourceColumn: es_habil
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Fecha = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(pRutaDatos & "\Tablas_people_analytics\Dim_Fecha.csv"), [Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    #"AnioMes ISO" = Table.TransformColumns(#"Encabezados promovidos", {{"anio_mes", each Date.FromText(_ & "-01"), type date}}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"AnioMes ISO", {{"fecha", type date}, {"anio", Int64.Type}, {"mes", Int64.Type}, {"nombre_mes", type text}, {"trimestre", Int64.Type}, {"inicio_mes", type date}, {"es_fin_de_semana", Int64.Type}, {"es_feriado", Int64.Type}, {"nombre_feriado", type text}, {"es_habil", Int64.Type}}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Tipo cambiado", {{"mes", "mes_num"}})
+				in
+				    #"Columnas con nombre cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

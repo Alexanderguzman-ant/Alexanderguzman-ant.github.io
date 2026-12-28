@@ -1,0 +1,31 @@
+table Dim_Categoria_Glosario
+	lineageTag: 7c3d4e50-1a2b-4c3d-8e4f-9a0b1c2d3e01
+
+	column categoria
+		dataType: string
+		lineageTag: 7c3d4e50-1a2b-4c3d-8e4f-9a0b1c2d3e02
+		summarizeBy: none
+		sourceColumn: [categoria]
+		sortByColumn: orden
+
+	column orden
+		dataType: int64
+		isHidden
+		lineageTag: 7c3d4e50-1a2b-4c3d-8e4f-9a0b1c2d3e03
+		summarizeBy: none
+		sourceColumn: [orden]
+
+	partition Dim_Categoria_Glosario = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "categoria", STRING,
+				    "orden", INTEGER,
+				    {
+				        { "Inferencia causal", 1 },
+				        { "ROI y normativa Chile", 2 },
+				        { "Predictivo y XAI", 3 },
+				        { "Calidad y ética", 4 }
+				    }
+				)
+
