@@ -17,7 +17,7 @@ Integro en un mismo flujo la comprensión etnográfica y el modelamiento de dato
 ## Pruebas por pilar
 - Escuchar: caso de situación de calle (https://alexanderguzman-ant.github.io/caso-situacion-calle.html)
 - Medir: observatorio territorial con Censo 2024 y SIVUST (https://alexanderguzman-ant.github.io/observatorio.html)
-- Decidir: People Analytics en Power BI (en preparación)
+- Decidir: Laboratorio de People Analytics: rotación y decisiones de retención (https://alexanderguzman-ant.github.io/people-analytics.html)
 
 ## Audiencias (por confirmar)
 Equipos de people analytics, políticas y programas sociales, consultoras de insights, UX/product research. [POR CONFIRMAR]

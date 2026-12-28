@@ -11,11 +11,13 @@ Portafolio estático con casos de investigación social aplicada: evaluación de
 ## Proyectos
 - [Situación de calle e intervención social en una comuna de Santiago](https://alexanderguzman-ant.github.io/AGENT/projects/caso-situacion-calle.md): etnografía aplicada, seis hallazgos y oportunidades de diseño ([versión web](https://alexanderguzman-ant.github.io/caso-situacion-calle.html))
 - [Observatorio territorial de situación calle](https://alexanderguzman-ant.github.io/AGENT/projects/observatorio-situacion-calle.md): mapa comunal con Censo 2024 e índice SIVUST ([versión web](https://alexanderguzman-ant.github.io/observatorio.html))
-- People Analytics en Power BI: en preparación
+- [Laboratorio de People Analytics: rotación y decisiones de retención](https://alexanderguzman-ant.github.io/AGENT/projects/people-analytics.md): laboratorio sintético de 60 meses con inferencia causal (AIPW/TWFE), ROI con franquicia SENCE Chile y riesgo colectivo de renuncia sin perfilar individuos ([versión web](https://alexanderguzman-ant.github.io/people-analytics.html))
 
 ## Datos y código
 - [Análisis hurdle PSC (Python)](https://github.com/Alexanderguzman-ant/Alexanderguzman-ant.github.io/blob/main/datos/Observatorio%20situaci%C3%B3n%20calle/analisis_hurdle_psc.py)
 - [Resultados hurdle PSC (CSV)](https://github.com/Alexanderguzman-ant/Alexanderguzman-ant.github.io/blob/main/datos/Observatorio%20situaci%C3%B3n%20calle/resultados_hurdle_psc.csv)
+- [People Analytics: pipeline Python, tests y Power BI PBIP](https://github.com/Alexanderguzman-ant/Alexanderguzman-ant.github.io/tree/main/datos/People_analytics)
+- [People Analytics: README técnico](https://github.com/Alexanderguzman-ant/Alexanderguzman-ant.github.io/blob/main/datos/People_analytics/README.md)
 
 ## Optional
 - [LinkedIn](https://www.linkedin.com/in/alexander-guzmán-yañez-689122227)

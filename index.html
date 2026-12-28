@@ -73,6 +73,15 @@
           "creator": { "@id": "https://alexanderguzman-ant.github.io/#person" },
           "spatialCoverage": "Chile (346 comunas)",
           "keywords": ["Censo 2024", "IGVUST", "SIVUST", "Modelo hurdle", "Análisis territorial"]
+        },
+        {
+          "@type": "Dataset",
+          "name": "Laboratorio de People Analytics: rotación y decisiones de retención",
+          "url": "https://alexanderguzman-ant.github.io/people-analytics.html",
+          "inLanguage": "es-CL",
+          "creator": { "@id": "https://alexanderguzman-ant.github.io/#person" },
+          "spatialCoverage": "Chile (organización sintética de 60 meses)",
+          "keywords": ["People Analytics", "Power BI", "PBIP", "Inferencia causal", "AIPW", "TWFE", "SENCE Ley 19.518", "Machine Learning", "SHAP"]
         }
       ]
     }
@@ -240,25 +249,60 @@
             </div>
           </article>
 
-          <!-- Oculto temporalmente mientras el caso de People Analytics sigue en desarrollo
-          <aside class="lab-card" data-category="datos">
-            <div class="lab-thumb">
-              <img src="img/peopleanalytics.png" alt="Dashboard de People Analytics con distintos niveles de análisis" loading="lazy">
+          <article class="editorial-card" data-category="datos">
+            <div class="editorial-media">
+              <img src="img/peopleanalytics.png" alt="Vista del laboratorio de People Analytics con análisis descriptivo, causal, ROI y riesgo predictivo" loading="lazy">
+              <div class="media-scrim"></div>
+              <span class="media-index">03 · PEOPLE ANALYTICS · 2026</span>
+              <div class="media-caption">Panel sintético de 60 meses en Chile (2.882 personas únicas) · Versión web responsiva + PBIP en GitHub</div>
             </div>
-            <div>
-              <span class="soon-badge">En laboratorio · Próximamente</span>
-              <h4>People Analytics en Power BI: distintos niveles de análisis</h4>
-              <p>
-                Modelamiento en construcción sobre una base sintética de ~1.500 personas, 6 áreas y 40 equipos
-                (36 meses), orientado a conectar métricas de dotación y rotación con preguntas de gestión.
-              </p>
+            <div class="editorial-body">
+              <div class="editorial-main">
+                <div class="meta-row">
+                  <span class="tag data">People Analytics</span>
+                  <span class="tag data">Inferencia causal</span>
+                  <span class="tag data">Power BI &amp; Python</span>
+                </div>
+                <h3>Laboratorio de People Analytics: rotación y decisiones de retención</h3>
+                <p class="field-question">
+                  “¿Cómo distinguir sesgo de efecto real al evaluar la capacitación e identificar focos colectivos de riesgo de renuncia sin perfilar individuos?”
+                </p>
+                <p class="editorial-desc">
+                  Diseñé un laboratorio completo de gestión de personas sobre una organización sintética de 60 meses
+                  (6 áreas, 40 equipos) que separa explícitamente métricas descriptivas, evaluación causal
+                  (AIPW/DML, proyecciones locales y TWFE), cálculo económico con franquicia SENCE (Ley 19.518)
+                  y un modelo predictivo ético sin puntajes individuales. Incluye la versión web responsiva de las
+                  7 páginas y el proyecto Power BI PBIP reproducible.
+                </p>
+                <div class="kpi-strip">
+                  <div class="kpi-mini">
+                    <div class="val">1.695</div>
+                    <div class="lbl">Dotación cierre (60m)</div>
+                  </div>
+                  <div class="kpi-mini">
+                    <div class="val">+53,1%</div>
+                    <div class="lbl">ROI SENCE integral</div>
+                  </div>
+                  <div class="kpi-mini">
+                    <div class="val">26/26</div>
+                    <div class="lbl">Validaciones OK</div>
+                  </div>
+                </div>
+                <details class="field-notes data-notes">
+                  <summary>Nota metodológica · 3 conclusiones clave</summary>
+                  <ul>
+                    <li><strong>Capacitación y retención:</strong> por sí sola explica poco la rotación (−1,53 pp reales; ROI −53,5% con SENCE); el retorno positivo (+53,1%) proviene sobre todo de la ganancia en productividad (+0,20 DE).</li>
+                    <li><strong>Confusión no observada y cautela:</strong> bajo motivación latente (U), los métodos observacionales invierten el signo y sus IC 95% cruzan cero; el tablero muestra tanto el efecto contrafactual como el límite de identificación.</li>
+                    <li><strong>Predicción agregada y ética:</strong> regresión logística bien calibrada (ROC-AUC 0,669; Brier 0,0565), validada con embargo temporal de 5 meses, Shapley agrupado y supresión estricta cuando n &lt; 20.</li>
+                  </ul>
+                </details>
+              </div>
+              <div class="card-actions">
+                <a class="btn" href="people-analytics.html">Explorar dashboard <span class="btn-arrow">→</span></a>
+                <span class="meta-foot">7 páginas · Web + Power BI PBIP</span>
+              </div>
             </div>
-            <div class="lab-specs">
-              POWER BI · PYTHON<br>
-              1.500 REGISTROS · 36M
-            </div>
-          </aside>
-          -->
+          </article>
         </div>
       </section>
 

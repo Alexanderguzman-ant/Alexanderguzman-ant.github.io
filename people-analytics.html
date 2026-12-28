@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Laboratorio de People Analytics: rotación y decisiones de retención — Alexander Guzmán</title>
+  <meta name="description" content="Laboratorio interactivo de People Analytics en 7 páginas (versión web responsiva del proyecto Power BI PBIP): rotación, formación, inferencia causal DML/TWFE, ROI con franquicia SENCE Chile, modelo predictivo ético, auditoría y glosario.">
+  <link rel="canonical" href="https://alexanderguzman-ant.github.io/people-analytics.html">
+  <link rel="alternate" type="text/markdown" href="https://alexanderguzman-ant.github.io/AGENT/projects/people-analytics.md" title="Versión en texto plano del proyecto People Analytics">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:site_name" content="Alexander Guzmán Yañez">
+  <meta property="og:title" content="Laboratorio de People Analytics: rotación y decisiones de retención — Alexander Guzmán">
+  <meta property="og:description" content="Dashboard interactivo en 7 vistas sobre una organización sintética chilena de 60 meses: rotación, causalidad DML/TWFE, ROI + SENCE Ley 19.518, predicción ética y glosario.">
+  <meta property="og:url" content="https://alexanderguzman-ant.github.io/people-analytics.html">
+  <meta property="og:image" content="https://alexanderguzman-ant.github.io/img/peopleanalytics.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Dataset",
+      "name": "Laboratorio de People Analytics: rotación y decisiones de retención",
+      "url": "https://alexanderguzman-ant.github.io/people-analytics.html",
+      "inLanguage": "es-CL",
+      "creator": {
+        "@type": "Person",
+        "name": "Alexander Guzmán Yañez",
+        "url": "https://alexanderguzman-ant.github.io/"
+      },
+      "keywords": ["People Analytics", "Power BI", "PBIP", "Inferencia causal", "AIPW", "TWFE", "SENCE Ley 19.518", "Machine Learning", "SHAP"]
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&text=ALEXANDERGUZM%C3%81N&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261211-1">
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script defer src="assets/people-analytics/dashboard.js?v=20261228-1"></script>
+  <style>
+    .pa-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+
+    .pa-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: 16px;
+    }
+
+    .pa-kicker {
+      font-family: var(--font-data);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 6px;
+    }
+
+    .pa-top h1 {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 500;
+      line-height: 1.16;
+      color: var(--text);
+      margin: 0 0 6px;
+    }
+
+    .pa-subtitle {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 74ch;
+      margin: 0;
+    }
+
+    .pa-repo-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pa-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-data);
+      font-size: 12px;
+      color: var(--secondary);
+      background: var(--secondary-soft);
+      border: 1px solid rgba(29, 91, 110, 0.22);
+      padding: 6px 11px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background-color 160ms ease-out, border-color 160ms ease-out;
+    }
+
+    .pa-pill-link:hover {
+      background: #d3e5eb;
+      border-color: var(--secondary);
+    }
+
+    /* Pestañas P1-P7 (scroll horizontal táctil en móvil) */
+    .pa-tabs-wrap {
+      position: sticky;
+      top: 64px;
+      z-index: 40;
+      background: rgba(247, 244, 239, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      margin: 0 -24px 16px;
+      padding: 8px 24px 0;
+    }
+
+    .pa-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .pa-tabs::-webkit-scrollbar { display: none; }
+
+    .pa-tab {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 0;
+      border-bottom: 2.5px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      border-radius: 6px 6px 0 0;
+      transition: color 160ms ease-out, border-color 160ms ease-out, background-color 160ms ease-out;
+    }
+
+    .pa-tab:hover {
+      color: var(--text);
+      background: rgba(29, 91, 110, 0.06);
+    }
+
+    .pa-tab[aria-selected="true"] {
+      color: var(--secondary);
+      border-bottom-color: var(--secondary);
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .pa-tab-num {
+      font-family: var(--font-data);
+      font-size: 11.5px;
+      opacity: 0.75;
+      margin-right: 4px;
+    }
+
+    .pa-panel { display: none; }
+    .pa-panel.active { display: block; }
+
+    /* Barra de filtros */
+    .pa-controls {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      align-items: flex-end;
+    }
+
+    .pa-ctrl {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 170px;
+      flex: 1 1 180px;
+      max-width: 300px;
+    }
+
+    .pa-ctrl label {
+      font-family: var(--font-data);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pa-ctrl select,
+    .pa-ctrl input[type="search"] {
+      height: 38px;
+      padding: 0 11px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 14px;
+    }
+
+    .pa-ctrl input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      height: 36px;
+      cursor: pointer;
+    }
+
+    .pa-ctrl-val {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Grillas de KPIs */
+    .pa-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .pa-kpi {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 98px;
+    }
+
+    .pa-kpi-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .pa-kpi-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .pa-kpi-val {
+      font-family: var(--font-data);
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      margin: 6px 0 4px;
+    }
+
+    .pa-kpi-val.pos { color: #1D7A74; }
+    .pa-kpi-val.warn { color: #D96B27; }
+    .pa-kpi-val.neg { color: #8B2635; }
+
+    .pa-kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    /* Botón de información ? (táctil y escritorio) */
+    .pa-info-btn {
+      flex: 0 0 auto;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--secondary);
+      font-family: var(--font-data);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out;
+    }
+
+    .pa-info-btn:hover,
+    .pa-info-btn:focus-visible {
+      background: var(--secondary);
+      color: #fff;
+      border-color: var(--secondary);
+    }
+
+    /* Grillas de gráficos */
+    .pa-chart-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .pa-chart-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .pa-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .pa-card.span-2 { grid-column: span 2; }
+    .pa-card.span-3 { grid-column: 1 / -1; }
+
+    .pa-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pa-card-head h2 {
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 2px;
+      line-height: 1.25;
+    }
+
+    .pa-card-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    .pa-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 270px;
+      flex: 1 1 auto;
+    }
+
+    .pa-canvas-wrap.tall { height: 300px; }
+
+    /* Tablas y heatmaps responsivos */
+    .tabla-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .pa-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pa-table th {
+      text-align: left;
+      background: #F3EFE8;
+      color: var(--text);
+      font-weight: 600;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .pa-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #ECE7DF;
+      color: var(--text);
+      vertical-align: top;
+    }
+
+    .pa-table tbody tr:nth-child(even) { background: #FAF8F4; }
+    .pa-table td.num, .pa-table th.num { text-align: right; font-family: var(--font-data); }
+    .pa-table td.hm-cell {
+      text-align: center;
+      font-family: var(--font-data);
+      font-weight: 500;
+      border: 1px solid #FFFFFF;
+      min-width: 64px;
+    }
+    .pa-table td.hm-empty {
+      background: #F5F2EC;
+      color: var(--text-subtle);
+      font-size: 11px;
+    }
+
+    .pa-scroll-table {
+      max-height: 340px;
+      overflow: auto;
+      border: 1px solid #ECE7DF;
+      border-radius: var(--radius-md);
+    }
+
+    .pa-scroll-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    .badge-ok {
+      display: inline-block;
+      font-family: var(--font-data);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #1D7A74;
+      background: #E4F3F1;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Tarjetas de conclusiones (P6) y pies editoriales */
+    .pa-conclusions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .pa-conc-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pa-conc-card.accent { border-top-color: #D96B27; }
+    .pa-conc-card.teal { border-top-color: #1D7A74; }
+
+    .pa-conc-card h3 {
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 500;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+
+    .pa-conc-card p {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .pa-guides {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .pa-guide {
+      background: #FCFBF8;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      font-size: 12.8px;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .pa-guide h3 {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 6px;
+    }
+
+    .pa-guide h3::before {
+      content: '● ';
+      color: #D96B27;
+    }
+
+    .pa-guide p { margin: 0 0 5px; }
+    .pa-guide p:last-child { margin-bottom: 0; }
+    .pa-guide strong { color: var(--text); }
+
+    .pa-scope-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--text-muted);
+    }
+
+    .pa-scope-list strong { color: var(--text); }
+
+    .pa-notice {
+      background: var(--secondary-soft);
+      border-left: 3px solid var(--secondary);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .pa-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pa-chip {
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .pa-chip.active {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: #fff;
+    }
+
+    /* Modal accesible para descripciones/pop-ups (funciona igual en táctil y PC) */
+    .pa-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 35, 33, 0.45);
+      backdrop-filter: blur(3px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .pa-modal-backdrop.open { display: flex; }
+
+    .pa-modal {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      max-width: 560px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 20px 22px;
+      box-shadow: 0 16px 40px rgba(28, 35, 33, 0.22);
+    }
+
+    .pa-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pa-modal-head h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .pa-modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .pa-modal-body {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .pa-modal-body p { margin: 0 0 10px; }
+    .pa-modal-meta {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .pa-modal-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .pa-modal-kpi {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+    }
+
+    .pa-modal-kpi span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .pa-modal-kpi strong {
+      font-family: var(--font-data);
+      font-size: 15px;
+      color: var(--secondary);
+    }
+
+    /* Responsive Tablet y Móvil */
+    @media (max-width: 1040px) {
+      .pa-chart-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pa-guides { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pa-conclusions { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 780px) {
+      .pa-container { padding: 14px 14px 36px; }
+      .pa-tabs-wrap { margin: 0 -14px 12px; padding: 6px 14px 0; top: 58px; }
+      .pa-chart-grid,
+      .pa-chart-grid.cols-3 { grid-template-columns: 1fr; }
+      .pa-card.span-2 { grid-column: span 1; }
+      .pa-guides { grid-template-columns: 1fr; }
+      .pa-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .pa-kpi { padding: 10px 12px; min-height: 88px; }
+      .pa-canvas-wrap { height: 250px; }
+      .pa-ctrl { max-width: none; min-width: 140px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pa-tab, .pa-info-btn, .pa-pill-link { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-layer">
+    <nav class="nav" aria-label="Navegación principal">
+      <div class="nav-inner">
+        <a class="nav-wordmark" href="index.html" aria-label="Alexander Guzmán — Inicio">
+          <span class="wm-first">Alexander</span>
+          <span class="wm-last">Guzmán</span>
+        </a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a href="index.html#inicio">Inicio</a>
+          <a href="index.html#proyectos" class="active">Proyectos</a>
+          <a href="index.html#sobre-mi">Sobre mí</a>
+          <a href="index.html#experiencia">Experiencia</a>
+          <a href="index.html#contacto" class="nav-cta">Contacto</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="pa-container">
+      <header class="pa-top">
+        <div>
+          <div class="pa-kicker">People Analytics · Datos sintéticos (60 meses) · Réplica web del proyecto Power BI (PBIP)</div>
+          <h1>Laboratorio de People Analytics: rotación y decisiones de retención</h1>
+          <p class="pa-subtitle">
+            Laboratorio analítico sobre una organización sintética chilena (1.500 → 1.695 personas, dic-2021 a nov-2026). Explora las 7 vistas interactivas en escritorio o celular; toca cualquier ícono <strong>?</strong> para ver definiciones, intervalos y referencias.
+          </p>
+        </div>
+        <div class="pa-repo-links">
+          <a class="pa-pill-link" href="https://github.com/Alexanderguzman-ant/Alexanderguzman-ant.github.io/tree/main/datos/People_analytics" target="_blank" rel="noopener">Repositorio Python + PBIP ↗</a>
+          <a class="pa-pill-link" href="AGENT/projects/people-analytics.md">Resumen en texto plano</a>
+        </div>
+      </header>
+
+      <div class="pa-tabs-wrap">
+        <div class="pa-tabs" role="tablist" aria-label="Páginas del dashboard People Analytics">
+          <button class="pa-tab" role="tab" aria-selected="true" aria-controls="panel-p1" id="tab-p1" data-tab="p1"><span class="pa-tab-num">1.</span>Resumen ejecutivo</button>
+          <button class="pa-tab" role="tab" aria-selected="false" aria-controls="panel-p2" id="tab-p2" data-tab="p2"><span class="pa-tab-num">2.</span>Rotación y dotación</button>
+          <button class="pa-tab" role="tab" aria-selected="false" aria-controls="panel-p3" id="tab-p3" data-tab="p3"><span class="pa-tab-num">3.</span>Formación</button>
+          <button class="pa-tab" role="tab" aria-selected="false" aria-controls="panel-p4" id="tab-p4" data-tab="p4"><span class="pa-tab-num">4.</span>Efecto causal y ROI</button>
+          <button class="pa-tab" role="tab" aria-selected="false" aria-controls="panel-p5" id="tab-p5" data-tab="p5"><span class="pa-tab-num">5.</span>Riesgo predictivo</button>
+          <button class="pa-tab" role="tab" aria-selected="false" aria-controls="panel-p6" id="tab-p6" data-tab="p6"><span class="pa-tab-num">6.</span>Conclusiones y calidad</button>
+          <button class="pa-tab" role="tab" aria-selected="false" aria-controls="panel-p7" id="tab-p7" data-tab="p7"><span class="pa-tab-num">7.</span>Glosario y bibliografía</button>
+        </div>
+      </div>
+
+      <!-- ==================== P1: RESUMEN EJECUTIVO ==================== -->
+      <section class="pa-panel active" id="panel-p1" role="tabpanel" aria-labelledby="tab-p1">
+        <div class="pa-controls">
+          <div class="pa-ctrl">
+            <label for="p1-area">Filtrar área</label>
+            <select id="p1-area"></select>
+          </div>
+          <div style="font-size:13px; color:var(--text-muted); flex:2 1 280px; align-self:center;">
+            Ventana de cierre: <strong>dic-2025 a nov-2026 (últimos 12 meses)</strong> sobre serie completa de 60 meses.
+          </div>
+        </div>
+
+        <div class="pa-kpi-grid" id="p1-kpis"></div>
+
+        <div class="pa-chart-grid">
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G1 · Evolución de dotación, ingresos y salidas</h2>
+                <p class="pa-card-sub">Serie mensual completa (60 meses, dic-2021 a nov-2026)</p>
+              </div>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p1-g1"></canvas></div>
+          </article>
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G2 · Rotación móvil 12m (voluntaria vs. involuntaria)</h2>
+                <p class="pa-card-sub">Primeros 11 meses sin acumulado por diseño para evitar distorsión</p>
+              </div>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p1-g2"></canvas></div>
+          </article>
+        </div>
+
+        <div class="pa-chart-grid cols-3">
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G3 · Rotación voluntaria 12m por área</h2>
+                <p class="pa-card-sub">Comparación frente al promedio de la empresa</p>
+              </div>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p1-g3"></canvas></div>
+          </article>
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G4 · Rotación voluntaria 12m por antigüedad</h2>
+                <p class="pa-card-sub">Fuga concentrada durante el primer año de permanencia</p>
+              </div>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p1-g4"></canvas></div>
+          </article>
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G5 · Modalidad laboral y ausencias</h2>
+                <p class="pa-card-sub">60 meses acumulados · Ausencias incluye vacaciones (tarjeta Ausentismo las excluye)</p>
+              </div>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p1-g5"></canvas></div>
+          </article>
+        </div>
+
+        <div class="pa-guides">
+          <div class="pa-guide"><h3>Finalidad · ¿Para qué sirve?</h3><p><strong>Propósito:</strong> Entregar a dirección y Personas una lectura ejecutiva de dotación, salidas, capacitación, modalidad de trabajo y clima.</p><p><strong>Decisión:</strong> Detectar tendencias y áreas prioritarias antes de pasar al diagnóstico detallado (P2–P3) o al análisis de impacto (P4–P5).</p></div>
+          <div class="pa-guide"><h3>Cómo leer los indicadores</h3><p><strong>Rotación móvil:</strong> Acumula las salidas de los últimos doce meses sobre la dotación promedio para evitar distorsiones de un solo mes.</p><p><strong>Ausentismo y modalidad:</strong> El ausentismo suma licencias y permisos no planificados, mientras la modalidad laboral incluye también vacaciones.</p></div>
+          <div class="pa-guide"><h3>Criterio metodológico</h3><p><strong>Ventana anual móvil:</strong> Suaviza variaciones mensuales y deja los primeros meses sin acumulado para no proyectar tendencias artificiales.</p><p><strong>Referencia comparativa:</strong> Cada indicador de cabecera se contrasta contra el mismo mes del año anterior y el promedio general de la empresa.</p></div>
+          <div class="pa-guide"><h3>¿Qué mirar primero?</h3><p><strong>Evolución general:</strong> La dotación crece de forma sostenida, pero las renuncias voluntarias explican casi toda la salida frente a los despidos.</p><p><strong>Focos prioritarios:</strong> La fuga se concentra en áreas puntuales y durante el primer año de antigüedad, marcando el punto de entrada para P2.</p></div>
+        </div>
+      </section>
+
+      <!-- ==================== P2: ROTACIÓN Y DOTACIÓN ==================== -->
+      <section class="pa-panel" id="panel-p2" role="tabpanel" aria-labelledby="tab-p2">
+        <div class="pa-controls">
+          <div class="pa-ctrl">
+            <label for="p2-area">Filtrar área (Puente y Equipos)</label>
+            <select id="p2-area"></select>
+          </div>
+          <div style="font-size:13px; color:var(--text-muted); flex:2 1 280px; align-self:center;">
+            Regla de privacidad y estabilidad: celdas y ranking de equipos requieren dotación promedio <strong>n ≥ 20</strong>.
+          </div>
+        </div>
+
+        <div class="pa-chart-grid cols-3">
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G1 · Puente contable de dotación (60m)</h2>
+                <p class="pa-card-sub">Reconciliación exacta: Base + Ingresos − Salidas = Cierre</p>
+              </div>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p2-g1"></canvas></div>
+          </article>
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G2 · Curva de retención por antigüedad</h2>
+                <p class="pa-card-sub">Tabla de vida sintética causa-específica (despidos censurados)</p>
+              </div>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p2-g2"></canvas></div>
+          </article>
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G3 · Mapa de calor: área × antigüedad</h2>
+                <p class="pa-card-sub">Rotación voluntaria 12m (celdas con n &lt; 20 suprimidas)</p>
+              </div>
+            </div>
+            <div class="tabla-wrap" id="p2-heatmap-wrap"></div>
+          </article>
+        </div>
+
+        <div class="pa-chart-grid cols-3">
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G4 · Estacionalidad mensual de renuncias</h2>
+                <p class="pa-card-sub">Tasa mensual promedio sobre 5 ciclos anuales completos</p>
+              </div>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p2-g4"></canvas></div>
+          </article>
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G5 · Dispersión de equipos (dotación vs. rotación)</h2>
+                <p class="pa-card-sub">Los 40 equipos en los últimos 12 meses coloreados por área</p>
+              </div>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p2-g5"></canvas></div>
+          </article>
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G6 · Top 10 equipos por rotación (n ≥ 20)</h2>
+                <p class="pa-card-sub">Brecha en puntos porcentuales frente al promedio empresa</p>
+              </div>
+            </div>
+            <div class="tabla-wrap pa-scroll-table" id="p2-top10-wrap"></div>
+          </article>
+        </div>
+
+        <div class="pa-guides">
+          <div class="pa-guide"><h3>Finalidad · ¿Para qué sirve?</h3><p><strong>Propósito:</strong> Identificar dónde, cuándo y en qué etapa de la trayectoria laboral se concentra la fuga voluntaria de talento.</p><p><strong>Decisión:</strong> Focalizar la inducción temprana, el apoyo a jefaturas de equipos críticos y la cobertura en meses de mayor rotación.</p></div>
+          <div class="pa-guide"><h3>Cómo leer los indicadores</h3><p><strong>Puente de dotación:</strong> Reconcilia la dotación inicial con ingresos y salidas para explicar con exactitud el cambio neto del período.</p><p><strong>Tamaño mínimo:</strong> El mapa de calor y el ranking exigen un mínimo de personas por grupo para evitar alarmas infladas por muestras pequeñas.</p></div>
+          <div class="pa-guide"><h3>Criterio metodológico</h3><p><strong>Curva de permanencia:</strong> Sigue la retención mes a mes desde el ingreso separando renuncias voluntarias de despidos para no mezclar decisiones distintas.</p><p><strong>Estacionalidad:</strong> Promedia varios años completos para separar alzas recurrentes del calendario de fluctuaciones puntuales.</p></div>
+          <div class="pa-guide"><h3>¿Qué mirar primero?</h3><p><strong>Etapa crítica:</strong> La mayor caída de retención ocurre durante el primer año; superado ese tramo, la permanencia se vuelve mucho más estable.</p><p><strong>Equipos y calendario:</strong> Las renuncias repuntan al inicio del año y se concentran en pocos equipos grandes por sobre el promedio de la empresa.</p></div>
+        </div>
+      </section>
+
+      <!-- ==================== P3: FORMACIÓN ==================== -->
+      <section class="pa-panel" id="panel-p3" role="tabpanel" aria-labelledby="tab-p3">
+        <div class="pa-kpi-grid" id="p3-kpis"></div>
+
+        <div class="pa-chart-grid cols-3">
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G1 · Horas obligatorias vs. electivas</h2>
+                <p class="pa-card-sub">Hito Ley Karin (ago–sep 2024) separado de formación electiva</p>
+              </div>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p3-g1"></canvas></div>
+          </article>
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G2 · Participación en electivos 12m por área</h2>
+                <p class="pa-card-sub">% de personas distintas con al menos 1 curso electivo</p>
+              </div>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p3-g2"></canvas></div>
+          </article>
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G3 · Sesgo de acceso: nivel × antigüedad</h2>
+                <p class="pa-card-sub">Participación electiva 12m (n ≥ 20; niveles altos acceden más)</p>
+              </div>
+            </div>
+            <div class="tabla-wrap" id="p3-heatmap-wrap"></div>
+          </article>
+        </div>
+
+        <div class="pa-chart-grid">
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G4 · Inversión electiva directa por categoría (CLP)</h2>
+                <p class="pa-card-sub">Costo bruto de mercado 12m (sin descontar franquicia SENCE)</p>
+              </div>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p3-g4"></canvas></div>
+          </article>
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G5 · Asociación descriptiva por equipo (no causal)</h2>
+                <p class="pa-card-sub">Participación electiva vs. rotación voluntaria 12m en los 40 equipos</p>
+              </div>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p3-g5"></canvas></div>
+          </article>
+        </div>
+
+        <div class="pa-guides">
+          <div class="pa-guide"><h3>Finalidad · ¿Para qué sirve?</h3><p><strong>Propósito:</strong> Revisar cuánto se invierte en capacitación, quién accede realmente y separar los cursos obligatorios de la oferta electiva.</p><p><strong>Decisión:</strong> Ordenar el presupuesto y visibilizar brechas de acceso antes de evaluar en P4 si los cursos retienen talento o se pagan solos.</p></div>
+          <div class="pa-guide"><h3>Cómo leer los indicadores</h3><p><strong>Cobertura y término:</strong> La participación mide qué parte de la dotación tomó al menos un curso electivo en el año, y la finalización cuántos lo completaron.</p><p><strong>Costo directo:</strong> Muestra el gasto bruto pagado a proveedores, sin descontar la franquicia SENCE ni sumar horas laborales (evaluados en P4).</p></div>
+          <div class="pa-guide"><h3>Criterio metodológico</h3><p><strong>Lectura descriptiva:</strong> Esta página muestra quién participa y cuánto se gasta, pero no prueba por sí sola que capacitarse reduzca las renuncias.</p><p><strong>Misma ventana:</strong> Todos los gráficos usan los últimos doce meses y ocultan celdas muy pequeñas para no mostrar porcentajes engañosos.</p></div>
+          <div class="pa-guide"><h3>¿Qué mirar primero?</h3><p><strong>Obligatoria vs. electiva:</strong> Los cursos por ley generan picos acotados de cumplimiento, claramente separados del gasto continuo en electivos.</p><p><strong>Sesgo de acceso:</strong> Los cargos de mayor nivel participan más, y cruzar participación con rotación por equipo confunde acceso con causa real.</p></div>
+        </div>
+      </section>
+
+      <!-- ==================== P4: EFECTO CAUSAL Y ROI ==================== -->
+      <section class="pa-panel" id="panel-p4" role="tabpanel" aria-labelledby="tab-p4">
+        <div class="pa-controls">
+          <div class="pa-ctrl">
+            <label for="p4-seg">Segmento en G2</label>
+            <select id="p4-seg">
+              <option value="Nivel" selected>Nivel</option>
+              <option value="Área">Área</option>
+              <option value="Antigüedad">Antigüedad</option>
+            </select>
+          </div>
+          <div class="pa-ctrl">
+            <label for="p4-esc">Escenario ROI (tarjetas y G5–G6)</label>
+            <select id="p4-esc">
+              <option value="ROI Integral (Retención + Productividad)" selected>ROI Integral (Retención + Productividad)</option>
+              <option value="Solo Retención (sin productividad)">Solo Retención (sin productividad)</option>
+            </select>
+          </div>
+          <div class="pa-ctrl">
+            <label for="p4-mult">What-if: Múltiplo reemplazo <span class="pa-ctrl-val" id="p4-mult-lbl">0,75×</span></label>
+            <input type="range" id="p4-mult" min="0.25" max="2.00" step="0.25" value="0.75">
+          </div>
+        </div>
+
+        <div class="pa-kpi-grid" id="p4-kpis"></div>
+
+        <div class="pa-chart-grid cols-3">
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G1 · Estimación por método vs. verdad</h2>
+                <p class="pa-card-sub">Bigotes = IC 95 % (todos cruzan 0 → n.s.) · Línea azul = verdad (−1,53 pp)</p>
+              </div>
+              <button type="button" class="pa-info-btn" data-info="causal-metodos" aria-label="Ver descripción de métodos causales">?</button>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p4-g1"></canvas></div>
+          </article>
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2 id="p4-g2-title">G2 · Efectos heterogéneos por nivel</h2>
+                <p class="pa-card-sub">ATE contrafactual exacto a 12m (negativo = mayor retención)</p>
+              </div>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p4-g2"></canvas></div>
+          </article>
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G3 · Estrés en simulación: fuerza de U</h2>
+                <p class="pa-card-sub">20 réplicas CRN · En U = 0 AIPW y Reg. rodean la verdad (−1,53 pp)</p>
+              </div>
+              <button type="button" class="pa-info-btn" data-info="confusor-u" aria-label="Ver explicación del confusor U">?</button>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p4-g3"></canvas></div>
+          </article>
+        </div>
+
+        <div class="pa-chart-grid cols-3">
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G4 · Presencialidad TWFE intra-equipo</h2>
+                <p class="pa-card-sub">Bigotes = IC 95 % (todos cruzan 0; &gt; 60 min marginal p = 0,105)</p>
+              </div>
+              <button type="button" class="pa-info-btn" data-info="twfe-presencial" aria-label="Ver explicación de TWFE presencialidad">?</button>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p4-g4"></canvas></div>
+          </article>
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G5 · Costos, franquicia SENCE y beneficio</h2>
+                <p class="pa-card-sub">Cascada financiera 12m reactiva al escenario y al What-if</p>
+              </div>
+              <button type="button" class="pa-info-btn" data-info="roi-sence" aria-label="Ver explicación de ROI, SENCE y ganancia en desempeño">?</button>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p4-g5"></canvas></div>
+          </article>
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G6 · ROI Integral vs. Solo retención (0,25×–2,00×)</h2>
+                <p class="pa-card-sub">Línea punteada burdeo: sin productividad el ROI es −53,5 % en 0,75× hasta ~1,61×</p>
+              </div>
+              <button type="button" class="pa-info-btn" data-info="roi-sence" aria-label="Ver explicación de sensibilidad ROI">?</button>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p4-g6"></canvas></div>
+          </article>
+        </div>
+
+        <article class="pa-card" style="margin-bottom:14px;">
+          <div class="pa-card-head">
+            <div>
+              <h2>Anexo causal · Efecto en desempeño con efectos fijos de persona y mes</h2>
+              <p class="pa-card-sub">Solo cursos electivos completados (sin usar variables ocultas): h = −2 y −1 son control previo (p &gt; 0,32), h = 0 es el mes cursando el electivo y h = +1..+12 los meses posteriores (+0,20 DE promedio, p &lt; 0,0001)</p>
+            </div>
+            <button type="button" class="pa-info-btn" data-info="prod-fe" aria-label="Ver explicación del efecto en desempeño con efectos fijos">?</button>
+          </div>
+          <div class="pa-canvas-wrap" style="height:220px;"><canvas id="ch-p4-lp"></canvas></div>
+        </article>
+
+        <div class="pa-guides">
+          <div class="pa-guide"><h3>Finalidad · ¿Para qué sirve?</h3><p><strong>Propósito:</strong> Evaluar si la capacitación electiva y la presencialidad realmente cambian las renuncias, y si el programa logra retorno financiero.</p><p><strong>Decisión:</strong> Definir dónde focalizar capacitación y en qué grupos de traslado conviene flexibilizar la exigencia presencial.</p></div>
+          <div class="pa-guide"><h3>Cómo leer los indicadores</h3><p><strong>Efecto causal:</strong> Indica cuánto sube o baja la probabilidad de renunciar tras iniciar un curso electivo (valores negativos reflejan mayor retención).</p><p><strong>Retorno (ROI):</strong> Contrasta el costo total del curso y las horas laborales frente a la rebaja SENCE y los ahorros en retención y desempeño.</p></div>
+          <div class="pa-guide"><h3>Criterio metodológico</h3><p><strong>Control de sesgos:</strong> Compara varios métodos para mostrar cómo la motivación no observable distorsiona la estimación simple sobre renuncias.</p><p><strong>Seguimiento interno:</strong> Comparar a cada persona y equipo consigo mismo en el tiempo aísla mejor la ganancia de desempeño y el efecto presencial.</p></div>
+          <div class="pa-guide"><h3>¿Qué mirar primero?</h3><p><strong>Límite de la retención:</strong> Solo evitar renuncias explica una fracción menor del retorno y deja el programa en negativo, incluso con franquicia SENCE.</p><p><strong>Productividad y traslado:</strong> El retorno pasa a positivo recién al sumar la mejora en desempeño; en presencialidad, el mayor riesgo aparece en traslados largos.</p></div>
+        </div>
+      </section>
+
+      <!-- ==================== P5: RIESGO PREDICTIVO ==================== -->
+      <section class="pa-panel" id="panel-p5" role="tabpanel" aria-labelledby="tab-p5">
+        <div class="pa-controls">
+          <div class="pa-ctrl">
+            <label for="p5-mod">Modelo predictivo</label>
+            <select id="p5-mod">
+              <option value="Regresión logística" selected>Regresión logística</option>
+              <option value="Gradient Boosting">Gradient Boosting</option>
+            </select>
+          </div>
+          <div class="pa-ctrl">
+            <label for="p5-part">Partición temporal</label>
+            <select id="p5-part">
+              <option value="prueba" selected>prueba (out-of-time 12m)</option>
+              <option value="validacion_cv">validacion_cv (CV 12m OOF)</option>
+              <option value="entrenamiento">entrenamiento (32m)</option>
+            </select>
+          </div>
+          <div class="pa-ctrl">
+            <label for="p5-area">Área (filtra G4 y G5)</label>
+            <select id="p5-area"></select>
+          </div>
+        </div>
+
+        <div class="pa-kpi-grid" id="p5-kpis"></div>
+
+        <div class="pa-chart-grid cols-3">
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G1 · Curva de captura acumulada</h2>
+                <p class="pa-card-sub">% de renuncias reales capturadas vs. selección aleatoria</p>
+              </div>
+              <button type="button" class="pa-info-btn" data-info="pred-metricas" aria-label="Ver qué miden PR-AUC, ROC-AUC y Brier">?</button>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p5-g1"></canvas></div>
+          </article>
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G2 · Calibración por decil</h2>
+                <p class="pa-card-sub">Probabilidad predicha vs. frecuencia real observada (6m)</p>
+              </div>
+              <button type="button" class="pa-info-btn" data-info="pred-metricas" aria-label="Ver explicación de calibración y Brier">?</button>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p5-g2"></canvas></div>
+          </article>
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G3 · Top 10 importancia Shapley por coaliciones</h2>
+                <p class="pa-card-sub">15 coaliciones acopladas (eficiencia &lt; 1e-6) · Predictivo, no causal</p>
+              </div>
+              <button type="button" class="pa-info-btn" data-info="shap" aria-label="Ver explicación de SHAP agrupado">?</button>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p5-g3"></canvas></div>
+          </article>
+        </div>
+
+        <div class="pa-chart-grid cols-3">
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G4 · Concentración de riesgo alto por área</h2>
+                <p class="pa-card-sub">% dotación en Top 10 % mensual (ponderado por n, n ≥ 20)</p>
+              </div>
+            </div>
+            <div class="pa-canvas-wrap"><canvas id="ch-p5-g4"></canvas></div>
+          </article>
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G5 · Mapa de riesgo: área × nivel</h2>
+                <p class="pa-card-sub">% en Top 10 % mensual (celdas con n &lt; 20 suprimidas)</p>
+              </div>
+            </div>
+            <div class="tabla-wrap" id="p5-heatmap-wrap"></div>
+          </article>
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G6 · Auditoría de equidad por género</h2>
+                <p class="pa-card-sub">Género excluido de predictores · «Otro» tiene muestra pequeña</p>
+              </div>
+            </div>
+            <div class="tabla-wrap" id="p5-equidad-wrap"></div>
+          </article>
+        </div>
+
+        <div class="pa-guides">
+          <div class="pa-guide"><h3>Finalidad · ¿Para qué sirve?</h3><p><strong>Propósito:</strong> Anticipar en qué áreas, niveles y equipos se concentra el riesgo de renuncia a seis meses para actuar de forma preventiva.</p><p><strong>Decisión:</strong> Focalizar acciones colectivas sobre clima, compensación o carga laboral sin exponer ni etiquetar a personas individuales.</p></div>
+          <div class="pa-guide"><h3>Cómo leer los indicadores</h3><p><strong>Calidad del modelo:</strong> Las tarjetas superiores evalúan si detecta casos poco frecuentes, ordena bien el riesgo y entrega probabilidades realistas.</p><p><strong>Foco operativo:</strong> El riesgo alto identifica al segmento superior de mayor alerta, ocultando siempre grupos pequeños para resguardar privacidad.</p></div>
+          <div class="pa-guide"><h3>Criterio metodológico</h3><p><strong>Prueba en el futuro:</strong> El modelo se entrena solo con historia pasada y se evalúa en meses posteriores separados por un margen de resguardo.</p><p><strong>Ética y privacidad:</strong> No guarda identificadores personales, excluye el género como predictor y revisa que sus alertas no perjudiquen a ningún grupo.</p></div>
+          <div class="pa-guide"><h3>¿Qué mirar primero?</h3><p><strong>Qué explica el riesgo:</strong> El clima del equipo, el área y la posición salarial pesan mucho más que la capacitación al anticipar salidas voluntarias.</p><p><strong>Dónde actuar:</strong> Las alertas se concentran en áreas y niveles concretos, con probabilidades bien calibradas y sin sesgos relevantes por género.</p></div>
+        </div>
+      </section>
+
+      <!-- ==================== P6: CONCLUSIONES Y CALIDAD ==================== -->
+      <section class="pa-panel" id="panel-p6" role="tabpanel" aria-labelledby="tab-p6">
+        <div class="pa-conclusions">
+          <article class="pa-conc-card accent">
+            <h3>Conclusión 1 · Formación y rotación</h3>
+            <p>La capacitación electiva explica poco de la rotación y tiene un efecto acotado sobre las renuncias. Evaluada solo como herramienta de retención, no logra financiarse; su retorno positivo aparece al incorporar la mejora sostenida en el desempeño laboral.</p>
+          </article>
+          <article class="pa-conc-card teal">
+            <h3>Conclusión 2 · Alcance de la franquicia SENCE</h3>
+            <p>La franquicia tributaria ayuda a amortiguar una fracción menor del costo total —cerca de un cuarto del gasto directo y menos de una sexta parte al sumar horas laborales—, debido a los topes legales por tramo salarial, valor hora y planilla imponible.</p>
+          </article>
+          <article class="pa-conc-card">
+            <h3>Conclusión 3 · Dónde actuar en retención</h3>
+            <p>El riesgo de renuncia responde mucho más al clima del equipo, el área, la posición salarial y la etapa temprana del primer año que a tomar cursos. Además, exigir mayor presencialidad eleva la probabilidad de salida en personas con traslados largos.</p>
+          </article>
+        </div>
+
+        <div class="pa-chart-grid">
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G1 · Matriz de validaciones automáticas (26/26 OK)</h2>
+                <p class="pa-card-sub">Controles ejecutados por generar_calidad_metadatos.py y suite unittest</p>
+              </div>
+            </div>
+            <div class="tabla-wrap pa-scroll-table" id="p6-val-wrap"></div>
+          </article>
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G2 · Registro de supuestos explícitos (17 parámetros)</h2>
+                <p class="pa-card-sub">Marco legal chileno, causalidad, E-value, productividad y suficiencia muestral</p>
+              </div>
+            </div>
+            <div class="tabla-wrap pa-scroll-table" id="p6-sup-wrap"></div>
+          </article>
+        </div>
+
+        <div class="pa-chart-grid">
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G3 · Diccionario de datos (188 columnas activas)</h2>
+                <p class="pa-card-sub">Filtra por tabla o nombre de campo</p>
+              </div>
+            </div>
+            <div style="margin-bottom:8px;">
+              <input type="search" id="p6-dic-search" placeholder="Buscar tabla o columna (ej. salario, SENCE, SHAP)..." style="width:100%; height:36px; padding:0 11px; border:1px solid var(--border-strong); border-radius:8px; background:var(--bg); font-size:13.5px;">
+            </div>
+            <div class="tabla-wrap pa-scroll-table" id="p6-dic-wrap"></div>
+          </article>
+          <article class="pa-card">
+            <div class="pa-card-head">
+              <div>
+                <h2>G4 · Alcance y límites metodológicos</h2>
+                <p class="pa-card-sub">Transparencia sobre datos sintéticos, incertidumbre y gobernanza</p>
+              </div>
+            </div>
+            <ul class="pa-scope-list">
+              <li><strong>Datos sintéticos:</strong> Base diseñada para validar métodos causales y predictivos sobre cinco años simulados; no representa a una empresa real. La carpeta <code>data/_oculto/</code> permanece en el repositorio solo como referencia sintética del confusor <em>U</em> (excluida 100 % de los modelos y de Power BI).</li>
+              <li><strong>Coherencia laboral:</strong> Cumple reglas laborales de Chile (mayoría de edad al ingreso, feriados legales, Ley Karin y progresión realista de cargos y bandas salariales).</li>
+              <li><strong>Causalidad y sesgo oculto:</strong> La motivación no observada distorsiona las estimaciones simples de renuncia; seguir a cada persona consigo misma sí aísla la mejora en desempeño.</li>
+              <li><strong>Incertidumbre (IC 95 %):</strong> En P4, ningún estimador de renuncia ni tramo presencial es significativo al 95 % porque sus intervalos cruzan el 0 (potencia finita y sesgo de <em>U</em> en dirección contraria); en cambio, la mejora en desempeño sí es significativa.</li>
+              <li><strong>Predicción responsable:</strong> Evaluado sobre meses futuros sin filtración de datos, excluyendo género de los predictores, sin puntajes individuales y ocultando grupos pequeños por privacidad.</li>
+              <li><strong>Trazabilidad:</strong> Todo el proceso es reproducible de punta a punta, auditado con controles automáticos y documentado con definiciones y bibliografía en P7.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="pa-guides">
+          <div class="pa-guide"><h3>Finalidad · ¿Para qué sirve?</h3><p><strong>Propósito:</strong> Reunir las conclusiones centrales del estudio junto con las pruebas de integridad, los supuestos y el diccionario de campos.</p><p><strong>Decisión:</strong> Dar transparencia completa sobre qué respalda cada conclusión y qué límites deben considerarse antes de actuar.</p></div>
+          <div class="pa-guide"><h3>Cómo leer esta página</h3><p><strong>Conclusiones y control:</strong> Arriba se resumen los hallazgos sustantivos; debajo, la matriz confirma que dotación, calendarios y modelos superaron cada chequeo.</p><p><strong>Supuestos y campos:</strong> Las tablas de supuestos y diccionario documentan los criterios usados y el significado de cada columna del modelo.</p></div>
+          <div class="pa-guide"><h3>Criterio metodológico</h3><p><strong>Reproducibilidad:</strong> Todo el flujo desde la generación de datos hasta las tablas de Power BI se ejecuta de forma automática y auditable.</p><p><strong>Respaldo técnico:</strong> Cada supuesto enlaza a su referencia académica o norma legal chilena; el glosario completo y la bibliografía están en P7.</p></div>
+          <div class="pa-guide"><h3>¿Qué mirar primero?</h3><p><strong>Lectura ejecutiva:</strong> Formación incide poco en retención y SENCE cubre una fracción acotada del costo; el valor está en desempeño y gestión del clima.</p><p><strong>Profundización:</strong> Usa la matriz de validaciones y el diccionario para auditar reglas, o pasa a P7 para consultar términos y referencias APA.</p></div>
+        </div>
+      </section>
+
+      <!-- ==================== P7: GLOSARIO Y BIBLIOGRAFÍA ==================== -->
+      <section class="pa-panel" id="panel-p7" role="tabpanel" aria-labelledby="tab-p7">
+        <div class="pa-controls">
+          <div class="pa-ctrl" style="max-width:340px;">
+            <label for="p7-search">Buscar sigla, método o autor</label>
+            <input type="search" id="p7-search" placeholder="Ej. IPW, SENCE, Brier, SHAP, Jordà...">
+          </div>
+          <div style="flex:2 1 320px;">
+            <div style="font-family:var(--font-data); font-size:11px; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-subtle); margin-bottom:6px;">Área temática</div>
+            <div class="pa-chips" id="p7-chips"></div>
+          </div>
+        </div>
+
+        <article class="pa-card" style="margin-bottom:14px;">
+          <div class="pa-card-head">
+            <div>
+              <h2>G1 · Glosario de siglas y métodos (23 conceptos)</h2>
+              <p class="pa-card-sub">Descripción, qué calcula y cita clave</p>
+            </div>
+          </div>
+          <div class="tabla-wrap pa-scroll-table" style="max-height:420px;" id="p7-glo-wrap"></div>
+        </article>
+
+        <article class="pa-card">
+          <div class="pa-card-head">
+            <div>
+              <h2>G2 · Bibliografía académica (APA) y marco normativo de Chile (18 referencias)</h2>
+              <p class="pa-card-sub">Fuentes metodológicas de inferencia causal, economía laboral, ML predictivo y leyes chilenas</p>
+            </div>
+          </div>
+          <div class="tabla-wrap pa-scroll-table" style="max-height:420px;" id="p7-bib-wrap"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container" style="padding-top:24px; padding-bottom:32px; text-align:center;">
+        <img class="author-seal" src="img/AGY_.jpeg" alt="Sello de autoría Alexander Guzmán Yañez" loading="lazy">
+        <p style="margin-top:8px;">© 2026 Alexander Guzmán Yañez · <a href="index.html">Volver al portafolio</a> · <a href="https://github.com/Alexanderguzman-ant/Alexanderguzman-ant.github.io/tree/main/datos/People_analytics" target="_blank" rel="noopener">Código fuente y PBIP</a></p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal accesible de descripciones / pop-ups -->
+  <div class="pa-modal-backdrop" id="pa-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pa-modal-title" hidden>
+    <div class="pa-modal">
+      <div class="pa-modal-head">
+        <h3 id="pa-modal-title">Descripción</h3>
+        <button type="button" class="pa-modal-close" id="pa-modal-close" aria-label="Cerrar ventana">×</button>
+      </div>
+      <div class="pa-modal-body" id="pa-modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('nav-toggle');
+      const links = document.getElementById('nav-links');
+      if (toggle && links) {
+        toggle.addEventListener('click', () => {
+          const open = links.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+    })();
+  </script>
+  <script data-goatcounter="https://alexanderant.goatcounter.com/count"
+    async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
